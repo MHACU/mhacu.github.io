@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var CAT = null, TT = null, FIN = null, SUBJ = {}, INDEX = [];
+  var CAT = null, TT = null, FIN = null, ENG = null, SUBJ = {}, INDEX = [];
   var app = document.getElementById("app");
   /* Decor variant: opt-in through ?decor=1 so the plain build stays byte-identical. */
   var DECOR = (location.search.match(/[?&]decor=([0-3])(?:&|$)/) || [])[1];
@@ -351,6 +351,11 @@
       "<span><b>" + s.count + "</b> files</span>" +
       (s.updated ? "<span>Updated <b>" + esc(prettyDate(s.updated)) + "</b></span>" : "") + "</div>";
     html += canvasBand(s);
+    if (s.id === "eng") {
+      html += '<a class="exams-card" href="#/english"><span class="exams-card-lbl">ENGLISH</span>' +
+        '<span class="exams-card-main"><b>The words and the drill</b><span>All 325 words by unit, with the recordings, and a listening drill built on them.</span></span>' +
+        '<span class="go">Open \u203a</span></a>';
+    }
     html += searchBox("q-sub", "Search in " + s.name, active.q);
 
     html += '<div id="subject-search-res"></div><div id="subject-rest"><div class="rows" id="sub-rows">';
@@ -656,6 +661,186 @@
     refresh();
   }
 
+  /* ---------- English ---------- */
+  function loadEnglish() {
+    if (ENG) return Promise.resolve(ENG);
+    return fetch("./english/words.json", { cache: "force-cache" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { ENG = d; return d; })
+      .catch(function () { return null; });
+  }
+  function speak(text) {
+    try {
+      if (!window.speechSynthesis) return;
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-GB"; u.rate = 0.92;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  function playWord(w) {
+    if (w.audio) { var a = new Audio("./english/audio/" + w.audio); a.play().catch(function () { speak(w.word); }); }
+    else speak(w.word);
+  }
+  function engDrillState() {
+    var st = { asked: 0, right: 0, streak: 0 };
+    try { var raw = localStorage.getItem("acu.eng.drill"); if (raw) st = JSON.parse(raw); } catch (e) {}
+    return st;
+  }
+  function viewEnglish() {
+    var html = crumbs([{ label: "Home", href: "#/" }, { label: "English" }]) + backLink("#/s/eng", "English");
+    html += '<p class="eyebrow"><span class="dot"></span>English \u00b7 LNG001n</p>';
+    html += "<h1>English</h1>";
+    html += '<p class="lede">American Language Hub 3, units 1 to 10. Learn the words unit by unit, then test your ear with the drill.</p>';
+    html += '<section class="eng-how"><h2>How to study</h2><ol>' +
+      "<li>Take one unit at a time. Read the unit notes once, then the words below for that unit.</li>" +
+      "<li>Say each word out loud. Play the recording where there is one; the rest use the browser voice.</li>" +
+      "<li>Read the example sentence twice, then cover the Arabic and say what the word means.</li>" +
+      "<li>Finish with the drill on that unit. Type what you hear, and let the page tell you what you missed.</li>" +
+      "</ol></section>";
+    html += '<section class="eng-trainer" id="eng-trainer"><div class="eng-head"><h2>The words</h2><span class="eng-count" id="eng-count"></span></div>' +
+      '<div class="eng-filters">' +
+      '<label>Unit <select id="eng-unit"><option value="">All units</option></select></label>' +
+      '<label>Level <select id="eng-level"><option value="">All levels</option><option value="hard">Hard</option><option value="mid">Medium</option><option value="easy">Easy</option></select></label>' +
+      '<label class="eng-q">Find <input id="eng-q" type="search" placeholder="a word" autocomplete="off"></label>' +
+      '</div><div id="eng-list" class="eng-list"><p class="fin-empty">Loading the words\u2026</p></div></section>';
+    html += '<section class="eng-drill" id="eng-drill"><div class="eng-head"><h2>The drill</h2><span class="eng-count" id="eng-drill-score"></span></div>' +
+      '<p class="eng-note">You hear a sentence with the word taken out. Type what you heard, including the missing word, and the page corrects you. Hard words come up more often.</p>' +
+      '<div class="drill-row"><button type="button" class="btn primary" id="drill-play">Play the sentence</button>' +
+      '<button type="button" class="btn" id="drill-next">Another one</button></div>' +
+      '<label class="drill-type">What you heard<textarea id="drill-input" rows="2" spellcheck="false" autocapitalize="off"></textarea></label>' +
+      '<div class="drill-row"><button type="button" class="btn" id="drill-check">Check it</button><button type="button" class="btn" id="drill-reveal">Show the answer</button></div>' +
+      '<div id="drill-out" class="drill-out" aria-live="polite"></div></section>';
+    html += '<section class="eng-brief"><h2>The writing and speaking task</h2>' +
+      '<p class="eng-note">Set by Dr. Kholoud in the Teams channel on 5 December. The presentation is six slides and is done online with her; the writing is handed in that same week.</p>' +
+      '<h3>Presentation, six slides</h3><ul>' +
+      ["My Dream City","A Famous Person I Admire","How Technology Helps Students","My Country's Most Beautiful Place","A Day Without the Internet","Healthy Lifestyle Tips for Teenagers","Festivals Around the World","My Favourite Hobby"]
+        .map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" +
+      '<h3>Essay, 150 to 200 words</h3><ul>' +
+      ["The Most Memorable Trip in My Life","Why Learning English is Important for My Future","Should Students Wear School Uniforms?","A Time I Helped Someone and How It Felt","The Advantages and Disadvantages of Social Media","If I Could Invent Something New","An Experience That Changed My Way of Thinking","The Best Season of the Year and Why"]
+        .map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></section>";
+    html += foot();
+    app.innerHTML = html;
+    wireEnglish();
+  }
+  function wireEnglish() {
+    var list = byId("eng-list"), countEl = byId("eng-count");
+    var unitSel = byId("eng-unit"), lvlSel = byId("eng-level"), qIn = byId("eng-q");
+    var drill = { cur: null };
+    var st = engDrillState();
+    function score() {
+      var el = byId("eng-drill-score");
+      if (el) el.textContent = st.asked ? st.right + " of " + st.asked + " right" : "";
+    }
+    function render() {
+      if (!ENG) { list.innerHTML = '<p class="fin-empty">The word list could not be loaded. Refresh to try again.</p>'; return; }
+      var u = unitSel.value, lv = lvlSel.value, q = (qIn.value || "").trim().toLowerCase();
+      var rows = ENG.words.filter(function (w) {
+        if (u && w.unit !== u) return false;
+        if (lv && w.level !== lv) return false;
+        if (q && (w.word.toLowerCase().indexOf(q) < 0 && w.ar.indexOf(q) < 0)) return false;
+        return true;
+      });
+      countEl.textContent = rows.length + " of " + ENG.words.length + " words";
+      list.innerHTML = rows.map(function (w) {
+        return '<article class="eng-word" data-word="' + esc(w.word) + '">' +
+          '<div class="ew-top"><b>' + esc(w.word) + '</b>' +
+          (w.pos ? '<span class="ew-pos">' + esc(w.pos) + '</span>' : '') +
+          '<button type="button" class="ew-say" aria-label="Play ' + esc(w.word) + '">' + (w.audio ? "\u25B6 voice" : "\u25B6 say") + '</button></div>' +
+          '<span class="ew-ar" dir="rtl" lang="ar">' + esc(w.ar) + '</span>' +
+          '<p class="ew-def">' + esc(w.def) + '</p>' +
+          '<p class="ew-ex">' + esc(w.ex) + '</p></article>';
+      }).join("") || '<p class="fin-empty">No word matches that.</p>';
+      Array.prototype.forEach.call(list.querySelectorAll(".eng-word"), function (el) {
+        var w = null, name = el.getAttribute("data-word");
+        for (var i = 0; i < ENG.words.length; i++) if (ENG.words[i].word === name) { w = ENG.words[i]; break; }
+        el.querySelector(".ew-say").addEventListener("click", function () { if (w) playWord(w); });
+      });
+    }
+    if (ENG) {
+      var units = {};
+      ENG.words.forEach(function (w) { units[w.unit] = w.topic || ""; });
+      Object.keys(units).sort().forEach(function (u) {
+        var o = document.createElement("option");
+        o.value = u; o.textContent = "Unit " + (+u) + (units[u] ? " \u00b7 " + units[u] : "");
+        unitSel.appendChild(o);
+      });
+      render();
+    } else {
+      loadEnglish().then(function () {
+        if (!ENG) { render(); return; }
+        var units = {};
+        ENG.words.forEach(function (w) { units[w.unit] = w.topic || ""; });
+        Object.keys(units).sort().forEach(function (u) {
+          var o = document.createElement("option");
+          o.value = u; o.textContent = "Unit " + (+u) + (units[u] ? " \u00b7 " + units[u] : "");
+          unitSel.appendChild(o);
+        });
+        render();
+        nextWord();
+      });
+    }
+    [unitSel, lvlSel].forEach(function (el) { el.addEventListener("change", render); });
+    qIn.addEventListener("input", render);
+
+    function pick() {
+      var pool = [];
+      ENG.words.forEach(function (w) {
+        var n = w.level === "hard" ? 3 : w.level === "mid" ? 2 : 1;
+        for (var i = 0; i < n; i++) pool.push(w);
+      });
+      var u = unitSel.value;
+      if (u) pool = pool.filter(function (w) { return w.unit === u; });
+      if (!pool.length) pool = ENG.words;
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+    function blank(sentence, word) {
+      var re = new RegExp("\\b" + word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/-/g, "[\\s-]?") + "\\w*", "gi");
+      return sentence.replace(re, " \u2026 ");
+    }
+    function nextWord() {
+      if (!ENG) return;
+      drill.cur = pick();
+      var out = byId("drill-out");
+      out.className = "drill-out"; out.innerHTML = "";
+      byId("drill-input").value = "";
+      byId("drill-input").focus();
+      speak(blank(drill.cur.ex, drill.cur.word));
+    }
+    function norm(t) {
+      return (t || "").toLowerCase().replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim();
+    }
+    function check() {
+      if (!drill.cur) return;
+      var typed = norm(byId("drill-input").value), target = norm(drill.cur.ex);
+      var tw = target.split(" "), uw = typed.split(" ");
+      var html = '<p class="drill-line">';
+      tw.forEach(function (w, i) {
+        html += uw[i] === w ? '<span class="ok">' + esc(w) + "</span> " : '<span class="miss">' + esc(w) + "</span> ";
+      });
+      html += "</p>";
+      var right = typed === target;
+      st.asked += 1; if (right) { st.right += 1; st.streak += 1; } else { st.streak = 0; }
+      try { localStorage.setItem("acu.eng.drill", JSON.stringify(st)); } catch (e) {}
+      score();
+      html += '<p class="drill-verdict">' + (right ? "That is the sentence." : "The word in red is where it went wrong.") + "</p>";
+      var out = byId("drill-out");
+      out.innerHTML = html;
+      out.className = "drill-out " + (right ? "good" : "bad");
+    }
+    var playBtn = byId("drill-play"), nextBtn = byId("drill-next"), chk = byId("drill-check"), rev = byId("drill-reveal");
+    if (playBtn) playBtn.addEventListener("click", function () { if (drill.cur) speak(blank(drill.cur.ex, drill.cur.word)); });
+    if (nextBtn) nextBtn.addEventListener("click", nextWord);
+    if (chk) chk.addEventListener("click", check);
+    if (rev) rev.addEventListener("click", function () {
+      if (!drill.cur) return;
+      byId("drill-out").innerHTML = '<p class="drill-line">' + esc(drill.cur.ex) + "</p>";
+      speak(drill.cur.ex);
+    });
+    score();
+    if (ENG) nextWord();
+  }
+
   /* ---------- finals material ---------- */
   function viewFinals() {
     var html = crumbs([{ label: "Home", href: "#/" }, { label: "Finals material" }]) + backLink("#/", "subjects");
@@ -911,6 +1096,7 @@
     else if (parts[0] === 'gpa' && parts.length === 1) viewGpa();
     else if (parts[0] === 'games' && parts.length === 1) viewGames();
     else if (parts[0] === 'finals' && parts.length === 1) viewFinals();
+    else if (parts[0] === 'english' && parts.length === 1) viewEnglish();
     else if (parts[0] === 'f' && parts.length === 2) viewFile(parts[1]);
     else if (parts[0] === 's' && SUBJ[parts[1]]) {
       var sub = SUBJ[parts[1]], sec = sub.sections.find(function(x) { return x.id === parts[2]; });
