@@ -573,13 +573,14 @@
         '<div class="gpa-top"><b>' + esc(c.name) + '</b><span class="gpa-code">' + esc(c.code) + " \u00b7 " + c.credits + ' cr</span></div>' +
         '<div class="gpa-inputs">' +
         '<label>Final weight %<input class="gpa-w" type="number" inputmode="numeric" min="1" max="100" step="1" value="' + esc(w == null ? "" : w) + '" placeholder="set"' + (w == null ? ' aria-label="Final weight for ' + esc(c.name) + ', not recorded"' : '') + '></label>' +
-        '<label>Your final mark<input class="gpa-m" type="number" inputmode="numeric" min="0" max="100" step="0.5" value="' + esc(mark == null ? "" : mark) + '" placeholder="\u2014"' + (w == null ? ' disabled' : '') + '></label>' +
+        '<label>Your final mark' + (w == null ? '' : ' <span class="gpa-of">out of ' + esc(w) + '</span>') + '<input class="gpa-m" type="number" inputmode="numeric" min="0" max="100" step="0.5" value="' + esc(mark == null ? "" : mark) + '" placeholder="\u2014"' + (w == null ? ' disabled' : '') + '></label>' +
         '<span class="gpa-out" aria-live="polite"></span></div>' +
         (c.weightSource ? '<span class="gpa-src">' + esc(c.weightSource) + '</span>' : '<span class="gpa-src">Final weight not recorded in the course files; set it and it stays on this device.</span>') +
         "</div>";
     });
     html += "</div>";
     html += '<div class="gpa-sum"><span class="lbl">GPA so far</span><b id="gpa-value">\u2014</b><span class="gpa-sub" id="gpa-sub"></span></div>';
+    html += '<p class="gpa-note">This is the final exam alone, at the weights above. It is not your course grade until the coursework mark is added, and it is not your semester GPA.</p>';
     html += '<details class="gpa-scale"><summary><span class="chev" aria-hidden="true"></span><span class="morelabel">scale used</span></summary><div class="gpa-scale-body">' +
       GPA_SCALE.map(function (r) { return "<span>" + r[0] + "+ = " + r[1] + " (" + r[2].toFixed(1) + ")</span>"; }).join("") +
       "</div></details>";
@@ -599,7 +600,7 @@
         if (raw === undefined || raw === null || raw === "") { out.textContent = "\u2014"; out.className = "gpa-out"; return; }
         var pct = Math.max(0, Math.min(100, (Number(raw) / w) * 100));
         var g = letterFor(pct);
-        out.textContent = pct.toFixed(1) + "% \u00b7 " + g.letter;
+        out.textContent = Number(raw) + " / " + w + " = " + pct.toFixed(1) + "% \u00b7 " + g.letter;
         out.className = "gpa-out";
       });
       var val = document.getElementById("gpa-value"), sub = document.getElementById("gpa-sub");
@@ -828,8 +829,14 @@
 
   function setTab(name) {
     var tabs = document.querySelectorAll(".tabs a");
+    var bar = document.querySelector(".tabs");
     for (var i = 0; i < tabs.length; i++) {
-      tabs[i].setAttribute("aria-current", tabs[i].getAttribute("data-tab") === name ? "true" : "false");
+      var on = tabs[i].getAttribute("data-tab") === name;
+      tabs[i].setAttribute("aria-current", on ? "true" : "false");
+      if (on && bar && bar.scrollWidth > bar.clientWidth) {
+        var target = tabs[i].offsetLeft - (bar.clientWidth - tabs[i].offsetWidth) / 2;
+        bar.scrollLeft = Math.max(0, target);
+      }
     }
   }
 
