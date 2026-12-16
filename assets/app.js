@@ -251,6 +251,30 @@
   }
 
   /* ---------- home ---------- */
+  function nextExamStrip() {
+    var ex = nextExam();
+    if (!ex || !ex.date) return "";
+    var fin = null;
+    if (FIN && FIN.subjects) FIN.subjects.forEach(function (x) { if (x.id === ex.id) fin = x; });
+    function pick(kind) {
+      if (!fin) return null;
+      for (var i = 0; i < fin.items.length; i++) if (fin.items[i].kind === kind) return fin.items[i];
+      return null;
+    }
+    var model = pick("models"), sol = pick("solutions"), vid = pick("videos");
+    function link(item, label) {
+      if (!item) return "";
+      return '<a href="#/f/' + esc(item.id) + '"><b>' + esc(label) + '</b><span>' + esc(item.label) + '</span></a>';
+    }
+    var links = link(model, "Model paper") + link(sol, "Solutions") + link(vid, "Video");
+    if (!links) return "";
+    return '<div class="exam-strip"><div class="es-head">' +
+      '<span class="lbl">Next exam \u00b7 ' + esc(countdownPhrase()) + '</span>' +
+      '<b>' + esc(ex.course) + ' \u00b7 ' + esc(ex.code) + '</b>' +
+      '<span class="es-when">' + esc(ex.day_label) + " \u00b7 " + esc(ex.time_label) + '</span></div>' +
+      '<div class="es-links">' + links + '</div></div>';
+  }
+
   function viewHome() {
     var total = CAT.subjects.reduce(function (n, s) { return n + s.count; }, 0);
     var html = "";
@@ -260,6 +284,7 @@
     html += '<p class="lede">First year \u00b7 Fall 2026 \u00b7 ' + total + " files from the Drive.</p>";
     html += '<p class="credit">Mazen Haitham</p>';
     html += '</div><div class="home-mark"><img class="signature-mark" src="./assets/mh-signature-small-36-48px-ink.svg" alt="MH"></div></div>';
+    html += nextExamStrip();
     html += introBlock();
     html += searchBox("q-home", "Search subjects and files", active.q);
     html += '<div id="home-search-res"></div><div id="home-rest">';
@@ -857,6 +882,12 @@
 
   /* ---------- router ---------- */
   function route() {
+    if (!CAT) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (document.startViewTransition && !reduce) document.startViewTransition(routeBody);
+    else routeBody();
+  }
+  function routeBody() {
     if (!CAT) return;
     var state = readRoute(location.hash);
     if (active && active.key === state.key && active.from === state.from) return;
