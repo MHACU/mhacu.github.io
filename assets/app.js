@@ -264,10 +264,11 @@
         (label[1] ? '<span class="english-exam-meta">' + esc(label[1]) + '</span>' : '') +
         '<span class="english-exam-meta">Format: ' + esc(r[3] || 'not listed in the timetable') + '</span></div>';
     }
+    var rest = rows.slice(1).filter(Boolean);
     return '<section class="next next-english" aria-label="English exam sittings">' +
       '<div class="english-exam-heading"><span class="lbl">English sittings \u00b7 every level</span><span class="english-exam-count">' + (sittingPhrase() ? 'first ' + esc(sittingPhrase()) + ' \u00b7 ' : '') + rows.length + ' sittings</span></div>' +
       '<div class="english-exam-first">' + examRow(rows[0]) + '</div>' +
-      (rows.length > 1 ? '<details class="english-exam-list" data-state="exam-sittings"' + ((routeState(active.key).opened["exam-sittings"] ?? expanded) ? ' open' : '') + '><summary>' + (rows.length - 1) + ' more sittings</summary><div class="english-exam-items">' + rows.slice(1).map(examRow).join('') + '</div></details>' : '') +
+      (rest.length ? '<details class="english-exam-list" data-state="exam-sittings"' + ((routeState(active.key).opened["exam-sittings"] ?? expanded) ? ' open' : '') + '><summary><span class="chev" aria-hidden="true"></span><span class="more">more</span></summary><div class="english-exam-items">' + rest.map(examRow).join('') + '</div></details>' : '') +
       '</section>';
   }
 
