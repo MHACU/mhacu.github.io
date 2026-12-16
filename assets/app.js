@@ -109,6 +109,23 @@
     return '<a class="r" href="#/s/' + s.id + "/" + sec.id + '">' + inner + "</a>";
   }
 
+  function englishExamsCard() {
+    var rows = (TT.levels && TT.levels.rows) || [];
+    if (!rows.length) return '';
+    function examRow(r) {
+      var label = (r[2] || 'Level not listed').split(/\s+[\u2013\u2014]\s+/);
+      return '<div class="english-exam-row"><b>' + esc(label[0]) + '</b>' +
+        '<span class="english-exam-time">' + esc(r[0] || 'Date not listed') + ' \u00b7 ' + esc(r[1] || 'Time not listed') + '</span>' +
+        (label[1] ? '<span class="english-exam-meta">' + esc(label[1]) + '</span>' : '') +
+        '<span class="english-exam-meta">Format: ' + esc(r[3] || 'not listed in the timetable') + '</span></div>';
+    }
+    return '<section class="next next-english" aria-label="English exam sittings">' +
+      '<div class="english-exam-heading"><span class="lbl">Next exams \u00b7 English</span><span class="english-exam-count">' + rows.length + ' sittings</span></div>' +
+      '<div class="english-exam-first">' + examRow(rows[0]) + '</div>' +
+      (rows.length > 1 ? '<details class="english-exam-list"><summary>' + (rows.length - 1) + ' more sittings</summary><div class="english-exam-items">' + rows.slice(1).map(examRow).join('') + '</div></details>' : '') +
+      '</section>';
+  }
+
   /* ---------- home ---------- */
   function viewHome() {
     var ex = nextExam();
@@ -123,7 +140,9 @@
     html += searchBox("q-home", "Search every subject, section and file", HOME_SEARCH);
     html += '<div id="home-search-res"></div>';
 
-    if (ex) {
+    var english = englishExamsCard();
+    if (english) html += english;
+    else if (ex) {
       html += '<a class="next" href="#/timetable">' +
         '<span class="main"><span class="lbl">Next exam</span>' +
         '<span class="who">' + esc(ex.course) + " \u00b7 " + esc(ex.code) + "</span>" +

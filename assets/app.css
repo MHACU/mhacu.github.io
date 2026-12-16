@@ -72,6 +72,19 @@ h1{font-size:22px;line-height:1.22;margin:0 0 5px;letter-spacing:-.35px;font-wei
 .next .when{display:block;font-size:12.5px;color:#6b4a00;font-variant-numeric:tabular-nums}
 .next .go{font-size:12px;color:var(--ochre);white-space:nowrap;font-weight:600}
 
+/* ---- English sittings ---- */
+.next-english{display:block}
+.english-exam-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.english-exam-count{font-size:11px;color:#7a6320}
+.english-exam-first{margin-top:4px}
+.english-exam-row{display:grid;grid-template-columns:1fr;gap:1px}
+.english-exam-row b{font-size:14px;font-weight:690}
+.english-exam-time{font-size:12.5px;color:#6b4a00;font-variant-numeric:tabular-nums}
+.english-exam-meta{font-size:11px;color:#68532a;line-height:1.4}
+.english-exam-list{margin-top:8px;padding-top:4px;border-top:1px solid var(--cream-line)}
+.english-exam-list summary{color:var(--ochre);font-size:12px;font-weight:650;cursor:pointer;padding:7px 0;min-height:32px}
+.english-exam-items .english-exam-row{padding:9px 0;border-top:1px solid var(--cream-line)}
+
 /* ---- subject grid ---- */
 .sechead{display:flex;align-items:baseline;gap:8px;margin:0 0 7px}
 .sechead h2{font-size:14px;margin:0;font-weight:700}
