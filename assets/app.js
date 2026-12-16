@@ -405,6 +405,27 @@
   }
 
   /* ---------- viewer ---------- */
+  /* Resume: the last page is remembered on this device and reopened on a fresh visit.
+     Only the site's own back control clears it. */
+  var RESUME_KEY = "acu.resume";
+  var skipResumeSave = false;
+  function saveResume(state) {
+    if (skipResumeSave) { skipResumeSave = false; clearResume(); return; }
+    if (!state || state.path === "/") return;
+    try { localStorage.setItem(RESUME_KEY, JSON.stringify({ hash: state.key, ts: Date.now() })); } catch (e) {}
+  }
+  function clearResume() {
+    try { localStorage.removeItem(RESUME_KEY); } catch (e) {}
+  }
+  function resumeOnFreshVisit() {
+    var h = location.hash, bare = !h || h === "#" || h === "#/";
+    if (!bare) return;
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(RESUME_KEY) || "null"); } catch (e) { saved = null; }
+    if (!saved || !saved.hash || saved.hash === "#/" || saved.hash.indexOf("#/") !== 0) return;
+    if (/^#\/(?:f\/|s\/|x\/|finals|gpa|timetable|games)/.test(saved.hash)) location.replace(saved.hash);
+  }
+
   function rememberLast(id) {
     try { localStorage.setItem("acu.last", JSON.stringify({ id: id, ts: Date.now() })); } catch (e) {}
   }
@@ -836,6 +857,7 @@
 
   /* ---------- router ---------- */
   function route() {
+    if (!CAT) return;
     var state = readRoute(location.hash);
     if (active && active.key === state.key && active.from === state.from) return;
     var prev = active;
@@ -867,6 +889,7 @@
     } else if (parts[0] === 'x' && SUBJ[parts[1]] && SUBJ[parts[1]].extras[+parts[2]] && parts.length === 3) {
       viewExtra(SUBJ[parts[1]], SUBJ[parts[1]].extras[+parts[2]], +parts[2]);
     } else viewNotFound();
+    saveResume(state);
     var y = routeState(state.key).y;
     window.scrollTo(0, y);
     var renderedY = window.scrollY;
@@ -919,10 +942,15 @@
       return;
     }
     var back = e.target.closest('[data-back]');
-    if (back && !e.metaKey && !e.ctrlKey && back.getAttribute('href') === cameFrom) { e.preventDefault(); history.back(); }
+    if (back && !e.metaKey && !e.ctrlKey) {
+      clearResume();
+      skipResumeSave = true;
+      if (back.getAttribute('href') === cameFrom) { e.preventDefault(); history.back(); }
+    }
   });
   window.addEventListener('pagehide', remember);
   window.addEventListener("hashchange", route);
+  resumeOnFreshVisit();
   load().then(function () {
     route();
     document.documentElement.setAttribute("data-ready", "1");
