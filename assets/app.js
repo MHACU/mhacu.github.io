@@ -493,7 +493,11 @@
       '<a class="btn primary" href="' + esc(f.web) + '" target="_blank" rel="noopener">Open in Drive</a>' +
       '<a class="btn" href="' + esc(f.download) + '" target="_blank" rel="noopener">Download</a></div>';
     var shot;
-    if (f.kind === "video") {
+    if (f.video) {
+      shot = '<div class="player"><video controls playsinline preload="none"' +
+        (f.thumb ? ' poster="./' + esc(f.thumb) + '"' : '') + '>' +
+        '<source src="./' + esc(f.video) + '" type="video/mp4">Your browser cannot play this video.</video></div>';
+    } else if (f.kind === "video") {
       shot = '<div class="embed"><iframe src="https://drive.google.com/file/d/' + esc(f.id) +
         '/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="' +
         esc(f.name) + '"></iframe></div>';
@@ -520,7 +524,9 @@
       '<span class="lbl">Preview</span><span class="nm">' + esc(f.name) + "</span></div>" +
       shot +
       '<div class="pv-cap">' +
-      (f.kind === "video"
+      (f.video
+        ? "Played from this site \u00b7 " + (Math.round((f.size || 0) / 1048576 * 10) / 10) + " MB"
+        : f.kind === "video"
         ? "Played from Drive \u00b7 this recording is not copied onto the site"
         : f.pages
         ? f.pages + (f.pages === 1 ? " page" : " pages") + " \u00b7 served from this site \u00b7 the whole file opens in Drive"
