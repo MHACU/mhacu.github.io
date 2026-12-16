@@ -489,6 +489,7 @@
     html += '<p class="viewer-meta">' + esc(sec.title) +
       (f.group ? " \u203a " + esc(f.group) : "") + " \u00b7 " + esc(f.label) +
       (f.date_label ? " \u00b7 " + esc(prettyDate(f.date || "")) : "") + "</p>";
+    if (f.note) html += '<p class="file-note">' + esc(f.note) + '</p>';
     html += '<div class="actions">' +
       '<a class="btn primary" href="' + esc(f.web) + '" target="_blank" rel="noopener">Open in Drive</a>' +
       '<a class="btn" href="' + esc(f.download) + '" target="_blank" rel="noopener">Download</a></div>';

@@ -6266,6 +6266,24 @@
          "download": "https://drive.google.com/uc?export=download&id=1DvCAeII_zBFEtT3tYbaZZn477-S_QqAg",
          "preview": "https://drive.google.com/file/d/1DvCAeII_zBFEtT3tYbaZZn477-S_QqAg/preview",
          "thumb": "thumbs/1DvCAeII_zBFEtT3tYbaZZn477-S_QqAg.jpg"
+        },
+        {
+         "id": "1e20te3X4RqLV8_1EU1wurbMJ83W884EW",
+         "name": "Chemistry - 02 - Sheet 02 - revised final (Ideal Gases).pdf",
+         "ext": "pdf",
+         "kind": "pdf",
+         "label": "PDF",
+         "mime": "application/pdf",
+         "date": "2026-10-26",
+         "date_label": "26 Oct 2026",
+         "web": "https://drive.google.com/file/d/1e20te3X4RqLV8_1EU1wurbMJ83W884EW/view",
+         "size": 207179,
+         "group": "02 - Unsolved Questions",
+         "download": "https://drive.google.com/uc?export=download&id=1e20te3X4RqLV8_1EU1wurbMJ83W884EW",
+         "preview": "https://drive.google.com/file/d/1e20te3X4RqLV8_1EU1wurbMJ83W884EW/preview",
+         "thumb": null,
+         "note": "Final version of Sheet 02. The earlier copy is kept as it was.",
+         "pages": 10
         }
        ]
       },
@@ -6832,7 +6850,7 @@
        ]
       }
      ],
-     "count": 53
+     "count": 54
     },
     {
      "id": "03",
@@ -7349,7 +7367,7 @@
      "pages": 1
     }
    ],
-   "count": 111,
+   "count": 112,
    "updated": "2026-12-16"
   },
   {
