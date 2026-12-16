@@ -532,7 +532,7 @@
         ? f.pages + (f.pages === 1 ? " page" : " pages") + " \u00b7 served from this site \u00b7 the whole file opens in Drive"
         : f.thumb
           ? (f.kind === "video" ? "Opening frame" : "First page") + " \u00b7 served from this site"
-          : "Open the file to read it") +
+          : "This file is not stored on this site \u00b7 opens in Drive") +
       "</div></div>";
     html += foot();
     app.innerHTML = html;
