@@ -216,6 +216,9 @@ footer.foot{margin:28px 0 0;padding:12px 0 0;border-top:1px solid var(--line);co
 .gpa-scale{margin-top:12px}
 .gpa-scale-body{display:flex;flex-wrap:wrap;gap:6px 12px;font-family:var(--mono);font-size:12px;color:var(--muted);padding:10px 2px}
 
-/* footer line */
-.foot{margin-top:34px}
-.footline{margin:0;max-width:34ch;font-size:14px;line-height:1.5;color:var(--muted)}
+/* footer: the closing line */
+.foot{margin:46px 0 30px;text-align:center}
+.foot-block{display:flex;flex-direction:column;align-items:center;gap:11px}
+.foot-rule{display:block;width:40px;height:1px;background:var(--exam-edge,#B5822E);opacity:.85}
+.foot-eyebrow{margin:0;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);line-height:1.5}
+.foot-line{margin:0;font-size:20px;line-height:1.35;font-weight:600;color:var(--accent);max-width:22ch}

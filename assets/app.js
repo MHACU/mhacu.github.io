@@ -761,7 +761,10 @@
   }
 
   function foot() {
-    return '<footer class="foot"><p class="footline">You don\'t have to understand it all tonight.<br>There\'s always a next page.</p></footer>' + sheetStamp();
+    return '<footer class="foot"><div class="foot-block">' +
+      '<span class="foot-rule" aria-hidden="true"></span>' +
+      '<p class="foot-eyebrow">You don\'t have to understand it all tonight.</p>' +
+      '<p class="foot-line">There\'s always a next page.</p></div></footer>' + sheetStamp();
   }
 
   function viewNotFound() {
