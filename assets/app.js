@@ -1048,8 +1048,8 @@
           var fb = byId("q-fb");
           var why = (!ok && choice >= 0 && q.w && q.w[choice]) ? q.w[choice] : "";
           fb.innerHTML = '<p class="q-verdict">' + (ok ? "Right." : choice < 0 ? "Time ran out." : "Not that one.") + "</p>" +
-            (why ? '<p class="q-why">' + esc(why) + "</p>" : "") +
-            '<p class="q-r">' + esc(q.r || "") + "</p>" +
+            (why ? '<p class="q-why" dir="auto" lang="ar">' + esc(why) + "</p>" : "") +
+            '<p class="q-r" dir="auto">' + esc(q.r || "") + "</p>" +
             '<p class="q-src">' + esc(q.src || "") + "</p>";
           byId("q-next").hidden = false;
           byId("q-next").focus();
