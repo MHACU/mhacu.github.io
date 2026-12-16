@@ -19,13 +19,13 @@ a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}im
 .brand-label{display:flex;gap:10px;align-items:baseline}
 .brand b{font-size:18px;font-weight:700}
 .brand-label span{color:var(--muted);font-size:15px}
-.tabs{display:flex;gap:2px;min-width:0;justify-content:flex-end;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth;scroll-snap-type:x proximity}
+.tabs{display:flex;gap:2px;min-width:0;justify-content:flex-end;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth}
 .tabs::-webkit-scrollbar{display:none}
-.tabs a{display:flex;align-items:center;min-height:48px;padding:0 8px;border-bottom:2px solid transparent;color:var(--muted);text-decoration:none;font-weight:600;white-space:nowrap;flex:0 0 auto;scroll-snap-align:center}
+.tabs a{display:flex;align-items:center;min-height:48px;padding:0 7px;border-bottom:2px solid transparent;color:var(--muted);text-decoration:none;font-weight:600;white-space:nowrap;flex:0 0 auto}
 .tabs a[aria-current=true]{color:var(--accent);border-color:var(--accent)}
 .brand{flex:0 0 auto}
 @media(max-width:560px){.brand-label span{display:none}}
-@media(max-width:460px){.bar{padding:10px 12px;gap:6px}.brand{gap:10px}.brand b{font-size:17px}.tabs a{padding:0 6px;font-size:15px}}
+@media(max-width:430px){.bar{padding:10px 10px;gap:4px}.brand{gap:0}.brand-label{display:none}.tabs a{padding:0 6px;font-size:15px}.tabs{gap:0}}
 @media(max-width:360px){.tabs a{padding:0 5px;font-size:14px}}
 
 .wrap{max-width:1040px;margin:0 auto;padding:20px 16px 48px}

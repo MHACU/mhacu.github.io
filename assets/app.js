@@ -833,9 +833,12 @@
     for (var i = 0; i < tabs.length; i++) {
       var on = tabs[i].getAttribute("data-tab") === name;
       tabs[i].setAttribute("aria-current", on ? "true" : "false");
-      if (on && bar && bar.scrollWidth > bar.clientWidth) {
-        var target = tabs[i].offsetLeft - (bar.clientWidth - tabs[i].offsetWidth) / 2;
-        bar.scrollLeft = Math.max(0, target);
+      if (on && bar) {
+        if (bar.scrollWidth <= bar.clientWidth + 1) { bar.scrollLeft = 0; }
+        else {
+          var target = tabs[i].offsetLeft - (bar.clientWidth - tabs[i].offsetWidth) / 2;
+          bar.scrollLeft = Math.max(0, target);
+        }
       }
     }
   }
