@@ -493,7 +493,11 @@
       '<a class="btn primary" href="' + esc(f.web) + '" target="_blank" rel="noopener">Open in Drive</a>' +
       '<a class="btn" href="' + esc(f.download) + '" target="_blank" rel="noopener">Download</a></div>';
     var shot;
-    if (f.pages) {
+    if (f.kind === "video") {
+      shot = '<div class="embed"><iframe src="https://drive.google.com/file/d/' + esc(f.id) +
+        '/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="' +
+        esc(f.name) + '"></iframe></div>';
+    } else if (f.pages) {
       var imgs = "";
       for (var pi = 1; pi <= f.pages; pi++) {
         imgs += '<img class="page" src="./pages/' + encodeURIComponent(f.id) + '/page-' +
@@ -516,7 +520,9 @@
       '<span class="lbl">Preview</span><span class="nm">' + esc(f.name) + "</span></div>" +
       shot +
       '<div class="pv-cap">' +
-      (f.pages
+      (f.kind === "video"
+        ? "Played from Drive \u00b7 this recording is not copied onto the site"
+        : f.pages
         ? f.pages + (f.pages === 1 ? " page" : " pages") + " \u00b7 served from this site \u00b7 the whole file opens in Drive"
         : f.thumb
           ? (f.kind === "video" ? "Opening frame" : "First page") + " \u00b7 served from this site"
