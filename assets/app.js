@@ -5,7 +5,8 @@
   var CAT = null, TT = null, SUBJ = {}, INDEX = [];
   var app = document.getElementById("app");
   /* Decor variant: opt-in through ?decor=1 so the plain build stays byte-identical. */
-  var DECOR = (location.search.match(/[?&]decor=([123])(?:&|$)/) || [])[1] || "";
+  var DECOR = (location.search.match(/[?&]decor=([0-3])(?:&|$)/) || [])[1];
+  if (DECOR === undefined) DECOR = "3";   /* the Canvas build is the default; ?decor=0 gives the plain one */
   if (DECOR) {
     document.documentElement.setAttribute("data-decor", DECOR);
     var decorSheets = DECOR === "3" ? ["./assets/canvas.css"]
