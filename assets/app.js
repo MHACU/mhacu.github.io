@@ -492,23 +492,35 @@
     html += '<div class="actions">' +
       '<a class="btn primary" href="' + esc(f.web) + '" target="_blank" rel="noopener">Open in Drive</a>' +
       '<a class="btn" href="' + esc(f.download) + '" target="_blank" rel="noopener">Download</a></div>';
-    var shot = f.thumb
-      ? '<a class="pv-shot" href="' + esc(f.web) + '" target="_blank" rel="noopener" ' +
+    var shot;
+    if (f.pages) {
+      var imgs = "";
+      for (var pi = 1; pi <= f.pages; pi++) {
+        imgs += '<img class="page" src="./pages/' + encodeURIComponent(f.id) + '/page-' +
+          ("00" + pi).slice(-3) + '.jpg" alt="Page ' + pi + ' of ' + f.pages + '" loading="lazy">';
+      }
+      shot = '<div class="pages" data-pages="' + f.pages + '">' + imgs + '</div>';
+    } else if (f.thumb) {
+      shot = '<a class="pv-shot" href="' + esc(f.web) + '" target="_blank" rel="noopener" ' +
         'aria-label="Open ' + esc(f.name) + ' in Drive">' +
         '<img src="./' + esc(f.thumb) + '" alt="" loading="lazy" ' +
-        'onerror="this.parentNode.classList.add(\'fail\')"></a>'
-      : '<div class="pv-neutral" style="--subj-accent:' + esc(s.accent) + '">' +
+        'onerror="this.parentNode.classList.add(\'fail\')"></a>';
+    } else {
+      shot = '<div class="pv-neutral" style="--subj-accent:' + esc(s.accent) + '">' +
         '<span class="pv-type">' + esc(f.label) + '</span>' +
         '<span class="pv-name">' + esc(f.name) + '</span>' +
         '<span class="pv-note">No page image is published for this file</span></div>';
+    }
     html += '<div class="frame">' +
       '<div class="pv-head"><span class="live" aria-hidden="true"></span>' +
       '<span class="lbl">Preview</span><span class="nm">' + esc(f.name) + "</span></div>" +
       shot +
       '<div class="pv-cap">' +
-      (f.thumb
-        ? (f.kind === "video" ? "Opening frame" : "First page") + " \u00b7 served from this site"
-        : "Open the file to read it") +
+      (f.pages
+        ? f.pages + (f.pages === 1 ? " page" : " pages") + " \u00b7 served from this site \u00b7 the whole file opens in Drive"
+        : f.thumb
+          ? (f.kind === "video" ? "Opening frame" : "First page") + " \u00b7 served from this site"
+          : "Open the file to read it") +
       "</div></div>";
     html += foot();
     app.innerHTML = html;

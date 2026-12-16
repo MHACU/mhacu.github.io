@@ -229,3 +229,7 @@ footer.foot{margin:28px 0 0;padding:12px 0 0;border-top:1px solid var(--line);co
 /* GPA clarity */
 .gpa-of{font-family:var(--mono);font-size:11px;color:var(--ink);opacity:.7;margin-inline-start:4px}
 .gpa-note{margin:10px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+
+/* stacked page reader */
+.pages{display:flex;flex-direction:column;gap:8px;background:var(--wash);padding:8px;border:1px solid var(--line);border-radius:var(--radius-sm)}
+.pages img.page{display:block;width:100%;height:auto;background:var(--surface);border:1px solid var(--line);border-radius:4px}
