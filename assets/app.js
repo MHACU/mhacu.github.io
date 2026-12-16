@@ -299,7 +299,7 @@
         return;
       }
       stage.innerHTML = '<video controls playsinline preload="metadata" poster="./assets/poster.jpg">' +
-        '<source src="./intro.mp4" type="video/mp4">Your browser cannot play this video.</video>';
+        '<source src="./intro.mp4?v=2" type="video/mp4">Your browser cannot play this video.</video>';
       stage.hidden = false;
       btn.setAttribute("aria-expanded", "true");
       var v2 = stage.querySelector("video");
