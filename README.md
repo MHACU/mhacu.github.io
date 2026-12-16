@@ -1,7 +1,7 @@
 # ACU — Engineering Hub
 
 A static hub for first-year engineering at Ahram Canadian University: seven subjects,
-their five sections, the real files inside them, and the exam timetable. No login, no
+their five study sections and Videos section, the real files inside them, and the exam timetable. No login, no
 backend, no build step at serve time — GitHub Pages serves these files as they are.
 
 ## Files
@@ -28,8 +28,8 @@ backend, no build step at serve time — GitHub Pages serves these files as they
 
 ## Rules the site keeps
 
-- Five sections per subject, in the same order everywhere; the intro video walks those five.
-- No name, student ID, email or grades anywhere in this repository.
+- Five study sections followed by Videos, in the same order for every subject.
+- Only the approved author credit or mark may appear. Student ID, personal email and grades stay off the site.
 - One current version per file where several exist; older ones fold under
   "previous versions". The generator only groups files on an explicit version marker and
   never guesses from upload time.

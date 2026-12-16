@@ -4,7 +4,38 @@
 
   var CAT = null, TT = null, SUBJ = {}, INDEX = [];
   var app = document.getElementById("app");
-  var HOME_SEARCH = "";
+  var active = null, cameFrom = "", store = Object.create(null), pagers = Object.create(null), PAGE = 12;
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  try { store = Object.assign(Object.create(null), JSON.parse(sessionStorage.getItem("acu-view-state") || "{}")); } catch (_) {}
+  function routeState(key) {
+    return store[key] || (store[key] = { y: 0, pages: {}, opened: {} });
+  }
+  function remember() {
+    if (!active) return;
+    var st = routeState(active.key);
+    st.y = scrollY;
+    app.querySelectorAll("details[data-state]").forEach(function (d) { st.opened[d.dataset.state] = d.open; });
+    try { sessionStorage.setItem("acu-view-state", JSON.stringify(store)); } catch (_) {}
+  }
+  function readRoute(hash) {
+    var clean = (hash || "#/").replace(/^#/, ""), i = clean.indexOf("?");
+    var path = i < 0 ? clean : clean.slice(0,i), params = new URLSearchParams(i < 0 ? "" : clean.slice(i+1));
+    if (!/^\/(?:[a-z0-9_-]+\/?)*$/i.test(path)) path = "/invalid";
+    var q = (params.get("q") || "").slice(0,160), from = params.get("from") || "";
+    return { path: path, q: q, from: from, key: "#" + path + (q ? "?q=" + encodeURIComponent(q) : "") };
+  }
+  function backLink(href, label) {
+    return '<a class="backlink" data-back href="' + esc(href) + '"><span aria-hidden="true">&#8592;</span> Back to ' + esc(label) + '</a>';
+  }
+  function backlinkName(key, fallback) {
+    var a = readRoute(key), parts = a.path.split("/").filter(Boolean), subject = SUBJ[parts[1]];
+    if (a.q) return "search results";
+    if (a.path === "/") return "subjects";
+    if (!subject) return fallback;
+    if (parts[0] === "x" && subject.extras[+parts[2]]) return subject.extras[+parts[2]].name;
+    var sec = subject.sections.find(function (x) { return x.id === parts[2]; });
+    return sec ? sec.title : subject.name;
+  }
 
   var ICON = {
     search: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>',
@@ -22,8 +53,8 @@
   /* ---------- data ---------- */
   function load() {
     return Promise.all([
-      fetch("./catalogue.json").then(function (r) { return r.json(); }),
-      fetch("./data/timetable.json").then(function (r) { return r.json(); })
+      fetch("./catalogue.json").then(function (r) { if (!r.ok) throw new Error("Catalogue unavailable"); return r.json(); }),
+      fetch("./data/timetable.json").then(function (r) { if (!r.ok) throw new Error("Timetable unavailable"); return r.json(); })
     ]).then(function (res) {
       CAT = res[0]; TT = res[1];
       CAT.subjects.forEach(function (s) {
@@ -35,10 +66,13 @@
             });
           });
         });
-        s.extras.forEach(function (x) {
+        s.files_at_root.forEach(function (f) {
+          INDEX.push({ f: f, s: s, sec: { id: "root", title: "Subject files", href: "#/s/" + s.id }, key: (f.name + " " + s.name + " " + s.code + " subject files").toLowerCase() });
+        });
+        s.extras.forEach(function (x, idx) {
           x.groups.forEach(function (g) {
             g.files.forEach(function (f) {
-              INDEX.push({ f: f, s: s, sec: { num: "", title: x.name, id: "" }, key: (f.name + " " + s.name + " " + s.code + " " + x.name).toLowerCase() });
+              INDEX.push({ f: f, s: s, sec: { num: "", title: x.name, id: "x" + idx, href: "#/x/" + s.id + "/" + idx }, key: (f.name + " " + s.name + " " + s.code + " " + x.name).toLowerCase() });
             });
           });
         });
@@ -93,23 +127,25 @@
     var sub = showPath
       ? item.s.name + " \u203a " + item.sec.title + (f.group ? " \u203a " + f.group : "")
       : "";
-    return '<a class="frow k-' + esc(f.kind) + '" href="#/f/' + f.id + '">' +
-      badge(f) +
-      '<span class="fmain"><span class="fname">' + esc(f.name) + "</span>" +
-      '<span class="fsub">' + (sub ? esc(sub) + " \u00b7 " : "") + esc(f.date_label || "") + "</span></span></a>";
+    var href = "#/f/" + encodeURIComponent(f.id) + "?from=" + encodeURIComponent(active.key);
+    return '<a class="frow k-' + esc(f.kind) + '" href="' + esc(href) + '">' +
+      '<span class="fmain"><span class="fname">' + esc(f.name) + '</span>' +
+      (sub ? '<span class="fpath">' + esc(sub) + '</span>' : '') +
+      '<span class="fsub">' + esc(f.date ? prettyDate(f.date) : 'Date not listed') + '</span></span>' + badge(f) + '</a>';
   }
 
   function sectionRow(s, sec) {
+    var shortBlurbs = {"02":"Sheets, past papers and mocks", "04":"Submissions and projects"};
     var inner = '<span class="num">' + esc(sec.num) + "</span>" +
       '<span class="main"><span class="t">' + esc(sec.title) +
       (sec.count ? "" : ' <span class="chip warm">\u0642\u064a\u062f \u0627\u0644\u0625\u0639\u062f\u0627\u062f</span>') +
-      "</span><span class=\"d\">" + esc(sec.blurb) + "</span></span>" +
+      "</span><span class=\"d\">" + esc(shortBlurbs[sec.id] || sec.blurb) + "</span></span>" +
       (sec.count ? '<span class="cnt">' + sec.count + " file" + (sec.count === 1 ? "" : "s") + "</span>" + ICON.arrow : "");
     if (!sec.count) return '<div class="r soon">' + inner + "</div>";
     return '<a class="r" href="#/s/' + s.id + "/" + sec.id + '">' + inner + "</a>";
   }
 
-  function englishExamsCard() {
+  function englishExamsCard(expanded) {
     var rows = (TT.levels && TT.levels.rows) || [];
     if (!rows.length) return '';
     function examRow(r) {
@@ -122,7 +158,7 @@
     return '<section class="next next-english" aria-label="English exam sittings">' +
       '<div class="english-exam-heading"><span class="lbl">Next exams \u00b7 English</span><span class="english-exam-count">' + rows.length + ' sittings</span></div>' +
       '<div class="english-exam-first">' + examRow(rows[0]) + '</div>' +
-      (rows.length > 1 ? '<details class="english-exam-list"><summary>' + (rows.length - 1) + ' more sittings</summary><div class="english-exam-items">' + rows.slice(1).map(examRow).join('') + '</div></details>' : '') +
+      (rows.length > 1 ? '<details class="english-exam-list" data-state="exam-sittings"' + ((routeState(active.key).opened["exam-sittings"] ?? expanded) ? ' open' : '') + '><summary>' + (rows.length - 1) + ' more sittings</summary><div class="english-exam-items">' + rows.slice(1).map(examRow).join('') + '</div></details>' : '') +
       '</section>';
   }
 
@@ -137,8 +173,8 @@
     html += '<p class="lede">First year \u00b7 Fall 2026 \u00b7 ' + total + " files from the Drive.</p>";
     html += '</div><div class="home-mark"><img class="signature-mark" src="./assets/mh-signature-small-36-48px-ink.svg" alt="MH"></div></div>';
     html += introBlock();
-    html += searchBox("q-home", "Search every subject, section and file", HOME_SEARCH);
-    html += '<div id="home-search-res"></div>';
+    html += searchBox("q-home", "Search subjects and files", active.q);
+    html += '<div id="home-search-res"></div><div id="home-rest">';
 
     var english = englishExamsCard();
     if (english) html += english;
@@ -155,11 +191,10 @@
     CAT.subjects.forEach(function (s) {
       html += '<a class="subj" href="#/s/' + s.id + '">' +
         '<span class="n">' + esc(s.num) + "</span>" +
-        '<span class="nm">' + esc(s.name) + "</span>" +
-        '<span class="cd">' + esc(s.code) + "</span>" +
-        '<span class="ct">' + s.count + " files</span></a>";
+        '<span class="subject-name"><span class="nm">' + esc(s.name) + '</span><span class="cd">' + esc(s.code) + '</span></span>' +
+        '<span class="ct"><b>' + s.count + '</b> files</span>' + ICON.arrow + '</a>';
     });
-    html += "</div>";
+    html += "</div></div>";
 
     html += foot();
     app.innerHTML = html;
@@ -172,7 +207,7 @@
       '<button class="intro-row" type="button" id="intro-toggle" aria-expanded="false">' +
       '<img class="intro-thumb" src="./assets/poster.jpg" alt="" width="56" height="34">' +
       '<span class="intro-meta"><b>Start here</b>' +
-      '<span>The two-minute tour of the Drive</span></span>' +
+      '<span>The two-minute tour of the hub</span></span>' +
       '<span class="play" aria-hidden="true"></span></button>' +
       '<div class="intro-stage" id="intro-stage" hidden></div></div>';
   }
@@ -201,17 +236,16 @@
 
   /* ---------- subject ---------- */
   function viewSubject(s) {
-    document.documentElement.style.setProperty("--accent", s.accent);
-    var html = crumbs([{ label: "Home", href: "#/" }, { label: s.name }]);
+    var html = crumbs([{ label: "Home", href: "#/" }, { label: s.name }]) + backLink("#/", "subjects");
     html += '<p class="eyebrow"><span class="dot"></span>Subject ' + esc(s.num) + "</p>";
-    html += '<h1>' + esc(s.name) + ' <span class="code">' + esc(s.code) + "</span></h1>";
+    html += '<h1 class="subject-title">' + esc(s.name) + ' <span class="code">' + esc(s.code) + "</span></h1>";
     html += '<p class="lede">' + esc(s.full) + "</p>";
     html += '<div class="statrow"><span><b>' + s.sections.length + "</b> sections</span>" +
       "<span><b>" + s.count + "</b> files</span>" +
       (s.updated ? "<span>Updated <b>" + esc(prettyDate(s.updated)) + "</b></span>" : "") + "</div>";
-    html += searchBox("q-sub", "Search in " + s.name, "");
+    html += searchBox("q-sub", "Search in " + s.name, active.q);
 
-    html += '<div class="rows" id="sub-rows">';
+    html += '<div id="subject-search-res"></div><div id="subject-rest"><div class="rows" id="sub-rows">';
     s.sections.forEach(function (sec) { html += sectionRow(s, sec); });
     html += "</div>";
 
@@ -227,14 +261,9 @@
     }
 
     if (s.files_at_root.length) {
-      html += '<div class="sechead" style="margin-top:22px"><h2>Subject files</h2></div><div class="flist">';
-      s.files_at_root.forEach(function (f) {
-        html += '<a class="frow k-' + esc(f.kind) + '" href="#/f/' + f.id + '">' + badge(f) +
-          '<span class="fmain"><span class="fname">' + esc(f.name) + "</span>" +
-          '<span class="fsub">' + esc(f.date_label) + "</span></span></a>";
-      });
-      html += "</div>";
+      html += '<div class="sechead" style="margin-top:22px"><h2>Subject files</h2></div>' + renderFileList(s.files_at_root, "root");
     }
+    html += '</div>';
     html += '<p class="hint">Every file stays where it is in the Drive. Opening one shows a preview here with a link out.</p>';
     html += foot();
     app.innerHTML = html;
@@ -243,21 +272,21 @@
 
   /* ---------- section ---------- */
   function viewSection(s, sec) {
-    document.documentElement.style.setProperty("--accent", s.accent);
+    var subjectHref = "#/s/" + s.id;
     var html = crumbs([
       { label: "Home", href: "#/" },
-      { label: s.name, href: "#/s/" + s.id },
+      { label: s.name, href: subjectHref },
       { label: sec.title }
-    ]);
-    html += '<p class="eyebrow"><span class="dot"></span>' + esc(s.name) + "</p>";
-    html += "<h1>" + esc(sec.num + " \u2014 " + sec.title) + "</h1>";
+    ]) + backLink(subjectHref, s.name);
+    html += '<p class="eyebrow"><span class="dot"></span>' + esc(s.num + " · " + s.name) + "</p>";
+    html += "<h1>" + esc(sec.num + " · " + sec.title) + "</h1>";
     html += '<p class="lede">' + esc(sec.blurb) + " \u00b7 " + sec.count + " file" + (sec.count === 1 ? "" : "s") + "</p>";
-    html += searchBox("q-sec", "Search in this section", "");
+    html += searchBox("q-sec", "Search in this section", active.q);
 
-    html += '<div id="sec-body">';
-    sec.groups.forEach(function (g) {
-      if (g.name) html += '<div class="grouphead">' + esc(g.name) + "</div>";
-      html += renderFileList(g.files);
+    html += '<div id="section-search-res"></div><div id="sec-body">';
+    sec.groups.forEach(function (g, idx) {
+      if (g.name) html += '<h2 class="grouphead">' + esc(g.name) + "</h2>";
+      html += renderFileList(g.files, "section-" + idx);
     });
     html += "</div>";
     if (!sec.count) html = html.replace('<div id="sec-body"></div>', "");
@@ -267,19 +296,27 @@
     wireSearch("q-sec", "section", s, sec);
   }
 
-  function renderFileList(files) {
-    var out = '<div class="flist">';
-    var prev = [];
-    files.forEach(function (f) {
-      if (f.previous) { prev.push(f); return; }
-      out += fileRow({ f: f }, false);
-    });
-    out += "</div>";
-    if (prev.length) {
-      out += '<details class="versions"><summary>' + prev.length + " previous version" +
-        (prev.length === 1 ? "" : "s") + "</summary>";
-      prev.forEach(function (f) { out += fileRow({ f: f }, false); });
-      out += "</details>";
+  function byDate(a,b) {
+    return String(b.date || "").localeCompare(a.date || "") || a.name.localeCompare(b.name);
+  }
+  function pageRows(id, items) {
+    pagers[id] = items;
+    return '<div class="flist" data-pagebox="' + id + '">' + pageContent(id, items) + '</div>';
+  }
+  function pageContent(id, items) {
+    var limit = routeState(active.key).pages[id] || PAGE;
+    var tail = items.length - limit;
+    return items.slice(0,limit).map(function (it) { return fileRow(it, !!it.s); }).join("") +
+      (tail > 0 ? '<div class="more"><button type="button" data-more="' + id + '">Load more <span>(' + tail + ' left)</span></button></div>' : '');
+  }
+  function renderFileList(files, id) {
+    var current = files.filter(function(f) { return !f.previous; }).sort(byDate);
+    var older = files.filter(function(f) { return f.previous; }).sort(byDate);
+    var out = current.length ? pageRows(id, current.map(function(f) { return {f:f}; })) : '';
+    if (older.length) {
+      var fold = id + '-older';
+      out += '<details class="versions" data-state="' + fold + '"' + (routeState(active.key).opened[fold] ? ' open' : '') +
+        '><summary>Older versions (' + older.length + ')</summary>' + pageRows(fold, older.map(function(f) { return {f:f}; })) + '</details>';
     }
     return out;
   }
@@ -289,23 +326,26 @@
     var hit = fileById(id);
     if (!hit) { viewNotFound(); return; }
     var f = hit.f, s = hit.s, sec = hit.sec;
-    document.documentElement.style.setProperty("--accent", s.accent);
-    var back = sec.id ? "#/s/" + s.id + "/" + sec.id : "#/s/" + s.id;
+    var subjectHref = "#/s/" + s.id;
+    var ancestor = sec.href || (sec.id ? subjectHref + "/" + sec.id : subjectHref);
+    var candidate = readRoute(active.from);
+    var back = active.from && /^\/(?:$|s\/|x\/)/.test(candidate.path) ? candidate.key : ancestor;
+    var backLabel = backlinkName(back, sec.title);
     var trail = [
       { label: "Home", href: "#/" },
       { label: s.name, href: "#/s/" + s.id }
     ];
-    if (sec.id) trail.push({ label: sec.title, href: back });
-    var html = crumbs(trail);
-    html += '<p class="eyebrow"><span class="dot"></span>' + esc(s.name) + "</p>";
+    if (ancestor !== subjectHref) trail.push({ label: sec.title, href: ancestor });
+    trail.push({ label: "File" });
+    var html = crumbs(trail) + backLink(back, backLabel);
+    html += '<p class="eyebrow"><span class="dot"></span>' + esc(s.num + " · " + s.name) + "</p>";
     html += '<h1 class="viewer-title">' + esc(f.name) + "</h1>";
     html += '<p class="viewer-meta">' + esc(sec.title) +
       (f.group ? " \u203a " + esc(f.group) : "") + " \u00b7 " + esc(f.label) +
-      (f.date_label ? " \u00b7 " + esc(f.date_label) : "") + "</p>";
+      (f.date_label ? " \u00b7 " + esc(prettyDate(f.date || "")) : "") + "</p>";
     html += '<div class="actions">' +
       '<a class="btn primary" href="' + esc(f.web) + '" target="_blank" rel="noopener">Open in Drive</a>' +
-      '<a class="btn" href="' + esc(f.download) + '" target="_blank" rel="noopener">Download</a>' +
-      '<a class="btn" href="' + back + '">\u2190 Back</a></div>';
+      '<a class="btn" href="' + esc(f.download) + '" target="_blank" rel="noopener">Download</a></div>';
     html += '<div class="frame">' +
       '<div class="pv-head"><span class="live" aria-hidden="true"></span>' +
       '<span class="lbl">Preview</span><span class="nm">' + esc(f.name) + "</span>" +
@@ -321,7 +361,6 @@
       " \u00b7 tap to open the whole file in Drive</div></div>";
     html += foot();
     app.innerHTML = html;
-    window.scrollTo(0, 0);
   }
 
 
@@ -329,12 +368,14 @@
   function viewTimetable() {
     var ex = nextExam();
     var list = examList();
-    var html = crumbs([{ label: "Home", href: "#/" }, { label: "Exam timetable" }]);
+    var html = crumbs([{ label: "Home", href: "#/" }, { label: "Exam timetable" }]) + backLink("#/", "subjects");
     html += '<p class="eyebrow"><span class="dot"></span>Fall 2026</p>';
     html += "<h1>Exam timetable</h1>";
-    html += '<p class="lede">' + esc(TT.intro || "") + "</p>";
+    html += '<p class="lede">' + esc(TT.levels && TT.levels.rows.length ? "English sittings are listed below. The rest of the finals schedule has not been released yet." : (TT.intro || "")) + "</p>";
 
-    if (ex) {
+    var english = englishExamsCard(true);
+    if (english) html += english;
+    else if (ex) {
       html += '<div class="exam-hero"><span class="lbl">Next exam</span>' +
         '<div class="who">' + esc(ex.course) + " \u00b7 " + esc(ex.code) + "</div>" +
         '<div class="when">' + esc(ex.day_label) + " \u00b7 " + esc(ex.time_label) + "</div>" +
@@ -360,17 +401,6 @@
     html += "</div>";
     html += '<p class="tnote">' + (TT.footnote || "") + "</p>";
 
-    if (TT.levels && TT.levels.rows && TT.levels.rows.length) {
-      html += '<details class="levels"><summary>' + esc(TT.levels.title) + "</summary><table><thead><tr>";
-      TT.levels.cols.forEach(function (c) { html += "<th>" + esc(c) + "</th>"; });
-      html += "</tr></thead><tbody>";
-      TT.levels.rows.forEach(function (r) {
-        html += "<tr>";
-        r.forEach(function (c) { html += "<td>" + esc(c) + "</td>"; });
-        html += "</tr>";
-      });
-      html += "</tbody></table></details>";
-    }
     html += foot();
     app.innerHTML = html;
   }
@@ -404,68 +434,57 @@
   }
 
   function resultsHtml(items, q) {
-    if (!items.length) return '<p class="res-count">Nothing matches \u201c' + esc(q) + "\u201d.</p>";
-    var html = '<p class="res-count">' + items.length + " result" + (items.length === 1 ? "" : "s") +
-      (items.length >= 40 ? " \u00b7 showing the first 40" : "") + "</p>";
-    html += '<div class="res">';
-    items.slice(0, 40).forEach(function (it) {
-      html += '<a class="r" href="#/f/' + it.f.id + '"><span class="t">' + esc(it.f.name) + "</span>" +
-        '<span class="p"><span class="s" style="background:' + it.s.accent + '"></span>' +
-        esc(it.s.name) + " \u203a " + esc(it.sec.title) + (it.f.group ? " \u203a " + esc(it.f.group) : "") +
-        " \u00b7 " + esc(it.f.label) + "</span></a>";
-    });
-    html += "</div>";
-    return html;
+    if (!items.length) return '<div class="empty" role="status"><b>No matching files</b><p>Try a shorter title, a subject code or another word.</p></div>';
+    return '<p class="res-count" role="status">' + items.length + ' result' + (items.length === 1 ? '' : 's') + '</p>' + pageRows('results', items);
   }
 
   function wireSearch(inputId, where, s, sec) {
     var box = document.querySelector('[data-search="' + inputId + '"]');
     if (!box) return;
-    var input = byId(inputId);
-    var target = byId("home-search-res") || byId("sub-rows") || byId("sec-body");
-    var timer = null;
-
-    function update() {
-      var q = input.value;
+    var input = byId(inputId), timer;
+    var target = byId(where === "home" ? "home-search-res" : where === "subject" ? "subject-search-res" : "section-search-res");
+    var rest = byId(where === "home" ? "home-rest" : where === "subject" ? "subject-rest" : "sec-body");
+    function update(sync) {
+      if (!input.isConnected) return;
+      var q = input.value.slice(0,160);
+      var key = "#" + active.path + (q ? "?q=" + encodeURIComponent(q) : "");
+      if (sync && active.key !== key) {
+        if (active.q.trim().length < 2) remember();
+        history.replaceState(null, "", key);
+        active.q = q; active.key = key;
+      }
       box.classList.toggle("has", !!q);
-      if (where === "home") HOME_SEARCH = q;
-      if (q.trim().length < 2) {
-        if (where === "home") { target.innerHTML = ""; byId("home-rest").hidden = false; }
-        else if (where === "subject") { viewSubject(s); byId("q-sub").value = q; byId("q-sub").focus(); }
-        else { viewSection(s, sec); byId("q-sec").value = q; byId("q-sec").focus(); }
+      var searching = q.trim().length >= 2;
+      if (rest) rest.hidden = searching;
+      if (!searching) {
+        target.innerHTML = '';
+        if (sync && rest) {
+          var plain = routeState(active.key);
+          rest.querySelectorAll('details[data-state]').forEach(function(d) { d.open = !!plain.opened[d.dataset.state]; });
+        }
         return;
       }
-      var scope = where === "subject" ? s.id : null;
-      var hits = runSearch(q, scope);
+      var hits = runSearch(q, where === "home" ? null : s.id);
       if (where === "section") hits = hits.filter(function (it) { return it.sec.id === sec.id; });
       target.innerHTML = resultsHtml(hits, q);
-      if (where === "home") { var rest = byId("home-rest"); if (rest) rest.hidden = hits.length > 0; }
     }
-
-    input.addEventListener("input", function () {
-      clearTimeout(timer);
-      timer = setTimeout(update, 120);
-    });
-    var clr = box.querySelector(".clr");
-    if (clr) clr.addEventListener("click", function () {
-      input.value = "";
-      clearTimeout(timer);
-      update();
-      input.focus();
-    });
+    input.addEventListener('input', function() { clearTimeout(timer); timer = setTimeout(function(){ update(true); },100); });
+    input.addEventListener('keydown', function(e) { if (e.key === 'Enter') { clearTimeout(timer); update(true); } });
+    box.querySelector('.clr').addEventListener('click', function() { clearTimeout(timer); input.value=''; update(true); input.focus(); });
+    update(false);
   }
 
   /* ---------- misc ---------- */
   function prettyDate(iso) {
     var m = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-    var p = iso.split("-");
-    return parseInt(p[2], 10) + " " + m[parseInt(p[1], 10) - 1] + " " + p[0];
+    var d = /^([0-9]{4})-([0-9]{2})-([0-9]{2})/.exec(iso);
+    return d && m[+d[2]-1] ? (+d[3] + " " + m[+d[2]-1] + " " + d[1]) : "Date not listed";
   }
 
   function foot() {
     return '<footer class="foot">Generated from the study Drive on <b>' + esc(CAT.generated_label) +
       "</b>. File names, dates and folders are shown exactly as they are in the Drive; nothing was moved, renamed or re-uploaded. " +
-      "Five sections per subject, and the intro video walks the same five.</footer>";
+      "Each subject has five study sections and a Videos section.</footer>";
   }
 
   function viewNotFound() {
@@ -475,46 +494,45 @@
 
   /* ---------- router ---------- */
   function route() {
-    var h = (location.hash || "#/").replace(/^#/, "");
-    var parts = h.split("/").filter(Boolean);
-    document.documentElement.style.setProperty("--accent", "#12151c");
-    document.body.scrollTop = 0;
-
-    if (parts[0] === "timetable") { setTab("timetable"); viewTimetable(); return; }
-    if (parts[0] === "f" && parts[1]) { setTab("home"); viewFile(parts[1]); return; }
-    if (parts[0] === "s" && parts[1]) {
-      var s = SUBJ[parts[1]];
-      if (!s) { setTab("home"); viewNotFound(); return; }
-      setTab("home");
-      if (parts[2]) {
-        var sec = null;
-        for (var i = 0; i < s.sections.length; i++) if (s.sections[i].id === parts[2]) sec = s.sections[i];
-        if (sec) { viewSection(s, sec); return; }
-      }
-      viewSubject(s); return;
-    }
-    if (parts[0] === "x" && parts[1]) {
-      var sx = SUBJ[parts[1]], idx = parseInt(parts[2], 10);
-      if (sx && sx.extras[idx]) { setTab("home"); viewExtra(sx, sx.extras[idx]); return; }
-    }
-    setTab("home");
-    viewHome();
+    var state = readRoute(location.hash);
+    if (active && active.key === state.key && active.from === state.from) return;
+    var prev = active;
+    remember();
+    cameFrom = prev && prev.key || "";
+    active = state; pagers = Object.create(null);
+    var parts = state.path.split("/").filter(Boolean);
+    setTab(parts[0] === 'timetable' ? 'timetable' : 'home');
+    if (!parts.length) viewHome();
+    else if (parts[0] === 'timetable' && parts.length === 1) viewTimetable();
+    else if (parts[0] === 'f' && parts.length === 2) viewFile(parts[1]);
+    else if (parts[0] === 's' && SUBJ[parts[1]]) {
+      var sub = SUBJ[parts[1]], sec = sub.sections.find(function(x) { return x.id === parts[2]; });
+      if (parts.length === 2) viewSubject(sub);
+      else if (parts.length === 3 && sec) viewSection(sub, sec);
+      else viewNotFound();
+    } else if (parts[0] === 'x' && SUBJ[parts[1]] && SUBJ[parts[1]].extras[+parts[2]] && parts.length === 3) {
+      viewExtra(SUBJ[parts[1]], SUBJ[parts[1]].extras[+parts[2]], +parts[2]);
+    } else viewNotFound();
+    var y = routeState(state.key).y;
+    window.scrollTo(0, y);
+    var renderedY = window.scrollY;
+    requestAnimationFrame(function() { if (active === state && window.scrollY === renderedY && renderedY !== y) window.scrollTo(0,y); });
   }
 
-  function viewExtra(s, x) {
-    document.documentElement.style.setProperty("--accent", s.accent);
-    var html = crumbs([{ label: "Home", href: "#/" }, { label: s.name, href: "#/s/" + s.id }, { label: x.name }]);
-    html += "<h1>" + esc(x.name) + "</h1>";
-    html += '<p class="lede">' + esc(s.name) + " \u00b7 " + x.count + " files</p>";
-    html += searchBox("q-sec", "Search in this folder", "");
-    html += '<div id="sec-body">';
-    x.groups.forEach(function (g) {
-      if (g.name) html += '<div class="grouphead">' + esc(g.name) + "</div>";
-      html += renderFileList(g.files);
+  function viewExtra(s, x, idx) {
+    var parent = "#/s/" + s.id;
+    var html = crumbs([{ label: "Home", href: "#/" }, { label: s.name, href: parent }, { label: x.name }]) + backLink(parent,s.name);
+    html += '<p class="eyebrow">' + esc(s.num + ' · ' + s.name) + '</p><h1>' + esc(x.name) + '</h1>';
+    html += '<p class="lede">' + esc(s.name) + ' · ' + x.count + ' files</p>';
+    html += searchBox('q-sec', 'Search in this folder', active.q);
+    html += '<div id="section-search-res"></div><div id="sec-body">';
+    x.groups.forEach(function (g,i) {
+      if (g.name) html += '<h2 class="grouphead">' + esc(g.name) + '</h2>';
+      html += renderFileList(g.files,'extra-'+i);
     });
-    html += "</div>" + foot();
+    html += '</div>' + foot();
     app.innerHTML = html;
-    wireSearch("q-sec", "section", s, { id: "", title: x.name });
+    wireSearch('q-sec','section',s,{id:'x'+idx,title:x.name});
   }
 
   function setTab(name) {
@@ -524,11 +542,28 @@
     }
   }
 
+  app.addEventListener('click', function(e) {
+    var more = e.target.closest('[data-more]');
+    if (more) {
+      var id = more.dataset.more, box = more.closest('[data-pagebox]'), batch = pagers[id], data = routeState(active.key);
+      if (!batch || !box) return;
+      var before = data.pages[id] || PAGE, tail = Math.min(batch.length, before + PAGE);
+      data.pages[id] = tail;
+      var holder = more.parentNode;
+      holder.insertAdjacentHTML('beforebegin', batch.slice(before, tail).map(function(it) { return fileRow(it, !!it.s); }).join(''));
+      if (tail < batch.length) more.innerHTML = 'Load more <span>(' + (batch.length - tail) + ' left)</span>';
+      else { var last = holder.previousElementSibling; holder.remove(); if (last) last.focus({preventScroll:true}); }
+      return;
+    }
+    var back = e.target.closest('[data-back]');
+    if (back && !e.metaKey && !e.ctrlKey && back.getAttribute('href') === cameFrom) { e.preventDefault(); history.back(); }
+  });
+  window.addEventListener('pagehide', remember);
   window.addEventListener("hashchange", route);
   load().then(function () {
     route();
     document.documentElement.setAttribute("data-ready", "1");
   }).catch(function (e) {
-    app.innerHTML = '<div class="empty">The catalogue could not be loaded.<br>' + esc(e.message) + "</div>";
+    app.innerHTML = '<div class="empty" role="alert"><b>The hub could not load</b><p>Refresh to try again.</p><button type="button" id="retry">Reload</button></div>'; byId("retry").addEventListener("click", function(){ location.reload(); });
   });
 })();
