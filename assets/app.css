@@ -165,9 +165,8 @@ footer.foot{margin:28px 0 0;padding:12px 0 0;border-top:1px solid var(--line);co
 .exam-count .meta.halls{font-size:12px;line-height:1.4;overflow-wrap:anywhere}
 .exam-hero .note{overflow-wrap:anywhere}
 
-/* build freshness stamp */
-.built{margin:6px 0 0;font-family:var(--mono);font-size:11.5px;letter-spacing:.01em;color:var(--muted)}
-.built b{font-weight:600;color:var(--ink);opacity:.8}
+/* quiet author credit under the counts */
+.credit{margin:9px 0 0;font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 
 /* the sittings expander: a quiet link, not a button */
 .english-exam-list > summary{list-style:none;display:flex;align-items:center;gap:8px;padding-inline-start:2px}
@@ -176,3 +175,13 @@ footer.foot{margin:28px 0 0;padding:12px 0 0;border-top:1px solid var(--line);co
 .english-exam-list > summary .morelabel{letter-spacing:.01em;border-top:0;padding:0}
 .english-exam-list > summary .chev{width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .16s ease;flex:0 0 auto}
 .english-exam-list[open] > summary .chev{transform:rotate(45deg)}
+
+/* continue studying */
+.resume .who{font-weight:600;font-size:15.5px;line-height:1.3;overflow-wrap:anywhere;display:block}
+.resume .when{color:var(--muted);font-size:13px}
+
+/* neutral card where no page image is published */
+.pv-neutral{display:flex;flex-direction:column;gap:7px;justify-content:center;align-items:flex-start;min-height:220px;padding:22px 18px;background:color-mix(in srgb,var(--subj-accent,#0B7C8C) 9%,var(--surface));border:1px solid var(--line);border-radius:var(--radius-sm)}
+.pv-type{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--subj-accent,#0B7C8C)}
+.pv-name{font-weight:600;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.pv-note{color:var(--muted);font-size:12.5px}

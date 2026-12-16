@@ -281,11 +281,12 @@
     html += '<p class="eyebrow"><span class="dot"></span>Engineering Hub</p>';
     html += "<h1>Every subject, one place.</h1>";
     html += '<p class="lede">First year \u00b7 Fall 2026 \u00b7 ' + total + " files from the Drive.</p>";
-    html += '<p class="built">Catalogue built <b>' + esc(builtLabel()) + "</b></p>";
+    html += '<p class="credit">Mazen Haitham</p>';
     html += '</div><div class="home-mark"><img class="signature-mark" src="./assets/mh-signature-small-36-48px-ink.svg" alt="MH"></div></div>';
     html += introBlock();
     html += searchBox("q-home", "Search subjects and files", active.q);
     html += '<div id="home-search-res"></div><div id="home-rest">';
+    html += resumeCard();
 
     var english = englishExamsCard();
     if (ex && ex.date) {
@@ -441,9 +442,32 @@
   }
 
   /* ---------- viewer ---------- */
+  function rememberLast(id) {
+    try { localStorage.setItem("acu.last", JSON.stringify({ id: id, ts: Date.now() })); } catch (e) {}
+  }
+  function lastOpened() {
+    var raw = null;
+    try { raw = localStorage.getItem("acu.last"); } catch (e) { return null; }
+    if (!raw) return null;
+    var rec = null;
+    try { rec = JSON.parse(raw); } catch (e) { return null; }
+    if (!rec || !rec.id) return null;
+    var hit = fileById(rec.id);
+    return hit ? hit : null;
+  }
+  function resumeCard() {
+    var hit = lastOpened();
+    if (!hit) return "";
+    return '<a class="next resume" href="#/f/' + encodeURIComponent(hit.f.id) + '">' +
+      '<span class="main"><span class="lbl">Continue studying</span>' +
+      '<span class="who">' + esc(hit.f.name) + '</span>' +
+      '<span class="when">' + esc(hit.s.name) + (hit.sec.title ? ' \u203a ' + esc(hit.sec.title) : '') + '</span></span>' +
+      '<span class="go">Open \u203a</span></a>';
+  }
   function viewFile(id) {
     var hit = fileById(id);
     if (!hit) { viewNotFound(); return; }
+    rememberLast(id);
     var f = hit.f, s = hit.s, sec = hit.sec;
     var subjectHref = "#/s/" + s.id;
     var ancestor = sec.href || (sec.id ? subjectHref + "/" + sec.id : subjectHref);
@@ -465,19 +489,24 @@
     html += '<div class="actions">' +
       '<a class="btn primary" href="' + esc(f.web) + '" target="_blank" rel="noopener">Open in Drive</a>' +
       '<a class="btn" href="' + esc(f.download) + '" target="_blank" rel="noopener">Download</a></div>';
+    var shot = f.thumb
+      ? '<a class="pv-shot" href="' + esc(f.web) + '" target="_blank" rel="noopener" ' +
+        'aria-label="Open ' + esc(f.name) + ' in Drive">' +
+        '<img src="./' + esc(f.thumb) + '" alt="" loading="lazy" ' +
+        'onerror="this.parentNode.classList.add(\'fail\')"></a>'
+      : '<div class="pv-neutral" style="--subj-accent:' + esc(s.accent) + '">' +
+        '<span class="pv-type">' + esc(f.label) + '</span>' +
+        '<span class="pv-name">' + esc(f.name) + '</span>' +
+        '<span class="pv-note">No page image is published for this file</span></div>';
     html += '<div class="frame">' +
       '<div class="pv-head"><span class="live" aria-hidden="true"></span>' +
-      '<span class="lbl">Preview</span><span class="nm">' + esc(f.name) + "</span>" +
-      '<a class="pv-btn" href="' + esc(f.preview) + '" target="_blank" rel="noopener">Full preview</a></div>' +
-      '<a class="pv-shot" href="' + esc(f.web) + '" target="_blank" rel="noopener" ' +
-      'aria-label="Open ' + esc(f.name) + ' in Drive">' +
-      '<img src="https://drive.google.com/thumbnail?id=' + esc(f.id) + '&sz=w1000" alt="" loading="lazy" ' +
-      'onerror="this.parentNode.classList.add(\'fail\')"></a>' +
+      '<span class="lbl">Preview</span><span class="nm">' + esc(f.name) + "</span></div>" +
+      shot +
       '<div class="pv-cap">' +
-      (f.kind === "video" ? "Opening frame"
-        : /^(archive|text|page|html)$/.test(f.kind) ? "This file has no page image"
-        : "First page") +
-      " \u00b7 tap to open the whole file in Drive</div></div>";
+      (f.thumb
+        ? (f.kind === "video" ? "Opening frame" : "First page") + " \u00b7 served from this site"
+        : "Open the file to read it") +
+      "</div></div>";
     html += foot();
     app.innerHTML = html;
   }
@@ -608,9 +637,7 @@
   }
 
   function foot() {
-    return '<footer class="foot">Generated from the study Drive on <b>' + esc(builtLabel()) +
-      "</b>. File names, dates and folders are shown exactly as they are in the Drive; nothing was moved, renamed or re-uploaded. " +
-      "Sections follow the same order in every subject, and a subject shows the sections its folder actually holds.</footer>" + sheetStamp();
+    return sheetStamp();
   }
 
   function viewNotFound() {
