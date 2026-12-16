@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var CAT = null, TT = null, SUBJ = {}, INDEX = [];
+  var CAT = null, TT = null, FIN = null, SUBJ = {}, INDEX = [];
   var app = document.getElementById("app");
   /* Decor variant: opt-in through ?decor=1 so the plain build stays byte-identical. */
   var DECOR = (location.search.match(/[?&]decor=([0-3])(?:&|$)/) || [])[1];
@@ -89,9 +89,10 @@
   function load() {
     return Promise.all([
       fetch("./catalogue.json").then(function (r) { if (!r.ok) throw new Error("Catalogue unavailable"); return r.json(); }),
-      fetch("./data/timetable.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("Timetable unavailable"); return r.json(); })
+      fetch("./data/timetable.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("Timetable unavailable"); return r.json(); }),
+      fetch("./data/finals.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     ]).then(function (res) {
-      CAT = res[0]; TT = res[1];
+      CAT = res[0]; TT = res[1]; FIN = res[2];
       CAT.subjects.forEach(function (s) {
         SUBJ[s.id] = s;
         s.sections.forEach(function (sec) {
@@ -183,11 +184,6 @@
     if (days > 1) return "in " + days + " days";
     return "";
   }
-  function sittingPhrase() {
-    var s = nextSitting();
-    if (!s) return "";
-    return phraseForDays(s.days);
-  }
   function countdownPhrase() {
     var ex = nextExam();
     if (ex && ex.date) {
@@ -254,27 +250,8 @@
     return '<a class="r" href="#/s/' + s.id + "/" + sec.id + '">' + inner + "</a>";
   }
 
-  function englishExamsCard(expanded) {
-    var rows = (TT.levels && TT.levels.rows) || [];
-    if (!rows.length) return '';
-    function examRow(r) {
-      var label = (r[2] || 'Level not listed').split(/\s+[\u2013\u2014]\s+/);
-      return '<div class="english-exam-row"><b>' + esc(label[0]) + '</b>' +
-        '<span class="english-exam-time">' + esc(r[0] || 'Date not listed') + ' \u00b7 ' + esc(r[1] || 'Time not listed') + '</span>' +
-        (label[1] ? '<span class="english-exam-meta">' + esc(label[1]) + '</span>' : '') +
-        '<span class="english-exam-meta">Format: ' + esc(r[3] || 'not listed in the timetable') + '</span></div>';
-    }
-    var rest = rows.slice(1).filter(Boolean);
-    return '<section class="next next-english" aria-label="English exam sittings">' +
-      '<div class="english-exam-heading"><span class="lbl">English sittings \u00b7 every level</span><span class="english-exam-count">' + (sittingPhrase() ? 'first ' + esc(sittingPhrase()) + ' \u00b7 ' : '') + rows.length + ' sittings</span></div>' +
-      '<div class="english-exam-first">' + examRow(rows[0]) + '</div>' +
-      (rest.length ? '<details class="english-exam-list" data-state="exam-sittings"' + ((routeState(active.key).opened["exam-sittings"] ?? expanded) ? ' open' : '') + '><summary><span class="chev" aria-hidden="true"></span><span class="morelabel">more</span></summary><div class="english-exam-items">' + rest.map(examRow).join('') + '</div></details>' : '') +
-      '</section>';
-  }
-
   /* ---------- home ---------- */
   function viewHome() {
-    var ex = nextExam();
     var total = CAT.subjects.reduce(function (n, s) { return n + s.count; }, 0);
     var html = "";
     html += '<div class="home-heading"><div class="home-heading-copy">';
@@ -288,25 +265,9 @@
     html += '<div id="home-search-res"></div><div id="home-rest">';
     html += resumeCard();
 
-    var english = englishExamsCard();
-    if (ex && ex.date) {
-      html += '<a class="next" href="#/timetable">' +
-        '<span class="main"><span class="lbl">Next exam \u00b7 ' + esc(ex.course) + '</span>' +
-        '<span class="who">' + esc(ex.code) + '</span>' +
-        '<span class="when">' + esc(ex.day_label) + " \u00b7 " + esc(ex.time_label) + '</span></span>' +
-        '<span class="go">' + esc(countdownPhrase()) + " \u203a</span></a>";
-    } else if (ex) {
-      html += '<a class="next" href="#/timetable">' +
-        '<span class="main"><span class="lbl">Next exam</span>' +
-        '<span class="who">' + esc(ex.course) + " \u00b7 " + esc(ex.code) + "</span>" +
-        '<span class="when">' + esc(ex.day_label) + " \u00b7 " + esc(ex.time_label) + "</span></span>" +
-        '<span class="go">' + (ex.status === "confirmed" ? "Confirmed" : "Not confirmed") + " \u203a</span></a>";
-    }
-    if (english) html += english;
-
     html += '<div class="sechead"><h2>Your subjects</h2><span class="n">\u00b7 07</span></div>';
-    html += '<a class="gpa-card" href="#/gpa"><span class="gpa-card-lbl">GPA</span>' +
-      '<span class="gpa-card-main"><b>Finals only</b><span>What each final gives you, and the GPA it adds up to. Calculated on this device.</span></span>' +
+    html += '<a class="exams-card" href="#/finals"><span class="exams-card-lbl">FINALS</span>' +
+      '<span class="exams-card-main"><b>Finals material</b><span>Model papers, past papers, practice and worked solutions, subject by subject.</span></span>' +
       '<span class="go">Open \u203a</span></a>';
     html += '<div class="subj-grid">';
     CAT.subjects.forEach(function (s) {
@@ -365,7 +326,6 @@
       "<span><b>" + s.count + "</b> files</span>" +
       (s.updated ? "<span>Updated <b>" + esc(prettyDate(s.updated)) + "</b></span>" : "") + "</div>";
     html += canvasBand(s);
-    html += examCountCard();
     html += searchBox("q-sub", "Search in " + s.name, active.q);
 
     html += '<div id="subject-search-res"></div><div id="subject-rest"><div class="rows" id="sub-rows">';
@@ -650,6 +610,46 @@
     refresh();
   }
 
+  /* ---------- finals material ---------- */
+  function viewFinals() {
+    var html = crumbs([{ label: "Home", href: "#/" }, { label: "Finals material" }]) + backLink("#/", "subjects");
+    html += '<p class="eyebrow"><span class="dot"></span>Finals material</p>';
+    html += "<h1>Finals material</h1>";
+    html += '<p class="lede">What each subject has for the final: model and practice papers, past papers, practice sets and worked solutions.</p>';
+    if (!FIN || !FIN.subjects || !FIN.subjects.length) {
+      html += '<p class="fin-empty">This list could not be loaded. Refresh to try again.</p>';
+      html += foot();
+      app.innerHTML = html;
+      return;
+    }
+    FIN.subjects.forEach(function (s) {
+      html += '<section class="fin-subj">';
+      html += '<div class="fin-head"><b>' + esc(s.name) + '</b><span class="fin-code">' + esc(s.code) + "</span></div>";
+      if (!s.items.length) {
+        html += '<p class="fin-empty">Nothing held for this subject yet.</p>';
+      } else {
+        html += '<ul class="fin-list">';
+        s.items.forEach(function (it) {
+          html += '<li><a href="#/f/' + esc(it.id) + '">' + esc(it.label) + '</a>' +
+            '<span class="fin-what">' + esc(it.what) + "</span>";
+          if (it.kind === "videos") {
+            html += '<div class="fin-video">' + (it.video
+              ? '<video controls playsinline preload="none"' + (it.thumb ? ' poster="./' + esc(it.thumb) + '"' : '') +
+                '><source src="./' + esc(it.video) + '" type="video/mp4">Your browser cannot play this video.</video>'
+              : '<div class="embed"><iframe src="https://drive.google.com/file/d/' + esc(it.id) +
+                '/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="' + esc(it.name) + '"></iframe></div>') +
+              '<span class="fin-cap">' + (it.video ? "Played from this site" : "Played from Drive \u00b7 this recording is not copied onto the site") + '</span></div>';
+          }
+          html += "</li>";
+        });
+        html += "</ul>";
+      }
+      html += "</section>";
+    });
+    html += foot();
+    app.innerHTML = html;
+  }
+
   /* ---------- games (secondary) ---------- */
   function viewGames() {
     var html = crumbs([{ label: "Home", href: "#/" }, { label: "Games" }]) + backLink("#/", "subjects");
@@ -670,7 +670,6 @@
     html += "<h1>Exam timetable</h1>";
     html += '<p class="lede">' + esc(TT.intro || "") + "</p>";
 
-    var english = englishExamsCard(true);
     if (ex) {
       html += '<div class="exam-hero"><span class="lbl">Next exam \u00b7 ' + esc(countdownPhrase()) + '</span>' +
         '<div class="who">' + esc(ex.course) + " \u00b7 " + esc(ex.code) + "</div>" +
@@ -680,8 +679,6 @@
         '<div class="row"><span class="chip ' + (ex.status === "confirmed" ? "done" : "warm") + '">' +
         (ex.status === "confirmed" ? "Confirmed" : "Not confirmed") + "</span></div></div>";
     }
-    if (english) html += english;
-
     html += '<div class="sechead"><h2>Full schedule</h2><span class="n">\u00b7 07</span></div>';
     html += '<div class="sched">';
     list.forEach(function (e) {
@@ -700,10 +697,26 @@
         "</div>";
     });
     html += "</div>";
+    html += englishSittings();
     html += '<p class="tnote">' + (TT.footnote || "") + "</p>";
 
     html += foot();
     app.innerHTML = html;
+  }
+
+  function englishSittings() {
+    var rows = (TT.levels && TT.levels.rows) || [];
+    if (!rows.length) return "";
+    var html = '<details class="sittings" data-state="sittings"' + (routeState(active.key).opened["sittings"] ? ' open' : '') + '>' +
+      '<summary><span class="chev" aria-hidden="true"></span>' +
+      '<span class="morelabel">' + esc((TT.levels.title || "English level sittings") + " \u00b7 " + rows.length + " rows") + '</span></summary>' +
+      '<ul class="sittings-list">';
+    rows.forEach(function (r) {
+      html += '<li><b>' + esc(r[2] || "Level not listed") + '</b>' +
+        '<span class="st-when">' + esc(r[0] || "Date not listed") + " \u00b7 " + esc(r[1] || "Time not listed") + '</span></li>';
+    });
+    html += "</ul></details>";
+    return html;
   }
 
   function statusChip(e) {
@@ -785,11 +798,35 @@
     return d && m[+d[2]-1] ? (+d[3] + " " + m[+d[2]-1] + " " + d[1]) : "Date not listed";
   }
 
+  /* One fixed line per page, picked from the path so it never changes between visits. */
+  var FOOT_LINES = [
+    "You don't have to understand it all tonight. There's always a next page.",
+    "Confusion is what learning feels like from the inside.",
+    "Small repeated effort beats one heroic night.",
+    "Done badly today is still further than perfect tomorrow.",
+    "You are allowed to start again as many times as it takes.",
+    "The page you are avoiding is usually the one that matters.",
+    "Nobody remembers the night you almost gave up.",
+    "Understanding arrives late, and then all at once.",
+    "Reading it twice is not a waste. It is the work.",
+    "You are further along than you think, and slower than you hoped. Both are fine.",
+    "A mark is a measurement, not a verdict.",
+    "Come back to it tomorrow with a clearer head.",
+    "The hour you put in counts, even when it does not feel like it did.",
+    "If it is not clicking, the explanation is often the problem, not you.",
+    "Ask the question you think is too simple to ask.",
+    "Leave tomorrow's you a note: what you got, and what you did not."
+  ];
+  function footLine() {
+    var path = (active && active.path) || (location.hash || "#/").replace(/[?#].*$/, "");
+    var h = 0;
+    for (var i = 0; i < path.length; i++) { h = (h * 31 + path.charCodeAt(i)) % 1000003; }
+    return FOOT_LINES[h % FOOT_LINES.length];
+  }
   function foot() {
     return '<footer class="foot"><div class="foot-block">' +
       '<span class="foot-rule" aria-hidden="true"></span>' +
-      '<p class="foot-eyebrow">You don\'t have to understand it all tonight.</p>' +
-      '<p class="foot-line">There\'s always a next page.</p></div></footer>' + sheetStamp();
+      '<p class="foot-line">' + esc(footLine()) + '</p></div></footer>' + sheetStamp();
   }
 
   function viewNotFound() {
@@ -820,6 +857,7 @@
     else if (parts[0] === 'timetable' && parts.length === 1) viewTimetable();
     else if (parts[0] === 'gpa' && parts.length === 1) viewGpa();
     else if (parts[0] === 'games' && parts.length === 1) viewGames();
+    else if (parts[0] === 'finals' && parts.length === 1) viewFinals();
     else if (parts[0] === 'f' && parts.length === 2) viewFile(parts[1]);
     else if (parts[0] === 's' && SUBJ[parts[1]]) {
       var sub = SUBJ[parts[1]], sec = sub.sections.find(function(x) { return x.id === parts[2]; });

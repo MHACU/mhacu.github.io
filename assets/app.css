@@ -225,7 +225,7 @@ footer.foot{margin:28px 0 0;padding:12px 0 0;border-top:1px solid var(--line);co
 .foot-block{display:flex;flex-direction:column;align-items:center;gap:11px}
 .foot-rule{display:block;width:40px;height:1px;background:var(--exam-edge,#B5822E);opacity:.85}
 .foot-eyebrow{margin:0;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);line-height:1.5}
-.foot-line{margin:0;font-size:20px;line-height:1.35;font-weight:600;color:var(--accent);max-width:22ch}
+.foot-line{margin:0;font-size:22px;line-height:1.5;font-weight:600;color:#0A5F6B;max-width:26ch;letter-spacing:.002em}
 
 /* GPA clarity */
 .gpa-of{font-family:var(--mono);font-size:11px;color:var(--ink);opacity:.7;margin-inline-start:4px}
@@ -245,3 +245,39 @@ footer.foot{margin:28px 0 0;padding:12px 0 0;border-top:1px solid var(--line);co
 
 /* one-line note on a file page */
 .file-note{margin:6px 0 12px;font-size:13px;line-height:1.45;color:var(--muted);border-inline-start:2px solid var(--exam-edge,#B5822E);padding-inline-start:10px}
+
+/* Finals material card (same shape as the GPA card it replaces) */
+.exams-card{display:flex;align-items:center;gap:12px;margin:0 0 10px;padding:14px 16px;border:1px solid var(--line);border-inline-start:3px solid var(--accent);border-radius:var(--radius);background:var(--surface);text-decoration:none}
+.exams-card-lbl{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--accent)}
+.exams-card-main{display:flex;flex-direction:column;gap:2px;min-width:0}
+.exams-card-main b{font-size:15.5px}
+.exams-card-main span{color:var(--muted);font-size:13px;line-height:1.35}
+.exams-card .go{margin-inline-start:auto;color:var(--accent);font-weight:600;font-size:13px;white-space:nowrap}
+
+/* Finals material page */
+.fin-subj{padding:16px 0 6px;border-top:1px solid var(--line)}
+.fin-subj:first-of-type{border-top:0;padding-top:4px}
+.fin-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.fin-head b{font-size:16.5px}
+.fin-code{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.fin-list{list-style:none;margin:6px 0 0;padding:0}
+.fin-list li{padding:9px 0;border-top:1px solid var(--line)}
+.fin-list li:first-child{border-top:0}
+.fin-list a{color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.35}
+.fin-list a:hover{text-decoration:underline}
+.fin-what{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.fin-empty{color:var(--muted);font-size:13.5px;margin:8px 0 0}
+.fin-video{margin:10px 0 2px;max-width:520px}
+.fin-video video{width:100%;display:block;border-radius:var(--radius-sm);background:#000}
+
+/* English level sittings, kept in the timetable tab only */
+.sittings{margin:12px 0 0;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.sittings>summary{display:flex;align-items:center;gap:8px;padding:11px 14px;cursor:pointer;list-style:none;color:var(--muted);font-size:13px}
+.sittings>summary::-webkit-details-marker{display:none}
+.sittings-list{list-style:none;margin:0;padding:0 14px 10px}
+.sittings-list li{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}
+.sittings-list li:first-child{border-top:0}
+.sittings-list b{font-weight:600}
+.st-when{color:var(--muted);font-family:var(--mono);font-size:12px}
+.fin-video .embed{border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;background:var(--raised)}
+.fin-cap{display:block;color:var(--muted);font-size:11.5px;margin-top:6px}
