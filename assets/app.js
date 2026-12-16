@@ -881,15 +881,204 @@
     app.innerHTML = html;
   }
 
-  /* ---------- games (secondary) ---------- */
+  /* ---------- games: the question bank ---------- */
+  var GQ = null, GTOPIC = {}, GSUBJ = [];
+  function loadQuiz() {
+    if (GQ) return Promise.resolve(GQ);
+    return fetch("./games/questions.json", { cache: "force-cache" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d) return null;
+        GQ = d;
+        d.topics.forEach(function (t) { GTOPIC[t.id] = t; });
+        GSUBJ = d.subjects;
+        return d;
+      })
+      .catch(function () { return null; });
+  }
+  function quizProgress() {
+    var st = { topics: {}, runs: 0 };
+    try { var raw = localStorage.getItem("acu.quiz.v1"); if (raw) st = JSON.parse(raw); } catch (e) {}
+    if (!st.topics) st.topics = {};
+    return st;
+  }
+  function saveQuiz(st) { try { localStorage.setItem("acu.quiz.v1", JSON.stringify(st)); } catch (e) {} }
+  function topicAcc(st, id) {
+    var t = st.topics[id];
+    if (!t || !(t.r + t.w)) return null;
+    return t.r / (t.r + t.w);
+  }
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; }
+    return a;
+  }
   function viewGames() {
     var html = crumbs([{ label: "Home", href: "#/" }, { label: "Games" }]) + backLink("#/", "subjects");
     html += '<p class="eyebrow"><span class="dot"></span>Between study sessions</p>';
     html += "<h1>Games</h1>";
-    html += '<p class="lede">Nothing here yet. The hub holds the material first; games come after the study pages are solid.</p>';
-    html += '<p class="hint">This page is a placeholder so the tab has an honest destination. Say what belongs in it and it gets built.</p>';
+    html += '<p class="lede">A question bank built from his own lectures and sheets. Every question carries the lecture it came from.</p>';
+    html += '<div id="games-body"><p class="fin-empty">Loading the questions\u2026</p></div>';
     html += foot();
     app.innerHTML = html;
+    var body = byId("games-body");
+    function boot(d) {
+      if (!d) { body.innerHTML = '<p class="fin-empty">The question bank could not be loaded. Refresh to try again.</p>'; return; }
+      startScreen();
+    }
+    if (GQ) boot(GQ); else loadQuiz().then(boot);
+
+    function startScreen() {
+      var st = quizProgress();
+      var total = GQ.count || GQ.questions.length;
+      var h = '<p class="q-count">' + total + " questions \u00b7 " + GSUBJ.length + " subjects \u00b7 " + GQ.topics.length + " topics</p>";
+      h += '<div class="q-modes">';
+      [["quick", "Quick 10", "Ten random questions"], ["topic", "Topic drill", "Only one topic you pick"],
+       ["timed", "Timed", "Ten questions against the clock"], ["weak", "Weakest first", "The topics you score lowest on"],
+       ["full", "Full run", "Every question in the subject you pick"]].forEach(function (m) {
+        h += '<button type="button" class="q-mode" data-mode="' + m[0] + '"><b>' + m[1] + "</b><span>" + m[2] + "</span></button>";
+      });
+      h += "</div>";
+      h += '<div class="q-subj"><span class="q-lbl">Subject</span>';
+      h += '<button type="button" class="q-chip on" data-subj="">All seven</button>';
+      GSUBJ.forEach(function (s) {
+        h += '<button type="button" class="q-chip" data-subj="' + esc(s.id) + '">' + esc(s.name) + "</button>";
+      });
+      h += "</div>";
+      h += '<div class="q-topicrow" id="q-topicrow" hidden><span class="q-lbl">Topic</span><select id="q-topic"></select></div>';
+      if (st.runs) h += '<p class="q-note">' + st.runs + " runs finished on this device.</p>";
+      body.innerHTML = h;
+      var subject = "";
+      function fillTopics() {
+        var sel = byId("q-topic");
+        sel.innerHTML = "";
+        GQ.topics.filter(function (t) { return !subject || t.s === subject; }).forEach(function (t) {
+          var o = document.createElement("option"); o.value = t.id; o.textContent = t.name; sel.appendChild(o);
+        });
+      }
+      Array.prototype.forEach.call(body.querySelectorAll(".q-chip"), function (c) {
+        c.addEventListener("click", function () {
+          Array.prototype.forEach.call(body.querySelectorAll(".q-chip"), function (x) { x.classList.remove("on"); });
+          c.classList.add("on"); subject = c.getAttribute("data-subj"); fillTopics();
+        });
+      });
+      Array.prototype.forEach.call(body.querySelectorAll(".q-mode"), function (b) {
+        b.addEventListener("click", function () {
+          var mode = b.getAttribute("data-mode");
+          if (mode === "topic") {
+            byId("q-topicrow").hidden = false; fillTopics();
+            byId("q-topic").focus();
+            var go = byId("q-topic-go");
+            if (!go) {
+              var btn = document.createElement("button");
+              btn.type = "button"; btn.className = "btn primary"; btn.id = "q-topic-go"; btn.textContent = "Start";
+              byId("q-topicrow").appendChild(btn);
+              btn.addEventListener("click", function () { run(mode, subject, byId("q-topic").value); });
+            }
+            return;
+          }
+          run(mode, subject, "");
+        });
+      });
+    }
+
+    function pool(mode, subject, topic, st) {
+      var base = GQ.questions.filter(function (q) {
+        if (subject && q.s !== subject) return false;
+        if (mode === "topic" && q.t !== topic) return false;
+        return true;
+      });
+      if (mode === "full") return shuffle(base.slice());
+      if (mode === "weak") {
+        var by = {};
+        base.forEach(function (q) { (by[q.t] = by[q.t] || []).push(q); });
+        var order = Object.keys(by).sort(function (a, b) {
+          var aa = topicAcc(st, a), bb = topicAcc(st, b);
+          return (aa == null ? 1.1 : aa) - (bb == null ? 1.1 : bb);
+        });
+        var picked = [];
+        order.slice(0, 3).forEach(function (t) { picked = picked.concat(shuffle(by[t].slice()).slice(0, 4)); });
+        return shuffle(picked);
+      }
+      return shuffle(base.slice()).slice(0, 10);
+    }
+
+    function run(mode, subject, topic) {
+      var st = quizProgress();
+      var list = pool(mode, subject, topic, st);
+      if (!list.length) { body.innerHTML = '<p class="fin-empty">No questions in that pick.</p>'; return; }
+      var idx = 0, right = 0, wrongTopics = {};
+      renderQ();
+      function renderQ() {
+        if (idx >= list.length) return finish();
+        var q = list[idx];
+        var opts = q.ty === "tf" ? ["True", "False"] : q.o;
+        var h = '<div class="q-run"><div class="q-runhead"><span class="q-lbl">' + (mode === "full" ? "Question " : "") + (idx + 1) + " of " + list.length + "</span>" +
+          '<span class="q-score">' + right + " right</span>" +
+          (mode === "timed" ? '<span class="q-clock" id="q-clock">' + (q.tsec || 20) + "s</span>" : "") + "</div>";
+        h += '<p class="q-stem">' + esc(q.q) + "</p>";
+        h += '<div class="q-opts">';
+        opts.forEach(function (o, i) {
+          h += '<button type="button" class="q-opt" data-i="' + i + '"><span class="q-key">' + String.fromCharCode(65 + i) + "</span>" + esc(o) + "</button>";
+        });
+        h += "</div><div class=\"q-fb\" id=\"q-fb\" aria-live=\"polite\"></div>";
+        h += '<div class="q-actions"><button type="button" class="btn primary" id="q-next" hidden>Next</button></div></div>';
+        body.innerHTML = h;
+        var answered = false, timer = null, left = q.tsec || 20;
+        if (mode === "timed") {
+          timer = setInterval(function () {
+            left -= 1;
+            var el = byId("q-clock");
+            if (el) el.textContent = left + "s";
+            if (left <= 0) { clearInterval(timer); if (!answered) answer(-1); }
+          }, 1000);
+        }
+        function answer(choice) {
+          if (answered) return;
+          answered = true;
+          if (timer) clearInterval(timer);
+          var ok = choice === q.a;
+          var t = st.topics[q.t] || (st.topics[q.t] = { r: 0, w: 0 });
+          if (ok) { right += 1; t.r += 1; } else { t.w += 1; wrongTopics[q.t] = (wrongTopics[q.t] || 0) + 1; }
+          saveQuiz(st);
+          Array.prototype.forEach.call(body.querySelectorAll(".q-opt"), function (b, i) {
+            b.disabled = true;
+            if (i === q.a) b.classList.add("ok");
+            if (i === choice && !ok) b.classList.add("bad");
+          });
+          var fb = byId("q-fb");
+          var why = (!ok && choice >= 0 && q.w && q.w[choice]) ? q.w[choice] : "";
+          fb.innerHTML = '<p class="q-verdict">' + (ok ? "Right." : choice < 0 ? "Time ran out." : "Not that one.") + "</p>" +
+            (why ? '<p class="q-why">' + esc(why) + "</p>" : "") +
+            '<p class="q-r">' + esc(q.r || "") + "</p>" +
+            '<p class="q-src">' + esc(q.src || "") + "</p>";
+          byId("q-next").hidden = false;
+          byId("q-next").focus();
+        }
+        Array.prototype.forEach.call(body.querySelectorAll(".q-opt"), function (b) {
+          b.addEventListener("click", function () { answer(+b.getAttribute("data-i")); });
+        });
+        byId("q-next").addEventListener("click", function () { idx += 1; renderQ(); });
+      }
+      function finish() {
+        st.runs = (st.runs || 0) + 1; saveQuiz(st);
+        var ids = Object.keys(wrongTopics).sort(function (a, b) { return wrongTopics[b] - wrongTopics[a]; }).slice(0, 3);
+        var h = '<div class="q-end"><p class="q-endscore">' + right + " of " + list.length + " right</p>";
+        if (ids.length) {
+          h += '<p class="q-lbl">Worth another look</p><ul class="q-worst">';
+          ids.forEach(function (id) {
+            var t = GTOPIC[id] || { name: id, src: "", s: "" };
+            var href = "#/s/" + esc(t.s) + "?q=" + encodeURIComponent(t.name);
+            h += '<li><a href="' + href + '">' + esc(t.name) + "</a><span>" + esc(t.src || "") + "</span></li>";
+          });
+          h += "</ul>";
+        } else {
+          h += '<p class="q-note">Nothing went wrong in that run.</p>';
+        }
+        h += '<div class="q-actions"><button type="button" class="btn primary" id="q-again">Another run</button></div></div>';
+        body.innerHTML = h;
+        byId("q-again").addEventListener("click", startScreen);
+      }
+    }
   }
 
   /* ---------- timetable ---------- */
