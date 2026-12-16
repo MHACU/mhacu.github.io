@@ -1,0 +1,35 @@
+{
+  "intro": "Fall 2026 finals. One date is confirmed by the faculty; the rest of the schedule has not been released yet.",
+  "exams": [
+    {
+      "id": "eng",
+      "course": "English",
+      "code": "LNG001n",
+      "date": "2026-12-23",
+      "day_label": "Wed 23 Dec",
+      "time_label": "10:00 \u2013 12:00",
+      "status": "confirmed",
+      "order": 1,
+      "note": "ENG 101 \u2014 the level you are registered in. English sits by level across 21\u201323 Dec; this is your row."
+    },
+    { "id": "mech", "course": "Mechanics", "code": "BSE005n", "date": "", "day_label": "", "time_label": "", "status": "pending", "order": 2, "note": "" },
+    { "id": "phys", "course": "Physics", "code": "BSE003n", "date": "", "day_label": "", "time_label": "", "status": "pending", "order": 3, "note": "" },
+    { "id": "math", "course": "Math", "code": "BSE001n", "date": "", "day_label": "", "time_label": "", "status": "pending", "order": 4, "note": "" },
+    { "id": "chem", "course": "Chemistry", "code": "BSE008n", "date": "", "day_label": "", "time_label": "", "status": "pending", "order": 5, "note": "" },
+    { "id": "draw", "course": "Drawing", "code": "BSE007n", "date": "", "day_label": "", "time_label": "", "status": "pending", "order": 6, "note": "" },
+    { "id": "eth", "course": "Ethics", "code": "HUM001n", "date": "", "day_label": "", "time_label": "", "status": "pending", "order": 7, "note": "" }
+  ],
+  "footnote": "The finals window is expected to open on 25 or 26 December, and that is not confirmed by an official source. The six rows above get a date here the day the faculty publishes the schedule. Midterm dates, 1\u201312 November, are in the archive folder.",
+  "levels": {
+    "title": "English placement exams, 21\u201323 December \u2014 every level",
+    "cols": ["Day", "Time", "Level and faculties"],
+    "rows": [
+      ["Mon 21 Dec", "10:00 \u2013 12:00", "ENG Foundation \u2014 Computer Science, Engineering, Design and Arts, Mass Communication"],
+      ["Mon 21 Dec", "12:30 \u2013 14:30", "ENG Foundation \u2014 Physical Therapy, Dentistry, Pharmacy, Business Administration"],
+      ["Tue 22 Dec", "10:00 \u2013 12:00", "ENG 99 \u2014 all faculties"],
+      ["Tue 22 Dec", "12:30 \u2013 14:30", "ENG 100 \u2014 all faculties"],
+      ["Wed 23 Dec", "10:00 \u2013 12:00", "ENG 101 \u2014 all faculties"],
+      ["Wed 23 Dec", "12:30 \u2013 14:30", "ENG 102 \u2014 all faculties"]
+    ]
+  }
+}
