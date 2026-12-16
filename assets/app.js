@@ -305,6 +305,9 @@
     if (english) html += english;
 
     html += '<div class="sechead"><h2>Your subjects</h2><span class="n">\u00b7 07</span></div>';
+    html += '<a class="gpa-card" href="#/gpa"><span class="gpa-card-lbl">GPA</span>' +
+      '<span class="gpa-card-main"><b>Finals only</b><span>What each final gives you, and the GPA it adds up to. Calculated on this device.</span></span>' +
+      '<span class="go">Open \u203a</span></a>';
     html += '<div class="subj-grid">';
     CAT.subjects.forEach(function (s) {
       html += '<a class="subj" href="#/s/' + s.id + '">' +
@@ -512,6 +515,127 @@
   }
 
 
+  /* ---------- GPA (finals only, computed on the device) ---------- */
+  var GPA_COURSES = [
+    { code: "BSE001n", name: "Mathematics (1)", credits: 3, weight: 70, weightSource: "coursework 30, so the final is 70" },
+    { code: "BSE003n", name: "Physics (1)", credits: 3, weight: 60, weightSource: "" },
+    { code: "BSE005n", name: "Mechanics", credits: 3, weight: 40, weightSource: "coursework 60, so the final is 40" },
+    { code: "BSE007n", name: "Drawing", credits: 3, weight: 40, weightSource: "coursework 60, so the final is 40" },
+    { code: "BSE008n", name: "Chemistry", credits: 3, weight: null, weightSource: "" },
+    { code: "HUM001n", name: "Ethics", credits: 2, weight: 70, weightSource: "mid 30 + final 70" },
+    { code: "LNG001n", name: "English (1)", credits: 2, weight: 40, weightSource: "coursework 60, so the final is 40" }
+  ];
+  var GPA_SCALE = [
+    [90, "A", 4.0], [85, "A-", 3.7], [80, "B+", 3.3], [75, "B", 3.0], [70, "B-", 2.7],
+    [65, "C+", 2.3], [60, "C", 2.0], [55, "C-", 1.7], [50, "D+", 1.3], [45, "D", 1.0], [0, "F", 0]
+  ];
+  function gpaState() {
+    var st = null;
+    try { st = JSON.parse(localStorage.getItem("acu.gpa") || "null"); } catch (e) { st = null; }
+    if (!st || typeof st !== "object") st = {};
+    st.weights = st.weights || {};
+    st.marks = st.marks || {};
+    return st;
+  }
+  function saveGpa(st) { try { localStorage.setItem("acu.gpa", JSON.stringify(st)); } catch (e) {} }
+  function weightOf(st, c) {
+    var w = st.weights[c.code];
+    if (w === undefined || w === null || w === "") return c.weight;
+    var n = Number(w);
+    return isFinite(n) && n > 0 && n <= 100 ? n : c.weight;
+  }
+  function letterFor(pct) {
+    for (var i = 0; i < GPA_SCALE.length; i++) if (pct >= GPA_SCALE[i][0]) return { min: GPA_SCALE[i][0], letter: GPA_SCALE[i][1], points: GPA_SCALE[i][2] };
+    return { min: 0, letter: "F", points: 0 };
+  }
+  function gpaTotals(st) {
+    var credits = 0, points = 0, counted = 0;
+    GPA_COURSES.forEach(function (c) {
+      var w = weightOf(st, c), raw = st.marks[c.code];
+      if (w == null || raw === undefined || raw === null || raw === "") return;
+      var mark = Number(raw);
+      if (!isFinite(mark) || mark < 0) return;
+      var pct = Math.max(0, Math.min(100, (mark / w) * 100));
+      credits += c.credits; points += letterFor(pct).points * c.credits; counted++;
+    });
+    return { credits: credits, gpa: credits ? points / credits : null, counted: counted };
+  }
+  function viewGpa() {
+    var st = gpaState();
+    var html = crumbs([{ label: "Home", href: "#/" }, { label: "GPA" }]) + backLink("#/", "subjects");
+    html += '<p class="eyebrow"><span class="dot"></span>Finals only</p>';
+    html += "<h1>GPA</h1>";
+    html += '<p class="lede">Each course counts by its final exam alone. No midterm enters the input or the maths. Weights you set here stay on this device.</p>';
+    html += '<div class="gpa-rows" id="gpa-rows">';
+    GPA_COURSES.forEach(function (c) {
+      var w = weightOf(st, c), mark = st.marks[c.code];
+      html += '<div class="gpa-row" data-code="' + esc(c.code) + '">' +
+        '<div class="gpa-top"><b>' + esc(c.name) + '</b><span class="gpa-code">' + esc(c.code) + " \u00b7 " + c.credits + ' cr</span></div>' +
+        '<div class="gpa-inputs">' +
+        '<label>Final weight %<input class="gpa-w" type="number" inputmode="numeric" min="1" max="100" step="1" value="' + esc(w == null ? "" : w) + '" placeholder="set"' + (w == null ? ' aria-label="Final weight for ' + esc(c.name) + ', not recorded"' : '') + '></label>' +
+        '<label>Your final mark<input class="gpa-m" type="number" inputmode="numeric" min="0" max="100" step="0.5" value="' + esc(mark == null ? "" : mark) + '" placeholder="\u2014"' + (w == null ? ' disabled' : '') + '></label>' +
+        '<span class="gpa-out" aria-live="polite"></span></div>' +
+        (c.weightSource ? '<span class="gpa-src">' + esc(c.weightSource) + '</span>' : '<span class="gpa-src">Final weight not recorded in the course files; set it and it stays on this device.</span>') +
+        "</div>";
+    });
+    html += "</div>";
+    html += '<div class="gpa-sum"><span class="lbl">GPA so far</span><b id="gpa-value">\u2014</b><span class="gpa-sub" id="gpa-sub"></span></div>';
+    html += '<details class="gpa-scale"><summary><span class="chev" aria-hidden="true"></span><span class="morelabel">scale used</span></summary><div class="gpa-scale-body">' +
+      GPA_SCALE.map(function (r) { return "<span>" + r[0] + "+ = " + r[1] + " (" + r[2].toFixed(1) + ")</span>"; }).join("") +
+      "</div></details>";
+    html += foot();
+    app.innerHTML = html;
+    wireGpa();
+  }
+  function wireGpa() {
+    var st = gpaState();
+    function refresh() {
+      var totals = gpaTotals(st);
+      GPA_COURSES.forEach(function (c) {
+        var row = document.querySelector('.gpa-row[data-code="' + c.code + '"]');
+        if (!row) return;
+        var w = weightOf(st, c), raw = st.marks[c.code], out = row.querySelector('.gpa-out');
+        if (w == null) { out.textContent = "weight needed"; out.className = "gpa-out"; return; }
+        if (raw === undefined || raw === null || raw === "") { out.textContent = "\u2014"; out.className = "gpa-out"; return; }
+        var pct = Math.max(0, Math.min(100, (Number(raw) / w) * 100));
+        var g = letterFor(pct);
+        out.textContent = pct.toFixed(1) + "% \u00b7 " + g.letter;
+        out.className = "gpa-out";
+      });
+      var val = document.getElementById("gpa-value"), sub = document.getElementById("gpa-sub");
+      if (!val) return;
+      if (totals.gpa == null) { val.textContent = "\u2014"; sub.textContent = "Enter a final mark to start."; }
+      else {
+        val.textContent = totals.gpa.toFixed(2);
+        sub.textContent = "over " + totals.credits + " credits, " + totals.counted + " of " + GPA_COURSES.length + " courses counted";
+      }
+    }
+    Array.prototype.forEach.call(document.querySelectorAll(".gpa-row"), function (row) {
+      var code = row.getAttribute("data-code");
+      var wIn = row.querySelector(".gpa-w"), mIn = row.querySelector(".gpa-m");
+      wIn.addEventListener("input", function () {
+        st.weights[code] = wIn.value === "" ? null : Number(wIn.value);
+        saveGpa(st); mIn.disabled = weightOf(st, { code: code, weight: null }) == null; refresh();
+      });
+      mIn.addEventListener("input", function () {
+        st.marks[code] = mIn.value === "" ? null : Number(mIn.value);
+        saveGpa(st); refresh();
+      });
+    });
+    refresh();
+  }
+
+  /* ---------- games (secondary) ---------- */
+  function viewGames() {
+    var html = crumbs([{ label: "Home", href: "#/" }, { label: "Games" }]) + backLink("#/", "subjects");
+    html += '<p class="eyebrow"><span class="dot"></span>Between study sessions</p>';
+    html += "<h1>Games</h1>";
+    html += '<p class="lede">Nothing here yet. The hub holds the material first; games come after the study pages are solid.</p>';
+    html += '<p class="hint">This page is a placeholder so the tab has an honest destination. Say what belongs in it and it gets built.</p>';
+    html += foot();
+    app.innerHTML = html;
+  }
+
   /* ---------- timetable ---------- */
   function viewTimetable() {
     var ex = nextExam();
@@ -663,9 +787,11 @@
         : parts[0] === "x" && SUBJ[parts[1]] ? "section" : "empty";
       document.documentElement.setAttribute("data-page", pageName);
     }
-    setTab(parts[0] === 'timetable' ? 'timetable' : 'home');
+    setTab(parts[0] === 'timetable' ? 'timetable' : parts[0] === 'gpa' ? 'gpa' : parts[0] === 'games' ? 'games' : 'home');
     if (!parts.length) viewHome();
     else if (parts[0] === 'timetable' && parts.length === 1) viewTimetable();
+    else if (parts[0] === 'gpa' && parts.length === 1) viewGpa();
+    else if (parts[0] === 'games' && parts.length === 1) viewGames();
     else if (parts[0] === 'f' && parts.length === 2) viewFile(parts[1]);
     else if (parts[0] === 's' && SUBJ[parts[1]]) {
       var sub = SUBJ[parts[1]], sec = sub.sections.find(function(x) { return x.id === parts[2]; });
