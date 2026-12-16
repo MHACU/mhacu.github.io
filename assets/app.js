@@ -529,13 +529,13 @@
 
   /* ---------- GPA (finals only, computed on the device) ---------- */
   var GPA_COURSES = [
-    { code: "BSE001n", name: "Mathematics (1)", credits: 3, weight: 70, weightSource: "coursework 30, so the final is 70" },
+    { code: "BSE001n", name: "Mathematics (1)", credits: 3, weight: 70, weightSource: "" },
     { code: "BSE003n", name: "Physics (1)", credits: 3, weight: 60, weightSource: "" },
-    { code: "BSE005n", name: "Mechanics", credits: 3, weight: 40, weightSource: "coursework 60, so the final is 40" },
-    { code: "BSE007n", name: "Drawing", credits: 3, weight: 40, weightSource: "coursework 60, so the final is 40" },
+    { code: "BSE005n", name: "Mechanics", credits: 3, weight: 40, weightSource: "" },
+    { code: "BSE007n", name: "Drawing", credits: 3, weight: 40, weightSource: "" },
     { code: "BSE008n", name: "Chemistry", credits: 3, weight: null, weightSource: "" },
-    { code: "HUM001n", name: "Ethics", credits: 2, weight: 70, weightSource: "mid 30 + final 70" },
-    { code: "LNG001n", name: "English (1)", credits: 2, weight: 40, weightSource: "coursework 60, so the final is 40" }
+    { code: "HUM001n", name: "Ethics", credits: 2, weight: 70, weightSource: "" },
+    { code: "LNG001n", name: "English (1)", credits: 2, weight: 40, weightSource: "" }
   ];
   var GPA_SCALE = [
     [90, "A", 4.0], [85, "A-", 3.7], [80, "B+", 3.3], [75, "B", 3.0], [70, "B-", 2.7],
@@ -577,7 +577,7 @@
     var html = crumbs([{ label: "Home", href: "#/" }, { label: "GPA" }]) + backLink("#/", "subjects");
     html += '<p class="eyebrow"><span class="dot"></span>Finals only</p>';
     html += "<h1>GPA</h1>";
-    html += '<p class="lede">Each course counts by its final exam alone. No midterm enters the input or the maths. Weights you set here stay on this device.</p>';
+    html += '<p class="lede">Each course counts by its final exam alone.</p>';
     html += '<div class="gpa-rows" id="gpa-rows">';
     GPA_COURSES.forEach(function (c) {
       var w = weightOf(st, c), mark = st.marks[c.code];
@@ -587,12 +587,11 @@
         '<label>Final weight %<input class="gpa-w" type="number" inputmode="numeric" min="1" max="100" step="1" value="' + esc(w == null ? "" : w) + '" placeholder="set"' + (w == null ? ' aria-label="Final weight for ' + esc(c.name) + ', not recorded"' : '') + '></label>' +
         '<label>Your final mark' + (w == null ? '' : ' <span class="gpa-of">out of ' + esc(w) + '</span>') + '<input class="gpa-m" type="number" inputmode="numeric" min="0" max="100" step="0.5" value="' + esc(mark == null ? "" : mark) + '" placeholder="\u2014"' + (w == null ? ' disabled' : '') + '></label>' +
         '<span class="gpa-out" aria-live="polite"></span></div>' +
-        (c.weightSource ? '<span class="gpa-src">' + esc(c.weightSource) + '</span>' : '<span class="gpa-src">Final weight not recorded in the course files; set it and it stays on this device.</span>') +
+        (c.weightSource ? '' : '<span class="gpa-src">Final weight not recorded; set it and it stays on this device.</span>') +
         "</div>";
     });
     html += "</div>";
     html += '<div class="gpa-sum"><span class="lbl">GPA so far</span><b id="gpa-value">\u2014</b><span class="gpa-sub" id="gpa-sub"></span></div>';
-    html += '<p class="gpa-note">This is the final exam alone, at the weights above. It is not your course grade until the coursework mark is added, and it is not your semester GPA.</p>';
     html += '<details class="gpa-scale"><summary><span class="chev" aria-hidden="true"></span><span class="morelabel">scale used</span></summary><div class="gpa-scale-body">' +
       GPA_SCALE.map(function (r) { return "<span>" + r[0] + "+ = " + r[1] + " (" + r[2].toFixed(1) + ")</span>"; }).join("") +
       "</div></details>";
