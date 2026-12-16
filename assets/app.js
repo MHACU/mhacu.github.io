@@ -761,7 +761,7 @@
   }
 
   function foot() {
-    return '<footer class="foot"><p class="footline">Engineering is learned one difficult idea at a time \u2014 and often more than once.</p></footer>' + sheetStamp();
+    return '<footer class="foot"><p class="footline">You don\'t have to understand it all tonight.<br>There\'s always a next page.</p></footer>' + sheetStamp();
   }
 
   function viewNotFound() {
