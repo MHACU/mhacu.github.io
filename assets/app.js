@@ -354,8 +354,8 @@
       { label: s.name, href: subjectHref },
       { label: sec.title }
     ]) + backLink(subjectHref, s.name);
-    html += '<p class="eyebrow"><span class="dot"></span>' + esc(s.num + " · " + s.name) + "</p>";
-    html += "<h1>" + esc(sec.num + " · " + sec.title) + "</h1>";
+    html += '<p class="eyebrow"><span class="dot"></span>' + esc(s.num + " · " + s.name + " · Section " + sec.num) + "</p>";
+    html += "<h1>" + esc(sec.title) + "</h1>";
     html += '<p class="lede">' + esc(sec.blurb) + " \u00b7 " + sec.count + " file" + (sec.count === 1 ? "" : "s") + "</p>";
     html += searchBox("q-sec", "Search in this section", active.q);
 
