@@ -1,0 +1,19 @@
+/* Variant B — one subject diagram as a quiet watermark on a plain light ground.
+   Loaded only with ?decor=2. */
+html[data-decor="2"] body{
+  background-image:none;
+  background-color:var(--ground);
+}
+html[data-decor="2"] body::before,
+html[data-decor="2"] body::after{content:none}
+html[data-decor="2"] #app{position:relative}
+html[data-decor="2"] #app::before{
+  content:"";position:fixed;z-index:-1;pointer-events:none;
+  inset-inline:0;top:96px;height:360px;
+  background-image:var(--motif);background-repeat:no-repeat;
+  background-position:center top;background-size:340px auto;
+  opacity:.62;
+}
+html[data-decor="2"] .sheet-foot{display:none}
+html[data-decor="2"] body{background-image:
+  radial-gradient(120% 60% at 50% 0%,rgba(11,124,140,.05),transparent 70%)}

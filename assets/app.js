@@ -4,6 +4,40 @@
 
   var CAT = null, TT = null, SUBJ = {}, INDEX = [];
   var app = document.getElementById("app");
+  /* Decor variant: opt-in through ?decor=1 so the plain build stays byte-identical. */
+  var DECOR = (location.search.match(/[?&]decor=([123])(?:&|$)/) || [])[1] || "";
+  if (DECOR) {
+    document.documentElement.setAttribute("data-decor", DECOR);
+    var decorSheets = DECOR === "3" ? ["./assets/canvas.css"]
+      : ["./assets/decor.css"].concat(DECOR === "2" ? ["./assets/decor-b.css"] : []);
+    decorSheets.forEach(function (href) {
+      var l = document.createElement("link"); l.rel = "stylesheet"; l.href = href; document.head.appendChild(l);
+    });
+  }
+  var FORMULA = { mech: "\u03a3F = 0", phys: "\u0394x", math: "\u222b", chem: "\u0394H", draw: "1:2", eng: "\u0259", eth: "\u2234" };
+  var DIMVALUE = { mech: "120 mm", draw: "120 mm", phys: "45\u00b0", math: "45\u00b0", chem: "120\u00b0", eng: "16 pt", eth: "1 : 1" };
+  function canvasBand(s) {
+    if (DECOR !== "3") return "";
+    return '<div class="canvas-band" aria-hidden="true">' +
+      '<span class="cb-draw"></span><span class="cb-iso"></span>' +
+      '<span class="cb-formula">' + esc(FORMULA[s.id] || "") + "</span>" +
+      '<div class="cb-dim"><i></i><span>' + esc(DIMVALUE[s.id] || "120 mm") + "</span><b></b></div></div>";
+  }
+  var curSubj = null;
+  function setMotif(id) {
+    if (!DECOR) return;
+    curSubj = SUBJ[id] || null;
+    document.documentElement.setAttribute("data-motif", id || "hub");
+  }
+  function sheetStamp() {
+    if (DECOR !== "1") return "";
+    var cells = curSubj
+      ? [curSubj.name, curSubj.code, curSubj.count + " files", "Sheet 1 of 1"]
+      : ["Engineering hub", CAT.subjects.length + " subjects", "Sheet 1 of 1"];
+    return '<div class="sheet-foot" aria-hidden="true"><div class="sheet-view"></div>' +
+      '<div class="sheet-stamp">' +
+      cells.map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + "</div></div>";
+  }
   var active = null, cameFrom = "", store = Object.create(null), pagers = Object.create(null), PAGE = 12;
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   try { store = Object.assign(Object.create(null), JSON.parse(sessionStorage.getItem("acu-view-state") || "{}")); } catch (_) {}
@@ -102,6 +136,45 @@
     return ex[0] || null;
   }
 
+  var MONTHS = { jan:0, feb:1, mar:2, apr:3, may:4, jun:5, jul:6, aug:7, sep:8, oct:9, nov:10, dec:11 };
+  function todayMidnight() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function sittingDate(label) {
+    var m = /([0-9]{1,2})\s+([A-Za-z]{3})/.exec(label || "");
+    if (!m) return null;
+    var mi = MONTHS[m[2].toLowerCase()];
+    if (mi == null) return null;
+    var today = todayMidnight(), y = today.getFullYear(), d = new Date(y, mi, +m[1]);
+    if (d.getTime() < today.getTime() - 45 * 86400000) d = new Date(y + 1, mi, +m[1]);
+    return d;
+  }
+  function nextSitting() {
+    var rows = (TT.levels && TT.levels.rows) || [], today = todayMidnight(), best = null;
+    rows.forEach(function (r) {
+      var d = sittingDate(r[0]);
+      if (!d) return;
+      var item = { row: r, days: Math.round((d.getTime() - today.getTime()) / 86400000) };
+      if (!best || (item.days >= 0 && (best.days < 0 || item.days < best.days))) best = item;
+    });
+    return best;
+  }
+  function countdownPhrase() {
+    var s = nextSitting();
+    if (!s) return "";
+    if (s.days === 0) return "today";
+    if (s.days === 1) return "tomorrow";
+    if (s.days > 1) return "in " + s.days + " days";
+    return "already sat";
+  }
+  function examCountCard() {
+    var s = nextSitting();
+    if (!s) return "";
+    var label = (s.row[2] || "").split(/\s+[\u2013\u2014]\s+/);
+    return '<div class="exam-count"><span class="lbl">Next exam \u00b7 English</span>' +
+      '<b>' + esc(label[0] || "Level not listed") + '</b>' +
+      '<span class="meta">' + esc(s.row[0] || "Date not listed") + ' \u00b7 ' + esc(s.row[1] || "Time not listed") + '</span>' +
+      '<span class="cd">' + esc(countdownPhrase()) + '</span></div>';
+  }
+
   /* ---------- shared pieces ---------- */
   function crumbs(items) {
     var parts = items.map(function (it, i) {
@@ -135,7 +208,7 @@
   }
 
   function sectionRow(s, sec) {
-    var shortBlurbs = {"02":"Sheets, past papers and mocks", "04":"Submissions and projects"};
+    var shortBlurbs = {"01":"Notes and summaries", "02":"Sheets and mocks", "03":"Models and revision", "04":"Submissions", "05":"Books and references", "06":"Lesson videos"};
     var inner = '<span class="num">' + esc(sec.num) + "</span>" +
       '<span class="main"><span class="t">' + esc(sec.title) +
       (sec.count ? "" : ' <span class="chip warm">\u0642\u064a\u062f \u0627\u0644\u0625\u0639\u062f\u0627\u062f</span>') +
@@ -156,7 +229,7 @@
         '<span class="english-exam-meta">Format: ' + esc(r[3] || 'not listed in the timetable') + '</span></div>';
     }
     return '<section class="next next-english" aria-label="English exam sittings">' +
-      '<div class="english-exam-heading"><span class="lbl">Next exams \u00b7 English</span><span class="english-exam-count">' + rows.length + ' sittings</span></div>' +
+      '<div class="english-exam-heading"><span class="lbl">Next exams \u00b7 English</span><span class="english-exam-count">' + (countdownPhrase() ? esc(countdownPhrase()) + ' \u00b7 ' : '') + rows.length + ' sittings</span></div>' +
       '<div class="english-exam-first">' + examRow(rows[0]) + '</div>' +
       (rows.length > 1 ? '<details class="english-exam-list" data-state="exam-sittings"' + ((routeState(active.key).opened["exam-sittings"] ?? expanded) ? ' open' : '') + '><summary>' + (rows.length - 1) + ' more sittings</summary><div class="english-exam-items">' + rows.slice(1).map(examRow).join('') + '</div></details>' : '') +
       '</section>';
@@ -243,6 +316,8 @@
     html += '<div class="statrow"><span><b>' + s.sections.length + "</b> sections</span>" +
       "<span><b>" + s.count + "</b> files</span>" +
       (s.updated ? "<span>Updated <b>" + esc(prettyDate(s.updated)) + "</b></span>" : "") + "</div>";
+    html += canvasBand(s);
+    html += examCountCard();
     html += searchBox("q-sub", "Search in " + s.name, active.q);
 
     html += '<div id="subject-search-res"></div><div id="subject-rest"><div class="rows" id="sub-rows">';
@@ -441,6 +516,7 @@
   function wireSearch(inputId, where, s, sec) {
     var box = document.querySelector('[data-search="' + inputId + '"]');
     if (!box) return;
+    var basePage = document.documentElement.getAttribute("data-page");
     var input = byId(inputId), timer;
     var target = byId(where === "home" ? "home-search-res" : where === "subject" ? "subject-search-res" : "section-search-res");
     var rest = byId(where === "home" ? "home-rest" : where === "subject" ? "subject-rest" : "sec-body");
@@ -457,6 +533,7 @@
       var searching = q.trim().length >= 2;
       if (rest) rest.hidden = searching;
       if (!searching) {
+        if (DECOR === "3" && basePage) document.documentElement.setAttribute("data-page", basePage);
         target.innerHTML = '';
         if (sync && rest) {
           var plain = routeState(active.key);
@@ -466,6 +543,7 @@
       }
       var hits = runSearch(q, where === "home" ? null : s.id);
       if (where === "section") hits = hits.filter(function (it) { return it.sec.id === sec.id; });
+      if (DECOR === "3") document.documentElement.setAttribute("data-page", hits.length ? "search" : "empty");
       target.innerHTML = resultsHtml(hits, q);
     }
     input.addEventListener('input', function() { clearTimeout(timer); timer = setTimeout(function(){ update(true); },100); });
@@ -484,7 +562,7 @@
   function foot() {
     return '<footer class="foot">Generated from the study Drive on <b>' + esc(CAT.generated_label) +
       "</b>. File names, dates and folders are shown exactly as they are in the Drive; nothing was moved, renamed or re-uploaded. " +
-      "Each subject has five study sections and a Videos section.</footer>";
+      "Each subject has five study sections and a Videos section.</footer>" + sheetStamp();
   }
 
   function viewNotFound() {
@@ -501,6 +579,15 @@
     cameFrom = prev && prev.key || "";
     active = state; pagers = Object.create(null);
     var parts = state.path.split("/").filter(Boolean);
+    setMotif(parts[0] === "s" && SUBJ[parts[1]] ? SUBJ[parts[1]].id : "hub");
+    if (DECOR === "3") {
+      var pageName = !parts.length ? "home"
+        : parts[0] === "timetable" ? "timetable"
+        : parts[0] === "f" ? "file"
+        : parts[0] === "s" && SUBJ[parts[1]] ? (parts.length === 2 ? "subject" : "section")
+        : parts[0] === "x" && SUBJ[parts[1]] ? "section" : "empty";
+      document.documentElement.setAttribute("data-page", pageName);
+    }
     setTab(parts[0] === 'timetable' ? 'timetable' : 'home');
     if (!parts.length) viewHome();
     else if (parts[0] === 'timetable' && parts.length === 1) viewTimetable();
