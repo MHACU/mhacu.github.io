@@ -89,7 +89,7 @@
   function load() {
     return Promise.all([
       fetch("./catalogue.json").then(function (r) { if (!r.ok) throw new Error("Catalogue unavailable"); return r.json(); }),
-      fetch("./data/timetable.json").then(function (r) { if (!r.ok) throw new Error("Timetable unavailable"); return r.json(); })
+      fetch("./data/timetable.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("Timetable unavailable"); return r.json(); })
     ]).then(function (res) {
       CAT = res[0]; TT = res[1];
       CAT.subjects.forEach(function (s) {
