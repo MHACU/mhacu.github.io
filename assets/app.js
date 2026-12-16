@@ -268,7 +268,7 @@
     return '<section class="next next-english" aria-label="English exam sittings">' +
       '<div class="english-exam-heading"><span class="lbl">English sittings \u00b7 every level</span><span class="english-exam-count">' + (sittingPhrase() ? 'first ' + esc(sittingPhrase()) + ' \u00b7 ' : '') + rows.length + ' sittings</span></div>' +
       '<div class="english-exam-first">' + examRow(rows[0]) + '</div>' +
-      (rest.length ? '<details class="english-exam-list" data-state="exam-sittings"' + ((routeState(active.key).opened["exam-sittings"] ?? expanded) ? ' open' : '') + '><summary><span class="chev" aria-hidden="true"></span><span class="more">more</span></summary><div class="english-exam-items">' + rest.map(examRow).join('') + '</div></details>' : '') +
+      (rest.length ? '<details class="english-exam-list" data-state="exam-sittings"' + ((routeState(active.key).opened["exam-sittings"] ?? expanded) ? ' open' : '') + '><summary><span class="chev" aria-hidden="true"></span><span class="morelabel">more</span></summary><div class="english-exam-items">' + rest.map(examRow).join('') + '</div></details>' : '') +
       '</section>';
   }
 
