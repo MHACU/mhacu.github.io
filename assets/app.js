@@ -120,6 +120,14 @@
     return null;
   }
 
+  function builtLabel() {
+    var at = (CAT && CAT.generated_at) || "";
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(at);
+    if (!m) return (CAT && CAT.generated_label) || "";
+    var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    return +m[3] + " " + months[+m[2] - 1] + " " + m[1] + ", " + m[4] + ":" + m[5];
+  }
+
   function examList() {
     var list = (TT.exams || []).slice();
     list.sort(function (a, b) {
@@ -267,6 +275,7 @@
     html += '<p class="eyebrow"><span class="dot"></span>Engineering Hub</p>';
     html += "<h1>Every subject, one place.</h1>";
     html += '<p class="lede">First year \u00b7 Fall 2026 \u00b7 ' + total + " files from the Drive.</p>";
+    html += '<p class="built">Catalogue built <b>' + esc(builtLabel()) + "</b></p>";
     html += '</div><div class="home-mark"><img class="signature-mark" src="./assets/mh-signature-small-36-48px-ink.svg" alt="MH"></div></div>';
     html += introBlock();
     html += searchBox("q-home", "Search subjects and files", active.q);
@@ -593,7 +602,7 @@
   }
 
   function foot() {
-    return '<footer class="foot">Generated from the study Drive on <b>' + esc(CAT.generated_label) +
+    return '<footer class="foot">Generated from the study Drive on <b>' + esc(builtLabel()) +
       "</b>. File names, dates and folders are shown exactly as they are in the Drive; nothing was moved, renamed or re-uploaded. " +
       "Each subject has five study sections and a Videos section.</footer>" + sheetStamp();
   }

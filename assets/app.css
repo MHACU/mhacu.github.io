@@ -164,3 +164,7 @@ footer.foot{margin:28px 0 0;padding:12px 0 0;border-top:1px solid var(--line);co
 .ex .hnote{margin-top:2px;color:var(--ink);opacity:.72}
 .exam-count .meta.halls{font-size:12px;line-height:1.4;overflow-wrap:anywhere}
 .exam-hero .note{overflow-wrap:anywhere}
+
+/* build freshness stamp */
+.built{margin:6px 0 0;font-family:var(--mono);font-size:11.5px;letter-spacing:.01em;color:var(--muted)}
+.built b{font-weight:600;color:var(--ink);opacity:.8}
