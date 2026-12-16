@@ -609,7 +609,7 @@
   function foot() {
     return '<footer class="foot">Generated from the study Drive on <b>' + esc(builtLabel()) +
       "</b>. File names, dates and folders are shown exactly as they are in the Drive; nothing was moved, renamed or re-uploaded. " +
-      "Each subject has five study sections and a Videos section.</footer>" + sheetStamp();
+      "Sections follow the same order in every subject, and a subject shows the sections its folder actually holds.</footer>" + sheetStamp();
   }
 
   function viewNotFound() {
