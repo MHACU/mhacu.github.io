@@ -215,3 +215,7 @@ footer.foot{margin:28px 0 0;padding:12px 0 0;border-top:1px solid var(--line);co
 .gpa-sub{color:var(--muted);font-size:12.5px}
 .gpa-scale{margin-top:12px}
 .gpa-scale-body{display:flex;flex-wrap:wrap;gap:6px 12px;font-family:var(--mono);font-size:12px;color:var(--muted);padding:10px 2px}
+
+/* footer line */
+.foot{margin-top:34px}
+.footline{margin:0;max-width:34ch;font-size:14px;line-height:1.5;color:var(--muted)}
