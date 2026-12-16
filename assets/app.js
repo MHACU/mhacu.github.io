@@ -130,8 +130,19 @@
     });
     return list;
   }
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function daysUntil(iso) {
+    if (!iso) return null;
+    var p = iso.split("-");
+    var target = new Date(+p[0], +p[1] - 1, +p[2]);
+    var now = todayMidnight();
+    return Math.round((target.getTime() - now.getTime()) / 86400000);
+  }
   function nextExam() {
-    var today = new Date().toISOString().slice(0, 10);
+    var today = todayISO();
     var ex = examList();
     for (var i = 0; i < ex.length; i++) if (ex[i].date && ex[i].date >= today) return ex[i];
     return ex[0] || null;
@@ -158,7 +169,18 @@
     });
     return best;
   }
+  function phraseForDays(days) {
+    if (days === 0) return "today";
+    if (days === 1) return "tomorrow";
+    if (days > 1) return "in " + days + " days";
+    return "";
+  }
   function countdownPhrase() {
+    var ex = nextExam();
+    if (ex && ex.date) {
+      var d = daysUntil(ex.date);
+      if (d !== null && d >= 0) return phraseForDays(d);
+    }
     var s = nextSitting();
     if (!s) return "";
     if (s.days === 0) return "today";
@@ -167,12 +189,12 @@
     return "already sat";
   }
   function examCountCard() {
-    var s = nextSitting();
-    if (!s) return "";
-    var label = (s.row[2] || "").split(/\s+[\u2013\u2014]\s+/);
-    return '<div class="exam-count"><span class="lbl">Next exam \u00b7 English</span>' +
-      '<b>' + esc(label[0] || "Level not listed") + '</b>' +
-      '<span class="meta">' + esc(s.row[0] || "Date not listed") + ' \u00b7 ' + esc(s.row[1] || "Time not listed") + '</span>' +
+    var ex = nextExam();
+    if (!ex || !ex.date) return "";
+    return '<div class="exam-count"><span class="lbl">Next exam \u00b7 ' + esc(ex.course) + '</span>' +
+      '<b>' + esc(ex.code) + '</b>' +
+      '<span class="meta">' + esc(ex.day_label) + ' \u00b7 ' + esc(ex.time_label) + '</span>' +
+      (ex.halls ? '<span class="meta halls">Halls: ' + esc(ex.halls) + '</span>' : '') +
       '<span class="cd">' + esc(countdownPhrase()) + '</span></div>';
   }
 
@@ -251,14 +273,20 @@
     html += '<div id="home-search-res"></div><div id="home-rest">';
 
     var english = englishExamsCard();
-    if (english) html += english;
-    else if (ex) {
+    if (ex && ex.date) {
+      html += '<a class="next" href="#/timetable">' +
+        '<span class="main"><span class="lbl">Next exam \u00b7 ' + esc(ex.course) + '</span>' +
+        '<span class="who">' + esc(ex.code) + '</span>' +
+        '<span class="when">' + esc(ex.day_label) + " \u00b7 " + esc(ex.time_label) + '</span></span>' +
+        '<span class="go">' + esc(countdownPhrase()) + " \u203a</span></a>";
+    } else if (ex) {
       html += '<a class="next" href="#/timetable">' +
         '<span class="main"><span class="lbl">Next exam</span>' +
         '<span class="who">' + esc(ex.course) + " \u00b7 " + esc(ex.code) + "</span>" +
         '<span class="when">' + esc(ex.day_label) + " \u00b7 " + esc(ex.time_label) + "</span></span>" +
         '<span class="go">' + (ex.status === "confirmed" ? "Confirmed" : "Not confirmed") + " \u203a</span></a>";
     }
+    if (english) html += english;
 
     html += '<div class="sechead"><h2>Your subjects</h2><span class="n">\u00b7 07</span></div>';
     html += '<div class="subj-grid">';
@@ -447,18 +475,19 @@
     var html = crumbs([{ label: "Home", href: "#/" }, { label: "Exam timetable" }]) + backLink("#/", "subjects");
     html += '<p class="eyebrow"><span class="dot"></span>Fall 2026</p>';
     html += "<h1>Exam timetable</h1>";
-    html += '<p class="lede">' + esc(TT.levels && TT.levels.rows.length ? "English sittings are listed below. The rest of the finals schedule has not been released yet." : (TT.intro || "")) + "</p>";
+    html += '<p class="lede">' + esc(TT.intro || "") + "</p>";
 
     var english = englishExamsCard(true);
-    if (english) html += english;
-    else if (ex) {
-      html += '<div class="exam-hero"><span class="lbl">Next exam</span>' +
+    if (ex) {
+      html += '<div class="exam-hero"><span class="lbl">Next exam \u00b7 ' + esc(countdownPhrase()) + '</span>' +
         '<div class="who">' + esc(ex.course) + " \u00b7 " + esc(ex.code) + "</div>" +
         '<div class="when">' + esc(ex.day_label) + " \u00b7 " + esc(ex.time_label) + "</div>" +
+        (ex.halls ? '<div class="note">Halls: ' + esc(ex.halls) + (ex.students ? " \u00b7 " + ex.students + " students" : "") + "</div>" : "") +
         (ex.note ? '<div class="note">' + esc(ex.note) + "</div>" : "") +
         '<div class="row"><span class="chip ' + (ex.status === "confirmed" ? "done" : "warm") + '">' +
         (ex.status === "confirmed" ? "Confirmed" : "Not confirmed") + "</span></div></div>";
     }
+    if (english) html += english;
 
     html += '<div class="sechead"><h2>Full schedule</h2><span class="n">\u00b7 07</span></div>';
     html += '<div class="sched">';
@@ -472,7 +501,10 @@
           ? '<span class="dotsep">\u00b7</span><b>' + esc(e.day_label) + "</b>" +
             '<span class="dotsep">\u00b7</span><span>' + esc(e.time_label) + "</span>"
           : '<span class="dotsep">\u00b7</span><span>date not announced</span>') +
-        "</span></div>";
+        "</span>" +
+        (e.halls ? '<span class="halls">Halls: ' + esc(e.halls) + (e.students ? " \u00b7 " + e.students + " students" : "") + "</span>" : "") +
+        (e.note ? '<span class="hnote">' + esc(e.note) + "</span>" : "") +
+        "</div>";
     });
     html += "</div>";
     html += '<p class="tnote">' + (TT.footnote || "") + "</p>";

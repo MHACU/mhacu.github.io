@@ -158,3 +158,9 @@ h1{font:700 28px/1.15 var(--sans);letter-spacing:-.01em;margin:0 0 6px;overflow-
 .loading p{margin:4px 0;color:var(--muted)}
 footer.foot{margin:28px 0 0;padding:12px 0 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 .foot b{color:var(--ink)}
+
+/* timetable: hall list as a quiet secondary line */
+.ex .halls,.ex .hnote{grid-column:1/-1;font-size:12.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.ex .hnote{margin-top:2px;color:var(--ink);opacity:.72}
+.exam-count .meta.halls{font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.exam-hero .note{overflow-wrap:anywhere}
