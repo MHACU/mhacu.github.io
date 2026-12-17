@@ -271,7 +271,8 @@
     return bareName(raw) || raw;
   }
   function emojiSpan(f) {
-    return '<span class="femoji" aria-hidden="true">' + esc(nameEmoji(f)) + '</span>';
+    /* A link entry is not a document, so it gets a link mark rather than a page one. */
+    return '<span class="femoji" aria-hidden="true">' + esc(f && f.kind === "link" ? "\uD83D\uDD17" : nameEmoji(f)) + '</span>';
   }
   function fmtSize(b) {
     if (!b) return "";
@@ -298,7 +299,9 @@
       (isLink ? ' target="_blank" rel="noopener"' : '') + '>' +
       '<span class="fmain"><span class="fname">' + shownHtml(f) + '</span>' +
       (sub ? '<span class="fpath">' + esc(sub) + '</span>' : '') +
-      '<span class="fsub">' + (f.note ? esc(f.note) + ' \u00b7 ' : '') + esc(f.date ? prettyDate(f.date) : 'Date not listed') + '</span></span>' + badge(f) + '</a>';
+      '<span class="fsub">' + (isLink
+        ? esc(f.note || 'Opens in Teams')
+        : (f.note ? esc(f.note) + ' \u00b7 ' : '') + esc(f.date ? prettyDate(f.date) : 'Date not listed')) + '</span></span>' + badge(f) + '</a>';
   }
 
   /* ---------- the three sections every course uses ---------- */
