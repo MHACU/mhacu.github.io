@@ -1247,8 +1247,6 @@
     return h + "</li>";
   }
   var FIN_DRIVE = {
-    phys: { href: "https://drive.google.com/drive/folders/1yBKrqC5ObD1OKkkDkhwyFNukWGxDnY4n",
-            note: "Answer sheets, keys and the worked solutions for Models 1, 2 and 3 are in this Drive folder." },
     eng: { href: "https://drive.google.com/drive/folders/1YL_m9I9gpU-3-0aFCmyh3Gt_ygvudmd1",
            note: "The answer sheets, the keys and the solutions for the model papers are in this Drive folder." }
   };
@@ -1299,14 +1297,18 @@
       var sols = s.items.filter(function (it) { return it.kind === "solutions"; });
       var vids = s.items.filter(function (it) { return it.kind === "videos"; });
       var past = s.items.filter(function (it) { return it.kind === "papers"; });
-      var used = {}, rows = "", fixed = FIN_MODELS[s.id] || [];
+      var used = {}, rows = "", spareModels = [], fixed = FIN_MODELS[s.id] || [];
       if (fixed.length) {
         rows = fixed.map(finModelRow).join("");
       } else {
-        models.forEach(function (m) { rows += finPair(m, finMatch(m, sols, used)); });
+        models.forEach(function (m) {
+          var hits = finMatch(m, sols, used);
+          if (hits.length) rows += finPair(m, hits);
+          else spareModels.push(m);
+        });
       }
       var leftover = sols.filter(function (sl, i) { return !used[i]; });
-      var spare = fixed.length ? models.concat([]) : [];
+      var spare = (fixed.length ? models.concat([]) : []).concat(spareModels);
       var drive = FIN_DRIVE[s.id];
       hi += '<section class="fin-subj"><div class="fin-head"><b>' + esc(s.name) + '</b><span class="fin-code">' + esc(s.code) + "</span></div>";
       if (drive) {
