@@ -1117,10 +1117,26 @@
         "</div>";
     });
     html += "</div>";
+    html += englishSittings();
     html += '<p class="tnote">' + (TT.footnote || "") + "</p>";
 
     html += foot();
     app.innerHTML = html;
+  }
+
+  function englishSittings() {
+    var rows = (TT.levels && TT.levels.rows) || [];
+    if (!rows.length) return "";
+    var html = '<details class="sittings" data-state="sittings"' + (routeState(active.key).opened["sittings"] ? ' open' : '') + '>' +
+      '<summary><span class="chev" aria-hidden="true"></span>' +
+      '<span class="morelabel">' + esc((TT.levels.title || "English level sittings") + " \u00b7 " + rows.length + " rows") + '</span></summary>' +
+      '<ul class="sittings-list">';
+    rows.forEach(function (r) {
+      html += '<li><b>' + esc(r[2] || "Level not listed") + '</b>' +
+        '<span class="st-when">' + esc(r[0] || "Date not listed") + " \u00b7 " + esc(r[1] || "Time not listed") + '</span></li>';
+    });
+    html += "</ul></details>";
+    return html;
   }
 
   function statusChip(e) {
