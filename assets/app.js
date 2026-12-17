@@ -1186,7 +1186,7 @@
   }
 
   /* ---------- finals material ---------- */
-  var FIN_BADGE = { models: "Model paper", practice: "Practice paper", papers: "Past paper", solutions: "Solutions", videos: "Solutions" };
+  var FIN_BADGE = { models: "Model paper", practice: "Practice paper", papers: "Past paper", solutions: "Solutions", videos: "Film" };
   var finFilter = "all";
 
   function finChips() {
@@ -1229,18 +1229,21 @@
   function finTokens(n) {
     return finKey(n).split(" ").filter(function (w) { return w.length > 3; });
   }
+  var FIN_SUBJWORDS = /^(english|physics|math|maths|mechanics|chemistry|drawing|ethics|bse005n|bse003n|bse001n|bse008n|bse007n|lng001n|hum001n|cheg001)$/;
   function finMatch(model, sols, used) {
-    var mt = finTokens(model.name), out = [];
+    var mt = finTokens(model.name).filter(function (w) { return !FIN_SUBJWORDS.test(w); });
+    var out = [];
     sols.forEach(function (sl, i) {
       if (used[i]) return;
-      var st = finTokens(sl.name), hit = 0;
+      var st = finTokens(sl.name);
+      var hit = 0;
       mt.forEach(function (w) { if (st.indexOf(w) >= 0) hit++; });
       if (hit >= 1) { used[i] = true; out.push(sl); }
     });
     return out.slice(0, 3);
   }
   function finPair(model, sols) {
-    var badge = /practice/i.test(model.name) ? "Practice paper" : "Model paper";
+    var badge = (model.kind === "practice" || /practice/i.test(model.name)) ? "Practice paper" : "Model paper";
     var html = '<li class="fin-pair"><div class="fin-row">' +
       '<a class="fin-t" href="#/f/' + esc(model.id) + '">' + shownHtml(model) + "</a>" +
       '<span class="fin-badge b-models">' + esc(badge) + "</span></div>";
