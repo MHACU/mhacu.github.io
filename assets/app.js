@@ -97,6 +97,21 @@
       fetch("./data/plan.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     ]).then(function (res) {
       CAT = res[0]; TT = res[1]; FIN = res[2]; PLAN = res[3];
+      /* he calls them videos, not films: no wording he can read says film */
+      function wordVideo(t) {
+        return String(t).replace(/\bfilms\b/g, "videos").replace(/\bFilms\b/g, "Videos").replace(/\bFILMS\b/g, "VIDEOS")
+          .replace(/\bfilm\b/g, "video").replace(/\bFilm\b/g, "Video").replace(/\bFILM\b/g, "VIDEO");
+      }
+      function fixWording(o) {
+        if (!o || typeof o !== "object") return;
+        Object.keys(o).forEach(function (k) {
+          var v = o[k];
+          if (typeof v === "string" && /^(name|group|title|sub|blurb|label|note)$/.test(k)) o[k] = wordVideo(v);
+          else if (v && typeof v === "object") fixWording(v);
+        });
+      }
+      fixWording(CAT);
+      fixWording(FIN);
       CAT.subjects.forEach(function (s) {
         SUBJ[s.id] = s;
         s.sections.forEach(function (sec) {
@@ -288,7 +303,7 @@
   var SHELVES = [
     { id: "v-summaries", num: "01", title: "\u0645\u0644\u062e\u0635\u0627\u062a \u0648\u0642\u0648\u0627\u0646\u064a\u0646", sub: "Summaries and formula sheets", blurb: "Notes, revision sheets, formula sheets and keyword lists. Start here." },
     { id: "v-papers", num: "02", title: "\u0627\u0645\u062a\u062d\u0627\u0646\u0627\u062a \u0648\u0634\u064a\u062a\u0627\u062a \u0648\u062d\u0644\u0648\u0644", sub: "Papers, sheets and solutions", blurb: "What you attempt. Each solution sits directly under its paper, labelled." },
-    { id: "v-videos", num: "03", title: "\u0641\u064a\u062f\u064a\u0648\u0647\u0627\u062a \u0648\u0645\u0648\u0627\u062f \u0645\u0633\u0627\u0639\u062f\u0629", sub: "Films and help material", blurb: "The teaching films and the word videos, unit by unit." }
+    { id: "v-videos", num: "03", title: "\u0641\u064a\u062f\u064a\u0648\u0647\u0627\u062a \u0648\u0645\u0648\u0627\u062f \u0645\u0633\u0627\u0639\u062f\u0629", sub: "Videos and help material", blurb: "The teaching videos and the word videos, unit by unit." }
   ];
   var BOOKS_OUT = /textbook|references?\b|back matter|front matter|alice in wonderland/;
   function isVideoFile(f, group) {
@@ -799,7 +814,7 @@
     } else if (f.kind === "video") {
       shot = '<a class="filmlink" href="https://drive.google.com/file/d/' + esc(f.id) + '/view" target="_blank" rel="noopener">' +
         '<span class="fl-play" aria-hidden="true">\u25b6</span>' +
-        '<span class="fl-t">Open the film</span>' +
+        '<span class="fl-t">Open the video</span>' +
         '<span class="fl-d">It plays in Drive, on its own page, when you press it.</span></a>';
     } else if (f.pages) {
       var imgs = "";
@@ -1187,7 +1202,7 @@
   }
 
   /* ---------- finals material ---------- */
-  var FIN_BADGE = { models: "Model paper", practice: "Practice paper", papers: "Past paper", solutions: "Solutions", videos: "Film" };
+  var FIN_BADGE = { models: "Model paper", practice: "Practice paper", papers: "Past paper", solutions: "Solutions", videos: "Video" };
   var finFilter = "all";
 
   function finChips() {
@@ -1209,7 +1224,7 @@
         ? '<video controls playsinline preload="none" poster="./thumbs/' + esc(it.id) + '.jpg' + BUILDQ + '"' +
           '><source src="' + esc(mediaSrc(it.video)) + '" type="video/mp4">Your browser cannot play this video.</video>'
         : '<a class="filmlink" href="https://drive.google.com/file/d/' + esc(it.id) + '/view" target="_blank" rel="noopener">' +
-          '<span class="fl-play" aria-hidden="true">\u25b6</span><span class="fl-t">Open the film</span>' +
+          '<span class="fl-play" aria-hidden="true">\u25b6</span><span class="fl-t">Open the video</span>' +
           '<span class="fl-d">It plays in Drive when you press it.</span></a>') +
         (it.video ? '<span class="fin-cap">Plays on this site when you press play</span>' : "") + "</div>";
     }
@@ -1448,7 +1463,7 @@
           }).join("") + "</ul>";
       }
       if (vids.length) {
-        hi += '<p class="fin-sub">The answers on film \u00b7 \u0627\u0644\u062d\u0644</p><ul class="fin-list">' + vids.map(finCard).join("") + "</ul>";
+        hi += '<p class="fin-sub">The answers on video \u00b7 \u0627\u0644\u062d\u0644</p><ul class="fin-list">' + vids.map(finCard).join("") + "</ul>";
       }
       hi += "</section>";
       exams += finExamsHTML(s, past);
