@@ -540,3 +540,8 @@ a.plan-strip:hover{border-color:var(--accent)}
 .filmlink .fl-t{font-weight:650}
 .filmlink .fl-d{font-size:.84em;opacity:.7}
 @media (prefers-color-scheme:dark){.filmlink{border-color:rgba(126,220,205,.35)}.filmlink .fl-play{color:#7edccd}}
+
+/* finals: past papers by term */
+.term-head{margin:18px 0 6px;font-size:.95em;letter-spacing:.02em;text-transform:uppercase;opacity:.72}
+.fin-list .part-sep{opacity:.4}
+.fin-list li .fin-badge.b-papers{margin-inline-end:8px}

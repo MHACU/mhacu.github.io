@@ -242,7 +242,7 @@
     if (kind === "video" || /\.(mp4|mov|webm)$/.test(n)) return "\uD83C\uDFAC";
     if (kind === "slides") return "\uD83C\uDFA4";
     if (kind === "image") return "\uD83D\uDDBC";
-    if (kind === "archive") return "\uD83D\uDDC2";
+    if (kind === "archive") return "\uD83D\uDCC4";
     if (/solved|solutions|answer key|question bank/.test(n)) return "\u2705";
     if (/sheet|problem set/.test(n)) return "\uD83D\uDCDD";
     if (/notes|foundations|lesson|summary/.test(n)) return "\uD83D\uDCD8";
@@ -1297,11 +1297,121 @@
     }
     return html + "</li>";
   }
+
+  /* ---- past papers, grouped by the term printed on the paper ---- */
+  var FIN_MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function finTermOf(name) {
+    var n = String(name || "");
+    var m = n.match(/\b(spring|fall|autumn|winter)\b\s*[-\u2013 ]?\s*(\d{4})(?:\s*[-\u2013\/]\s*(\d{4}))?/i);
+    if (m) {
+      var sea = m[1].toLowerCase();
+      var lab = (sea === "fall" ? "Autumn" : sea.charAt(0).toUpperCase() + sea.slice(1)) +
+        " " + m[2] + (m[3] ? "-" + m[3] : "");
+      var yr = parseInt(m[2], 10);
+      return { label: lab, sort: yr * 10 + (sea === "spring" ? 2 : 1), dated: true };
+    }
+    var d = n.match(/\b(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})\b/);
+    if (d) {
+      var mon = +d[2], yy = +d[3];
+      var autumn = (mon >= 9 || mon <= 1);
+      var ty = (mon <= 1) ? yy - 1 : yy;
+      return { label: (autumn ? "Autumn " : "Spring ") + ty, sort: ty * 10 + (autumn ? 1 : 2), dated: true };
+    }
+    return { label: "Term not printed", sort: 0, dated: false };
+  }
+  function finPartOf(name) {
+    var n = String(name || "");
+    var m = n.match(/^(.*?)\s*[-\u2013]\s*p([12])\b/i);
+    return m ? { base: m[1].trim(), part: +m[2] } : null;
+  }
+  function finCleanName(name) {
+    var n = String(name || "");
+    n = n.replace(/^\d+\s*[-\u2013]\s*/, "");
+    n = n.replace(/\s*[\uD800-\uDBFF][\uDC00-\uDFFF]\ufe0f?/g, "");
+    n = n.replace(/\.(pdf|jpg|jpeg|png|zip|docx?|pptx?)$/i, "");
+    return n.replace(/\s+/g, " ").trim();
+  }
+  function finTokens(name) {
+    var n = finCleanName(name).toLowerCase();
+    n = n.replace(/\b\d{1,2}[-\/.]\d{1,2}[-\/.]\d{4}\b/g, " ");
+    n = n.replace(/retyped|official|original|scan|second term|first term|past paper|exam|paper|version|complete|cheg001|bse ?0?\d+n|lng001n|hum001n|bse ?005|acu|cairo university|statics|chemistry|mechanics|physics|math|english|ethics|drawing/g, " ");
+    n = n.replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+    return n.split(" ").filter(function (w) { return w && w.length > 1; });
+  }
+  function finDateKey(name) {
+    var d = String(name || "").match(/\b(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})\b/);
+    return d ? (+d[3] * 10000 + +d[2] * 100 + +d[1]) : null;
+  }
+  function finSamePaper(a, b) {
+    var da = finDateKey(a), db = finDateKey(b);
+    /* two papers that each print a different date are two sittings, never one paper */
+    if (da !== null && db !== null && da !== db) return false;
+    var A = finTokens(a), B = finTokens(b);
+    if (!A.length || !B.length) return false;
+    var setB = {}, hit = 0;
+    B.forEach(function (w) { setB[w] = 1; });
+    A.forEach(function (w) { if (setB[w]) hit++; });
+    var j = hit / (A.length + B.length - hit);
+    return j >= 0.6;
+  }
+  function finSittingKey(parts) {
+    var best = null;
+    parts.forEach(function (p) {
+      var n = String(p.name || "");
+      var d = n.match(/\b(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})\b/);
+      var k;
+      if (d) k = +d[3] * 10000 + +d[2] * 100 + +d[1];
+      else {
+        var pre = n.match(/^(\d+)\s*[-\u2013]/);
+        k = pre ? 9000000 + parseInt(pre[1], 10) : 9500000;
+      }
+      if (best === null || k < best) best = k;
+    });
+    return best === null ? 9999999 : best;
+  }
+  function finExamsHTML(subject, papers) {
+    if (!papers.length) return "";
+    var terms = {}, order = [];
+    papers.forEach(function (p) {
+      var t = finTermOf(p.name);
+      if (!terms[t.label]) { terms[t.label] = { label: t.label, sort: t.sort, dated: t.dated, buckets: [] }; order.push(t.label); }
+      var part = finPartOf(p.name);
+      var g = terms[t.label];
+      var target = null;
+      g.buckets.forEach(function (b) {
+        if (target) return;
+        if (part && b.base === part.base) { target = b; return; }
+        if (!part && finSamePaper(b.first.name, p.name)) target = b;
+      });
+      if (!target) { target = { base: part ? part.base : (p.name || p.id), parts: [], first: p }; g.buckets.push(target); }
+      target.parts.push(p);
+    });
+    var list = order.map(function (k) { return terms[k]; });
+    list.sort(function (a, b) { return b.sort - a.sort || (a.label < b.label ? -1 : 1); });
+    var html = '<section class="fin-subj"><div class="fin-head"><b>' + esc(subject.name) + '</b><span class="fin-code">' + esc(subject.code) + "</span></div>";
+    list.forEach(function (t) {
+      t.buckets.sort(function (a, b) { return finSittingKey(a.parts) - finSittingKey(b.parts); });
+      var many = t.buckets.length > 1 && t.dated;
+      html += '<h3 class="term-head">' + esc(t.label) + '</h3><ul class="fin-list">';
+      t.buckets.forEach(function (b, bi) {
+        var isMid = /midterm|mid-term/i.test(b.first.name || "");
+        var num = isMid ? "Midterm" : "Final";
+        if (many) num += " " + (bi + 1);
+        var links = b.parts.map(function (p) {
+          return '<a href="#/f/' + esc(p.id) + '">' + esc(finCleanName(p.name)) + "</a>";
+        }).join('<span class="part-sep"> \u00b7 </span>');
+        html += '<li><span class="fin-badge b-papers">' + esc(num) + "</span>" + links + "</li>";
+      });
+      html += "</ul>";
+    });
+    return html + "</section>";
+  }
+
   function renderFinals() {
     var box = byId("fin-body");
     if (!box || !FIN || !FIN.subjects) return;
     var subs = FIN.subjects.filter(function (s) { return finFilter === "all" || s.id === finFilter; });
-    var hi = "", arch = "", archN = 0;
+    var hi = "", exams = "", prac = "";
     subs.forEach(function (s) {
       var models = s.items.filter(function (it) { return it.kind === "models" || it.kind === "practice"; });
       var sols = s.items.filter(function (it) { return it.kind === "solutions"; });
@@ -1340,23 +1450,24 @@
         hi += '<p class="fin-sub">The answers on film \u00b7 \u0627\u0644\u062d\u0644</p><ul class="fin-list">' + vids.map(finCard).join("") + "</ul>";
       }
       hi += "</section>";
-      var archItems = past.concat(spare);
-      if (archItems.length) {
-        archN += archItems.length;
-        arch += '<section class="fin-subj"><div class="fin-head"><b>' + esc(s.name) + '</b><span class="fin-code">' + esc(s.code) + "</span></div>" +
-          '<ul class="fin-list">' + archItems.map(finCard).join("") + "</ul></section>";
+      exams += finExamsHTML(s, past);
+      if (spare.length) {
+        prac += '<section class="fin-subj"><div class="fin-head"><b>' + esc(s.name) + '</b><span class="fin-code">' + esc(s.code) + "</span></div>" +
+          '<ul class="fin-list">' + spare.map(finCard).join("") + "</ul></section>";
       }
     });
     if (!hi) hi = '<p class="fin-empty">Nothing in the high-yield set for this subject yet.</p>';
-    box.innerHTML = '<h2 class="fin-h2">Models with their solutions</h2>' + hi +
-      (archN ? '<details class="fin-archive"><summary>Full archive <span>' + archN + ' past paper' + (archN === 1 ? "" : "s") + '</span></summary>' + arch + "</details>" : "");
+    box.innerHTML =
+      (exams ? '<h2 class="fin-h2">Final exams by term</h2>' + exams : "") +
+      '<h2 class="fin-h2">Models with their solutions</h2>' + hi +
+      (prac ? '<h2 class="fin-h2">Practice and mock papers</h2>' + prac : "");
   }
 
   function viewFinals() {
     var html = crumbs([{ label: "Home", href: "#/" }, { label: "Finals material" }]) + backLink("#/", "subjects");
     html += '<p class="eyebrow"><span class="dot"></span>Finals material</p>';
     html += "<h1>Finals material</h1>";
-    html += '<p class="lede">Model papers, practice papers and worked solutions first. Past papers sit under the full archive.</p>';
+    html += '<p class="lede">Every final exam, grouped by term and numbered, then the models with their solutions on the row.</p>';
     if (!FIN || !FIN.subjects || !FIN.subjects.length) {
       html += '<p class="fin-empty">This list could not be loaded. Refresh to try again.</p>';
       html += foot();
