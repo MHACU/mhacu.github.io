@@ -500,6 +500,12 @@
   function byDate(a,b) {
     return String(b.date || "").localeCompare(a.date || "") || a.name.localeCompare(b.name);
   }
+  function natNum(n) { var m = /(\d+)/.exec(String(n || "")); return m ? +m[1] : 1e9; }
+  function byOrder(a,b) {
+    var ka = natNum(a.name), kb = natNum(b.name);
+    if (ka !== kb) return ka - kb;
+    return String(a.name || "").localeCompare(String(b.name || ""));
+  }
   function pageRows(id, items) {
     pagers[id] = items;
     return '<div class="flist" data-pagebox="' + id + '">' + pageContent(id, items) + '</div>';
@@ -511,7 +517,7 @@
       (tail > 0 ? '<div class="more"><button type="button" data-more="' + id + '">Load more <span>(' + tail + ' left)</span></button></div>' : '');
   }
   function renderFileList(files, id) {
-    var current = files.filter(function(f) { return !f.previous; }).sort(byDate);
+    var current = files.filter(function(f) { return !f.previous; }).sort(byOrder);
     var older = files.filter(function(f) { return f.previous; }).sort(byDate);
     var out = current.length ? pageRows(id, current.map(function(f) { return {f:f}; })) : '';
     if (older.length) {
