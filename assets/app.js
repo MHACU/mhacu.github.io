@@ -1353,26 +1353,13 @@
       if (back.getAttribute('href') === cameFrom) { e.preventDefault(); history.back(); }
     }
   });
-  function goHome() {
-    try { sessionStorage.removeItem("acu-view-state"); } catch (e) {}
-    store = Object.create(null);
-    pagers = Object.create(null);
-    cameFrom = "";
-    var at = location.hash;
-    if (at === "#/" || at === "" || at === "#") {
-      active = null;
-      route();
-      window.scrollTo(0, 0);
-    } else {
-      location.hash = "#/";
-    }
-  }
+  /* The mark is a real link to the site root; clicking it also forgets the resume point,
+     so the reload lands on home rather than reopening the page he left. */
   var brandLink = document.querySelector(".brand");
   if (brandLink) {
-    brandLink.addEventListener("click", function (e) {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
-      e.preventDefault();
-      goHome();
+    brandLink.addEventListener("click", function () {
+      try { localStorage.removeItem("acu.resume"); } catch (e) {}
+      try { sessionStorage.removeItem("acu-view-state"); } catch (e) {}
     });
   }
   window.addEventListener('pagehide', remember);
