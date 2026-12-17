@@ -227,6 +227,31 @@
     return '<span class="fbadge" aria-hidden="true">' + esc(f.label) + "</span>";
   }
 
+  var EMOJI_RE = /[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D\u20E3]/u;
+  var EMOJI_ALL = /[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D\u20E3]/gu;
+  function nameEmoji(f) {
+    var raw = String((f && f.name) || "");
+    var m = raw.match(EMOJI_RE);
+    if (m) return m[0] === "\u270D" ? "\u270D\uFE0F" : m[0];
+    var n = raw.toLowerCase();
+    var kind = (f && f.kind) || "";
+    if (kind === "video" || /\.(mp4|mov|webm)$/.test(n)) return "\uD83C\uDFAC";
+    if (kind === "slides") return "\uD83C\uDFA4";
+    if (kind === "image") return "\uD83D\uDDBC";
+    if (kind === "archive") return "\uD83D\uDDC2";
+    if (/solved|solutions|answer key|question bank/.test(n)) return "\u2705";
+    if (/sheet|problem set/.test(n)) return "\uD83D\uDCDD";
+    if (/notes|foundations|lesson|summary/.test(n)) return "\uD83D\uDCD8";
+    return "\uD83D\uDCC4";
+  }
+  function bareName(raw) {
+    return String(raw || "").replace(EMOJI_ALL, " ").replace(/\s+/g, " ").replace(/\s+\./g, ".").trim();
+  }
+  function shownName(f) {
+    var raw = String((f && f.name) || "");
+    var bare = bareName(raw);
+    return (bare ? nameEmoji(f) + " " + bare : raw);
+  }
   function fileRow(item, showPath) {
     var f = item.f;
     var sub = showPath
@@ -234,7 +259,7 @@
       : "";
     var href = "#/f/" + encodeURIComponent(f.id) + "?from=" + encodeURIComponent(active.key);
     return '<a class="frow k-' + esc(f.kind) + '" href="' + esc(href) + '">' +
-      '<span class="fmain"><span class="fname">' + esc(f.name) + '</span>' +
+      '<span class="fmain"><span class="fname">' + esc(shownName(f)) + '</span>' +
       (sub ? '<span class="fpath">' + esc(sub) + '</span>' : '') +
       '<span class="fsub">' + esc(f.date ? prettyDate(f.date) : 'Date not listed') + '</span></span>' + badge(f) + '</a>';
   }
@@ -474,7 +499,7 @@
     if (!hit) return "";
     return '<a class="next resume" href="#/f/' + encodeURIComponent(hit.f.id) + '">' +
       '<span class="main"><span class="lbl">Continue studying</span>' +
-      '<span class="who">' + esc(hit.f.name) + '</span>' +
+      '<span class="who">' + esc(shownName(hit.f)) + '</span>' +
       '<span class="when">' + esc(hit.s.name) + (hit.sec.title ? ' \u203a ' + esc(hit.sec.title) : '') + '</span></span>' +
       '<span class="go">Open \u203a</span></a>';
   }
@@ -512,12 +537,12 @@
     var html = crumbs(trail) + backLink(back, backLabel);
     html += '<p class="eyebrow"><span class="dot"></span>' + esc(s.num + " · " + s.name) + "</p>";
     var isVideo = !!(f.video || f.kind === "video");
-    html += '<h1 class="viewer-title">' + esc(isVideo ? videoTitle(f, s) : f.name) + "</h1>";
+    html += '<h1 class="viewer-title">' + esc(shownName(f)) + "</h1>";
     html += '<p class="viewer-meta">' + esc(sec.title) +
       (f.group ? " \u203a " + esc(f.group) : "") + " \u00b7 " + esc(f.label) +
       (f.date_label ? " \u00b7 " + esc(prettyDate(f.date || "")) : "") + "</p>";
     if (f.note) html += '<p class="file-note">' + esc(f.note) + '</p>';
-    if (isVideo) html += '<p class="file-name">' + esc(f.name) + "</p>";
+
     html += '<div class="actions">' +
       '<a class="btn primary" href="' + esc(f.web) + '" target="_blank" rel="noopener">Open in Drive</a>' +
       '<a class="btn" href="' + esc(f.download) + '" target="_blank" rel="noopener">Download</a></div>';
@@ -545,12 +570,12 @@
     } else {
       shot = '<div class="pv-neutral" style="--subj-accent:' + esc(s.accent) + '">' +
         '<span class="pv-type">' + esc(f.label) + '</span>' +
-        '<span class="pv-name">' + esc(f.name) + '</span>' +
+        '<span class="pv-name">' + esc(shownName(f)) + '</span>' +
         '<span class="pv-note">No page image is published for this file</span></div>';
     }
     html += '<div class="frame">' +
       '<div class="pv-head"><span class="live" aria-hidden="true"></span>' +
-      '<span class="lbl">Preview</span><span class="nm">' + esc(f.name) + "</span></div>" +
+      '<span class="lbl">Preview</span><span class="nm">' + esc(shownName(f)) + "</span></div>" +
       shot +
       '<div class="pv-cap">' +
       (f.video
@@ -878,7 +903,7 @@
       } else {
         html += '<ul class="fin-list">';
         s.items.forEach(function (it) {
-          html += '<li><a href="#/f/' + esc(it.id) + '">' + esc(it.label) + '</a>' +
+          html += '<li><a href="#/f/' + esc(it.id) + '">' + esc(shownName(it)) + '</a>' +
             '<span class="fin-what">' + esc(it.what) + "</span>";
           if (it.kind === "videos") {
             html += '<div class="fin-video">' + (it.video
