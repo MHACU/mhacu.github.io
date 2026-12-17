@@ -3626,7 +3626,7 @@
        ]
       }
      ],
-     "count": 16
+     "count": 15
     },
     {
      "id": "03",
@@ -4060,7 +4060,7 @@
      "pages": 1
     }
    ],
-   "count": 60,
+   "count": 59,
    "updated": "2026-12-16"
   },
   {
@@ -5284,6 +5284,62 @@
      "drive": "https://drive.google.com/drive/folders/1Dv9X6iYeha6qywWUVolcvjlgBdtNLGzC",
      "groups": [
       {
+       "name": "00 - Tutorial Videos",
+       "files": [
+        {
+         "id": "1xJvW7dgTXUCFMbRCeMqv-HRVZgGOsbx4",
+         "name": "01 - Math - Tutorial 1 - Matrices - video 🎬.mp4",
+         "ext": "mp4",
+         "kind": "video",
+         "label": "MP4",
+         "mime": "video/mp4",
+         "date": "2026-12-17",
+         "date_label": "17 Dec 2026",
+         "web": "https://drive.google.com/file/d/1xJvW7dgTXUCFMbRCeMqv-HRVZgGOsbx4/preview",
+         "size": 25308815,
+         "group": "00 - Tutorial Videos",
+         "download": "https://drive.google.com/uc?export=download&id=1xJvW7dgTXUCFMbRCeMqv-HRVZgGOsbx4",
+         "preview": "https://drive.google.com/file/d/1xJvW7dgTXUCFMbRCeMqv-HRVZgGOsbx4/preview",
+         "thumb": null,
+         "video": "https://github.com/MHACU/mhacu.github.io/releases/download/videos-v1/1xJvW7dgTXUCFMbRCeMqv-HRVZgGOsbx4.mp4"
+        },
+        {
+         "id": "12-_v-UXN8fwTa0zL1pNUQLpf-6w1ehrX",
+         "name": "02 - Math - Tutorial 2 - Transpose and inverse - video 🎬.mp4",
+         "ext": "mp4",
+         "kind": "video",
+         "label": "MP4",
+         "mime": "video/mp4",
+         "date": "2026-12-17",
+         "date_label": "17 Dec 2026",
+         "web": "https://drive.google.com/file/d/12-_v-UXN8fwTa0zL1pNUQLpf-6w1ehrX/preview",
+         "size": 25074442,
+         "group": "00 - Tutorial Videos",
+         "download": "https://drive.google.com/uc?export=download&id=12-_v-UXN8fwTa0zL1pNUQLpf-6w1ehrX",
+         "preview": "https://drive.google.com/file/d/12-_v-UXN8fwTa0zL1pNUQLpf-6w1ehrX/preview",
+         "thumb": null,
+         "video": "https://github.com/MHACU/mhacu.github.io/releases/download/videos-v1/12-_v-UXN8fwTa0zL1pNUQLpf-6w1ehrX.mp4"
+        },
+        {
+         "id": "1y6lIOKrngrVf99BjdTCxGdF-ofdaLZyZ",
+         "name": "03 - Math - Tutorial 3 - Transpose, inverse and row operations - video 🎬.mp4",
+         "ext": "mp4",
+         "kind": "video",
+         "label": "MP4",
+         "mime": "video/mp4",
+         "date": "2026-12-17",
+         "date_label": "17 Dec 2026",
+         "web": "https://drive.google.com/file/d/1y6lIOKrngrVf99BjdTCxGdF-ofdaLZyZ/preview",
+         "size": 25432650,
+         "group": "00 - Tutorial Videos",
+         "download": "https://drive.google.com/uc?export=download&id=1y6lIOKrngrVf99BjdTCxGdF-ofdaLZyZ",
+         "preview": "https://drive.google.com/file/d/1y6lIOKrngrVf99BjdTCxGdF-ofdaLZyZ/preview",
+         "thumb": null,
+         "video": "https://github.com/MHACU/mhacu.github.io/releases/download/videos-v1/1y6lIOKrngrVf99BjdTCxGdF-ofdaLZyZ.mp4"
+        }
+       ]
+      },
+      {
        "name": "01 - Lecture Videos",
        "files": [
         {
@@ -5306,7 +5362,7 @@
        ]
       }
      ],
-     "count": 1
+     "count": 4
     }
    ],
    "extras": [],
@@ -5362,7 +5418,7 @@
      "pages": 1
     }
    ],
-   "count": 65,
+   "count": 68,
    "updated": "2026-12-17"
   },
   {
@@ -7965,7 +8021,7 @@
        ]
       }
      ],
-     "count": 12
+     "count": 11
     },
     {
      "id": "03",
@@ -8473,7 +8529,7 @@
      "pages": 1
     }
    ],
-   "count": 51,
+   "count": 50,
    "updated": "2026-12-16"
   },
   {
@@ -9575,7 +9631,7 @@
        ]
       }
      ],
-     "count": 29
+     "count": 28
     },
     {
      "id": "03",
@@ -10721,7 +10777,7 @@
      "pages": 1
     }
    ],
-   "count": 119,
+   "count": 118,
    "updated": "2026-12-16"
   },
   {
