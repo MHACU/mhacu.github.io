@@ -479,6 +479,7 @@
       '<span class="go">Open \u203a</span></a>';
   }
 
+  function mediaSrc(v) { return /^https?:\/\//i.test(v || "") ? v : "./" + v; }
   function videoTitle(f, s) {
     var base = String(f.name || "").replace(/\.[a-z0-9]+$/i, "").replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, " ").replace(/\s+/g, " ").trim();
     var parts = base.split(" - ").map(function (x) { return x.trim(); }).filter(Boolean);
@@ -524,7 +525,7 @@
     if (f.video) {
       shot = '<div class="player"><video controls playsinline preload="none"' +
         (f.thumb ? ' poster="./' + esc(f.thumb) + '"' : '') + '>' +
-        '<source src="./' + esc(f.video) + '" type="video/mp4">Your browser cannot play this video.</video></div>';
+        '<source src="' + esc(mediaSrc(f.video)) + '" type="video/mp4">Your browser cannot play this video.</video></div>';
     } else if (f.kind === "video") {
       shot = '<div class="embed"><iframe src="https://drive.google.com/file/d/' + esc(f.id) +
         '/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="' +
@@ -882,7 +883,7 @@
           if (it.kind === "videos") {
             html += '<div class="fin-video">' + (it.video
               ? '<video controls playsinline preload="none"' + (it.thumb ? ' poster="./' + esc(it.thumb) + '"' : '') +
-                '><source src="./' + esc(it.video) + '" type="video/mp4">Your browser cannot play this video.</video>'
+                '><source src="' + esc(mediaSrc(it.video)) + '" type="video/mp4">Your browser cannot play this video.</video>'
               : '<div class="embed"><iframe src="https://drive.google.com/file/d/' + esc(it.id) +
                 '/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="' + esc(it.name) + '"></iframe></div>') +
               '<span class="fin-cap">' + (it.video ? "Played from this site" : "Played from Drive \u00b7 this recording is not copied onto the site") + '</span></div>';
