@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ليلة الامتحان</title>
+<meta name="claude:search" content="صفحة مذاكرة لليلة الامتحان: تختار المادة، تعلّم على خطوات المراجعة، تشغّل مؤقت 25 دقيقة، وتكتب اللي غلطت فيه. Exam night study checklist and timer.">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#14181f;--mut:#5d6470;--acc:#9a5b00;--line:#ddd8cc;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f131a;--card:#181e28;--ink:#eef0f4;--mut:#a3abb8;--acc:#ffc457;--line:#2b3341;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f131a;--card:#181e28;--ink:#eef0f4;--mut:#a3abb8;--acc:#ffc457;--line:#2b3341;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:16px}h1{margin:0;font-size:28px}p{margin:4px 0 12px;color:var(--mut)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+button,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px}
+button{min-height:46px;padding:6px 12px;cursor:pointer}button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);font-weight:700}
+#subs{display:flex;flex-wrap:wrap;gap:8px}label{display:flex;gap:10px;min-height:44px;align-items:center}
+input{width:22px;height:22px;accent-color:var(--acc)}textarea{width:100%;min-height:90px;padding:10px}
+#t{font-size:44px;font-weight:800;text-align:center;direction:ltr}a{color:var(--acc)}
+</style></head><body><main>
+<h1>ليلة الامتحان</h1><p>مادة واحدة، أربع خطوات، وتنام وأنت عارف وقفت فين.</p>
+<div class="c" id="subs"></div>
+<div class="c"><b id="name"></b> <span id="pct"></span><div id="steps"></div></div>
+<div class="c"><div id="t">25:00</div><button id="go" style="width:100%">ابدأ 25 دقيقة</button></div>
+<div class="c"><b>غلطت في إيه؟</b><textarea id="notes" placeholder="اكتبها هنا وارجع لها الصبح"></textarea></div>
+<p><a href="./">افتح ملفات المواد</a></p>
+</main><script>
+const S=["Math","Physics","Chemistry","Mechanics","Drawing","English","Ethics"],
+K=["راجعت ملخص المحاضرات","حليت الشيت من غير ما أبص","حليت امتحان سابق بوقت","راجعت أغلاطي"];
+let d={},cur=0,end=0,iv;try{d=JSON.parse(localStorage.getItem("night"))||{}}catch(e){}
+const $=i=>document.getElementById(i),save=()=>{try{localStorage.setItem("night",JSON.stringify(d))}catch(e){}};
+const rec=s=>d[s]||(d[s]={c:[],n:""}),done=s=>K.filter((_,i)=>rec(s).c[i]).length;
+function draw(){const s=S[cur],r=rec(s);$("subs").innerHTML="";
+S.forEach((x,i)=>{const b=document.createElement("button");b.textContent=x+" "+done(x)+"/4";b.setAttribute("aria-pressed",i==cur);b.onclick=()=>{cur=i;draw()};$("subs").append(b)});
+$("name").textContent=s;$("pct").textContent=done(s)*25+"%";$("notes").value=r.n;$("steps").innerHTML="";
+K.forEach((k,i)=>{const l=document.createElement("label"),c=document.createElement("input");c.type="checkbox";c.checked=!!r.c[i];c.onchange=()=>{r.c[i]=c.checked;save();draw()};l.append(c,k);$("steps").append(l)})}
+$("notes").oninput=e=>{rec(S[cur]).n=e.target.value;save()};
+function stop(txt){clearInterval(iv);iv=0;$("go").textContent="ابدأ 25 دقيقة";$("t").textContent=txt}
+$("go").onclick=()=>{if(iv)return stop("25:00");end=Date.now()+15e5;$("go").textContent="وقّف";
+iv=setInterval(()=>{const s=Math.max(0,Math.round((end-Date.now())/1000));if(!s)return stop("خلصت، خد راحة");$("t").textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0")},500)};
+draw();
+</script></body></html>
