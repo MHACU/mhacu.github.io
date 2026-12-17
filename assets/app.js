@@ -334,7 +334,6 @@
     html += searchBox("q-home", "Search subjects and files", active.q);
     html += '<div id="home-search-res"></div><div id="home-rest">';
     html += resumeCard();
-    html += introBlock();
 
     html += '<div class="sechead"><h2>Your subjects</h2></div>';
     html += '<a class="exams-card" href="#/finals"><span class="exams-card-lbl">FINALS</span>' +
@@ -347,7 +346,9 @@
         '<span class="subject-name"><span class="nm">' + esc(s.name) + '</span><span class="cd">' + esc(s.code) + '</span></span>' +
         '<span class="ct"><b>' + s.count + '</b> files</span>' + ICON.arrow + '</a>';
     });
-    html += "</div></div>";
+    html += "</div>";
+    html += introBlock();
+    html += "</div>";
 
     html += foot();
     app.innerHTML = html;
@@ -359,8 +360,8 @@
     return '<div class="intro">' +
       '<button class="intro-row" type="button" id="intro-toggle" aria-expanded="false">' +
       '<img class="intro-thumb" src="./assets/poster.jpg" alt="" width="26" height="46">' +
-      '<span class="intro-meta"><b>Start here</b>' +
-      '<span>The two-minute tour of the hub</span></span>' +
+      '<span class="intro-meta"><b>Two-minute tour of the hub</b>' +
+      '<span>Optional \u00b7 a walk through the whole site</span></span>' +
       '<span class="play" aria-hidden="true"></span></button>' +
       '<div class="intro-stage" id="intro-stage" hidden></div></div>';
   }
