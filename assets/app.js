@@ -1413,8 +1413,8 @@
         var num = isMid ? "Midterm" : "Final";
         if (many) num += " " + (bi + 1);
         var links = b.parts.map(function (p) {
-          return '<a href="#/f/' + esc(p.id) + '">' + esc(finCleanName(p.name)) + "</a>";
-        }).join('<span class="part-sep"> \u00b7 </span>');
+          return '<span class="part"><a href="#/f/' + esc(p.id) + '">' + esc(finCleanName(p.name)) + "</a></span>";
+        }).join("");
         html += '<li><span class="fin-badge b-papers">' + esc(num) + "</span>" + links + "</li>";
       });
       html += "</ul>";
