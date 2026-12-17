@@ -656,7 +656,8 @@
       shot = '<div class="pv-neutral" style="--subj-accent:' + esc(s.accent) + '">' +
         '<span class="pv-type">' + esc(f.label) + '</span>' +
         '<span class="pv-name">' + shownHtml(f) + '</span>' +
-        '<span class="pv-note">No page image is published for this file</span></div>';
+        '<span class="pv-note">This file is not stored on this site</span>' +
+        '<a class="btn primary" style="margin-top:12px" href="' + esc(f.web) + '" target="_blank" rel="noopener">Open in Drive</a></div>';
     }
     html += '<div class="frame">' +
       '<div class="pv-head"><span class="live" aria-hidden="true"></span>' +
