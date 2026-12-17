@@ -794,7 +794,7 @@
     var shot;
     if (f.video) {
       shot = '<div class="player"><video controls playsinline preload="none"' +
-        (f.thumb ? ' poster="./' + esc(f.thumb) + '"' : '') + '>' +
+        (f.thumb ? ' poster="./' + esc(f.thumb) + BUILDQ + '"' : '') + '>' +
         '<source src="' + esc(mediaSrc(f.video)) + '" type="video/mp4">Your browser cannot play this video.</video></div>';
     } else if (f.kind === "video") {
       shot = '<a class="filmlink" href="https://drive.google.com/file/d/' + esc(f.id) + '/view" target="_blank" rel="noopener">' +
@@ -811,7 +811,7 @@
     } else if (f.thumb) {
       shot = '<a class="pv-shot" href="' + esc(f.web) + '" target="_blank" rel="noopener" ' +
         'aria-label="Open ' + esc(f.name) + ' in Drive">' +
-        '<img src="./' + esc(f.thumb) + '" alt="" loading="lazy" ' +
+        '<img src="./' + esc(f.thumb) + BUILDQ + '" alt="" loading="lazy" ' +
         'onerror="this.parentNode.classList.add(\'fail\')"></a>';
     } else {
       shot = '<div class="pv-neutral" style="--subj-accent:' + esc(s.accent) + '">' +
@@ -1206,7 +1206,7 @@
       '<span class="fin-badge b-' + esc(it.kind) + '">' + esc(badge) + "</span>";
     if (it.kind === "videos") {
       html += '<div class="fin-video">' + (it.video
-        ? '<video controls playsinline preload="none" poster="./thumbs/' + esc(it.id) + '.jpg"' +
+        ? '<video controls playsinline preload="none" poster="./thumbs/' + esc(it.id) + '.jpg' + BUILDQ + '"' +
           '><source src="' + esc(mediaSrc(it.video)) + '" type="video/mp4">Your browser cannot play this video.</video>'
         : '<a class="filmlink" href="https://drive.google.com/file/d/' + esc(it.id) + '/view" target="_blank" rel="noopener">' +
           '<span class="fl-play" aria-hidden="true">\u25b6</span><span class="fl-t">Open the film</span>' +
