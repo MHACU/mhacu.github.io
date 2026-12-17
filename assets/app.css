@@ -22,7 +22,7 @@ a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}im
 .tabs{display:flex;gap:2px;min-width:0;justify-content:flex-end;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth}
 .tabs::-webkit-scrollbar{display:none}
 .tabs a{display:flex;align-items:center;min-height:48px;padding:0 7px;border-bottom:2px solid transparent;color:var(--muted);text-decoration:none;font-weight:600;white-space:nowrap;flex:0 0 auto}
-.tabs a[aria-current=true]{color:var(--accent);border-color:var(--accent)}
+.tabs a[aria-current=true]{color:var(--accent);border-color:var(--accent);font-weight:700;background:rgba(11,124,140,.10);border-radius:10px}
 .brand{flex:0 0 auto;cursor:pointer}
 .brand:hover .signature-mark{opacity:.85}
 @media(max-width:640px){.brand-label span{display:none}
@@ -434,3 +434,9 @@ body.howto-hide .howto-bubble{opacity:0;transform:translateY(6px);pointer-events
 .es-body .es-course{font-size:15.5px}
 .es-body .es-when{color:var(--muted);font-size:12.5px;font-family:var(--mono)}
 .es-body .es-halls{color:var(--muted);font-size:12px;line-height:1.35}
+
+.more-grid{display:flex;flex-direction:column;gap:10px;margin:14px 0 0}
+.foot-extra{margin:14px 0 0;font-size:13.5px}
+.foot-extra a{color:var(--accent);text-decoration:none;font-weight:600}
+.foot-extra a:hover{text-decoration:underline}
+.foot-extra .fx-sub{color:var(--muted);font-weight:400;font-size:12.5px;margin-inline-start:6px}

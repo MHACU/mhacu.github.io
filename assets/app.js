@@ -1298,7 +1298,25 @@
   function foot() {
     return '<footer class="foot"><div class="foot-block">' +
       '<span class="foot-rule" aria-hidden="true"></span>' +
-      '<p class="foot-line">' + esc(footLine()) + '</p></div></footer>' + sheetStamp();
+      '<p class="foot-line">' + esc(footLine()) + '</p>' +
+      '<p class="foot-extra"><a href="#/more">Extra <span class="fx-sub">GPA \u00b7 Games</span></a></p></div></footer>' + sheetStamp();
+  }
+
+  function viewMore() {
+    var html = crumbs([{ label: "Home", href: "#/" }, { label: "Extra" }]) + backLink("#/", "subjects");
+    html += '<p class="eyebrow"><span class="dot"></span>Extra</p>';
+    html += "<h1>Extra</h1>";
+    html += '<p class="lede">Two tools that are not part of the daily route through the hub.</p>';
+    html += '<div class="more-grid">' +
+      '<a class="exams-card" href="#/gpa"><span class="exams-card-lbl">GPA</span>' +
+      '<span class="exams-card-main"><b>GPA</b><span>Your final-exam weights and marks, worked out on this device only.</span></span>' +
+      '<span class="go">Open \u203a</span></a>' +
+      '<a class="exams-card" href="#/games"><span class="exams-card-lbl">GAMES</span>' +
+      '<span class="exams-card-main"><b>Games</b><span>Question drills built from the lectures and sheets, with scores kept on this device.</span></span>' +
+      '<span class="go">Open \u203a</span></a>' +
+      '</div>';
+    html += foot();
+    app.innerHTML = html;
   }
 
   function viewNotFound() {
@@ -1429,6 +1447,7 @@
     else if (parts[0] === 'gpa' && parts.length === 1) viewGpa();
     else if (parts[0] === 'games' && parts.length === 1) viewGames();
     else if (parts[0] === 'finals' && parts.length === 1) viewFinals();
+    else if (parts[0] === 'more' && parts.length === 1) viewMore();
     else if (parts[0] === 'english' && parts.length === 1) viewEnglish();
     else if (parts[0] === 'f' && parts.length === 2) viewFile(parts[1]);
     else if (parts[0] === 's' && SUBJ[parts[1]]) {
