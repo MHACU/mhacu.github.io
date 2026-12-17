@@ -7,7 +7,7 @@
 <title>ACU — Engineering Hub</title>
 <meta name="description" content="First-year engineering at Ahram Canadian University: seven subjects, their sections and files, and the exam timetable.">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<link rel="stylesheet" href="./assets/app.css?v=854de4e567">
+<link rel="stylesheet" href="./assets/app.css?v=775f422c7c">
 </head>
 <body>
 <header class="bar">
@@ -29,6 +29,25 @@
 <noscript>
   <div class="wrap"><div class="empty">This hub needs JavaScript to read its catalogue. The Drive folders still work without it.</div></div>
 </noscript>
-<script src="./assets/app.js?v=6e79d03ee7"></script>
+
+<div class="howto" id="howto" hidden>
+  <div class="howto-backdrop" id="howto-backdrop" hidden></div>
+  <section class="howto-card" id="howto-card" role="dialog" aria-labelledby="howto-title" dir="rtl" lang="ar" hidden>
+    <header class="howto-head">
+      <p class="howto-title" id="howto-title">كل فيديو فيه أربع خطوات</p>
+      <button type="button" class="howto-x" id="howto-x" aria-label="إغلاق">✕</button>
+    </header>
+    <ol class="howto-list">
+      <li><span class="n">1</span><span class="t">شرح الفكرة من الأول — إيه هي وليه.</span></li>
+      <li><span class="n">2</span><span class="t">مسائل المحاضرة نفسها محلولة خطوة خطوة، كل رقم مكتوب قدامك.</span></li>
+      <li><span class="n">3</span><span class="t">مسألة سايبها لك تحلها لوحدك، وبعدها الحل — علشان تعرف إذا كنت فهمت فعلاً ولا لأ.</span></li>
+      <li><span class="n">4</span><span class="t">آخر حاجة: الغلطات الشائعة، وملخص تحفظ منه.</span></li>
+    </ol>
+  </section>
+  <button type="button" class="howto-bubble" id="howto-bubble" aria-expanded="false" aria-controls="howto-card">
+    <span class="n" aria-hidden="true">٤</span><span class="lbl">خطوات</span>
+  </button>
+</div>
+<script src="./assets/app.js?v=3a630306f8"></script>
 </body>
 </html>

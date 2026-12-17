@@ -394,3 +394,25 @@ footer.foot{margin:28px 0 0;padding:12px 0 0;border-top:1px solid var(--line);co
 .chip.his{background:var(--wash);color:var(--accent);border-color:var(--accent)}
 .sit-table td:nth-child(1),.sit-table td:nth-child(2),.sit-table th:nth-child(1),.sit-table th:nth-child(2){white-space:nowrap}
 @media (max-width:430px){.sit-table{font-size:12.5px}.sit-table td,.sit-table th{padding:8px 7px}}
+
+/* the four steps every video follows: a bubble that opens into a card */
+.howto-bubble{position:fixed;right:14px;bottom:18px;z-index:40;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 13px;border:1px solid var(--accent);border-radius:999px;background:var(--surface);color:var(--accent);font-weight:700;font-size:14px;line-height:1;box-shadow:0 6px 18px rgba(11,18,32,.14)}
+.howto-bubble .n{font-family:var(--mono);font-size:15px}
+.howto-bubble .lbl{letter-spacing:.01em}
+.howto-bubble[aria-expanded=true]{background:var(--wash)}
+.howto-backdrop{position:fixed;inset:0;z-index:39;background:rgba(11,18,32,.16)}
+.howto-card{position:fixed;left:12px;right:12px;bottom:74px;z-index:41;max-height:min(68vh,520px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 18px 44px rgba(11,18,32,.2);padding:14px 14px 12px;direction:rtl;text-align:right}
+.howto-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.howto-title{margin:0;font-size:16px;font-weight:700;color:var(--ink)}
+.howto-x{min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--raised);color:var(--muted);font-size:14px}
+.howto-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:12px}
+.howto-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
+.howto-list .n{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--accent);background:var(--raised);border:1px solid var(--line);border-radius:9px;min-width:28px;height:28px;display:grid;place-items:center}
+.howto-list .t{font-size:15px;line-height:1.65;color:var(--ink)}
+body.howto-on .wrap{padding-bottom:96px}
+@media(max-width:430px){.howto-bubble{right:12px;bottom:14px}.howto-card{left:10px;right:10px;bottom:70px}}
+
+.howto-bubble{transition:opacity .18s ease,transform .18s ease}
+body.howto-hide .howto-bubble{opacity:0;transform:translateY(6px);pointer-events:none}
+
+.file-name{margin:2px 0 12px;font-family:var(--mono);font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}

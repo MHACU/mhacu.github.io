@@ -478,6 +478,20 @@
       '<span class="when">' + esc(hit.s.name) + (hit.sec.title ? ' \u203a ' + esc(hit.sec.title) : '') + '</span></span>' +
       '<span class="go">Open \u203a</span></a>';
   }
+
+  function videoTitle(f, s) {
+    var base = String(f.name || "").replace(/\.[a-z0-9]+$/i, "").replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, " ").replace(/\s+/g, " ").trim();
+    var parts = base.split(" - ").map(function (x) { return x.trim(); }).filter(Boolean);
+    var drop = [s && s.name ? s.name.toLowerCase() : "", s && s.code ? s.code.toLowerCase() : "", "video", "lecture video"];
+    parts = parts.filter(function (p, i) {
+      var low = p.toLowerCase();
+      if (i === 0 && /^\d+$/.test(p)) return false;
+      if (drop.indexOf(low) >= 0) return false;
+      return true;
+    });
+    var out = parts.join(" - ").trim();
+    return out || base || f.name;
+  }
   function viewFile(id) {
     var hit = fileById(id);
     if (!hit) { viewNotFound(); return; }
@@ -496,11 +510,13 @@
     trail.push({ label: "File" });
     var html = crumbs(trail) + backLink(back, backLabel);
     html += '<p class="eyebrow"><span class="dot"></span>' + esc(s.num + " · " + s.name) + "</p>";
-    html += '<h1 class="viewer-title">' + esc(f.name) + "</h1>";
+    var isVideo = !!(f.video || f.kind === "video");
+    html += '<h1 class="viewer-title">' + esc(isVideo ? videoTitle(f, s) : f.name) + "</h1>";
     html += '<p class="viewer-meta">' + esc(sec.title) +
       (f.group ? " \u203a " + esc(f.group) : "") + " \u00b7 " + esc(f.label) +
       (f.date_label ? " \u00b7 " + esc(prettyDate(f.date || "")) : "") + "</p>";
     if (f.note) html += '<p class="file-note">' + esc(f.note) + '</p>';
+    if (isVideo) html += '<p class="file-name">' + esc(f.name) + "</p>";
     html += '<div class="actions">' +
       '<a class="btn primary" href="' + esc(f.web) + '" target="_blank" rel="noopener">Open in Drive</a>' +
       '<a class="btn" href="' + esc(f.download) + '" target="_blank" rel="noopener">Download</a></div>';
@@ -1253,6 +1269,98 @@
       '<div class="empty">That page is not here. <a href="#/">Back to the hub</a>.</div>' + foot();
   }
 
+
+  /* ---------- the four steps every video follows ---------- */
+  var HOW_KEY = "acu.howto.dismissed";
+  function howtoEls() {
+    return { wrap: document.getElementById("howto"), bubble: document.getElementById("howto-bubble"),
+             card: document.getElementById("howto-card"), back: document.getElementById("howto-backdrop"),
+             x: document.getElementById("howto-x") };
+  }
+  function subjectHasVideo(s) {
+    return s.sections.some(function (sec) {
+      return sec.groups.some(function (g) { return g.files.some(function (f) { return f.video || f.kind === "video"; }); });
+    });
+  }
+  function sectionHasVideo(sec) {
+    return sec.groups.some(function (g) { return g.files.some(function (f) { return f.video || f.kind === "video"; }); });
+  }
+  function howtoWanted(state) {
+    var parts = state.path.split("/").filter(Boolean);
+    if (parts[0] === "f" && parts[1]) {
+      var hit = fileById(parts[1]);
+      return !!(hit && (hit.f.video || hit.f.kind === "video"));
+    }
+    return false;
+  }
+  function howtoClose(remember) {
+    var e = howtoEls();
+    if (!e.wrap) return;
+    e.card.hidden = true; e.back.hidden = true;
+    e.bubble.setAttribute("aria-expanded", "false");
+    if (remember) {
+      try { localStorage.setItem(HOW_KEY, "1"); } catch (err) {}
+      e.wrap.hidden = true;
+      document.body.classList.remove("howto-on");
+    }
+  }
+  function howtoOpen() {
+    var e = howtoEls();
+    e.card.hidden = false; e.back.hidden = false;
+    e.bubble.setAttribute("aria-expanded", "true");
+  }
+  function placeHowto() {
+    var e = howtoEls();
+    if (!e.wrap || e.wrap.hidden || !e.bubble) return;
+    var BASE = 14, GAP = 10, H = e.bubble.offsetHeight || 44;
+    var v = document.querySelector(".player video");
+    var bottom = BASE;
+    if (v) {
+      var r = v.getBoundingClientRect();
+      var bandTop = r.bottom - 56, bandBottom = r.bottom;
+      var vh = window.innerHeight;
+      var collides = bandBottom > vh - BASE - H && bandTop < vh - BASE;
+      if (collides) {
+        var lifted = vh - bandTop + GAP;
+        var maxBottom = vh - 84 - H;
+        bottom = Math.max(BASE, Math.min(maxBottom, lifted));
+        if (bottom < BASE + 1) bottom = BASE;
+      }
+    }
+    e.bubble.style.bottom = Math.round(bottom) + "px";
+  }
+  function syncHowto(state) {
+    var e = howtoEls();
+    if (!e.wrap) return;
+    var dismissed = false;
+    try { dismissed = localStorage.getItem(HOW_KEY) === "1"; } catch (err) {}
+    if (dismissed || !howtoWanted(state)) {
+      e.wrap.hidden = true; e.card.hidden = true; e.back.hidden = true;
+      e.bubble.setAttribute("aria-expanded", "false");
+      document.body.classList.remove("howto-on");
+      return;
+    }
+    e.wrap.hidden = false;
+    document.body.classList.add("howto-on");
+    placeHowto();
+  }
+  (function () {
+    var e = howtoEls();
+    if (!e.wrap) return;
+    e.bubble.addEventListener("click", function () {
+      if (e.card.hidden) howtoOpen(); else howtoClose(false);
+    });
+    e.x.addEventListener("click", function () { howtoClose(true); });
+    e.back.addEventListener("click", function () { howtoClose(false); });
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !e.card.hidden) howtoClose(false); });
+    /* while a lecture is playing the bubble steps out of the way of the player controls */
+    document.addEventListener("play", function (ev) { if (ev.target && ev.target.tagName === "VIDEO") document.body.classList.add("howto-hide"); }, true);
+    document.addEventListener("pause", function (ev) { if (ev.target && ev.target.tagName === "VIDEO") document.body.classList.remove("howto-hide"); }, true);
+    document.addEventListener("ended", function (ev) { if (ev.target && ev.target.tagName === "VIDEO") document.body.classList.remove("howto-hide"); }, true);
+    window.addEventListener("scroll", placeHowto, { passive: true });
+    window.addEventListener("resize", placeHowto);
+  })();
+
   /* ---------- router ---------- */
   function route() {
     if (!CAT) return;
@@ -1294,6 +1402,7 @@
     } else if (parts[0] === 'x' && SUBJ[parts[1]] && SUBJ[parts[1]].extras[+parts[2]] && parts.length === 3) {
       viewExtra(SUBJ[parts[1]], SUBJ[parts[1]].extras[+parts[2]], +parts[2]);
     } else viewNotFound();
+    syncHowto(state);
     saveResume(state);
     var y = routeState(state.key).y;
     window.scrollTo(0, y);
