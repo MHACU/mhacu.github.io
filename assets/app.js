@@ -1218,10 +1218,10 @@
   /* the models we built, each with the paper he sits, the blank sheet and the key on the same row */
   var FIN_MODELS = {
     phys: [
-      { name: "Physics \u00b7 Model 1", paper: "1Ku59emIalzVS84xuZQkVb3b1zalQwmLc", sheet: "18z5Mp-BUuyDN3Wudunhe7NLN6-LhfwHD", key: "1ImDz33H2K073WKySl7GoZxo2evAUmJIC", sol: "1eIOYb0yffscZkOlFAV2dzD0A1eo-y-Kg" },
-      { name: "Physics \u00b7 Model 2", paper: "1-a1pRhvb2KDmP5KRqvmGsIxbo2y8pZsy", sheet: "1fpD9qD98WvaenQnrPZODSclZXCDeYJBE", key: "1n6jeN_MlsHhQngwTQQ4f39b9ggHXrwfs", sol: "1LB4KVAljBiWvpBRCoDWHo0N9aPVCUOkp" },
-      { name: "Physics \u00b7 Model 3", paper: "1FnfcJwO7CPch937Z-3xOnsbIdpn2wfXB", sheet: "1PqgrtxuIkZavfSy9hNCUVYOlnGFfNIN0", key: "16AqqPPRNPR4BhRVCt14MZVrXXZPQDpO_", sol: "1OCgGESdCtFOXtqg9i6-0PpA3fRH2Cbjh" },
-      { name: "Physics \u00b7 Model 4", paper: "1y9Y1HpDE9LUTXJctTcOKBvy8SrLcm8J9", sheet: "1OwYXMjE3VzRSRPGxi4syJr3xBmvimumA", key: "1rsVNo20sic8_w8QQPviDSW7OokmniKdn", sol: "1NQGUH8FHLOgdvdF6lVjx0A0bW5eq3IOf" }
+      { name: "Physics \u00b7 Model 1", paper: "1Kla8vUev3qSN5V-FDHNudYjNb_Djs9V8", sheet: "1ppScppqE2wdIcWgLmz9XGXyy9Q26NPkq", key: "10odrqIPK1U8BVOLBDdZBbeeJ03OSfvt4", sol: "1EyVXp58Kmz3kQocgp04lY1MXxMnPjMsx" },
+      { name: "Physics \u00b7 Model 2", paper: "13CDMPGpG0_YrCELdYkkB1FAwT3GNxD_f", sheet: "16HqHKU7ndpL4XlZE7nBcYbtBEinYwB7V", key: "1r29h3iXPiE9dQTxtGZBVe71bcFVoF3P-", sol: "1jS6QprMH3A8E5ZaZS2zhkN7rkHO-AGpQ" },
+      { name: "Physics \u00b7 Model 3", paper: "1E6QHu2CZjejQvYtcvNR_cSNLVTBl46iQ", sheet: "14FXgKzj3TzgR4vsqClNjq1aGfJrmWjMv", key: "1s5-E4G7ccXD-P2zjZS-27QwqlsXKuC1N", sol: "1FYp-S01sQGLNtLEgyqVfc-lctPc5Mvox" },
+      { name: "Physics \u00b7 Model 4", paper: "1kDp9EZTPUvoWa6rAwNQBaZJxxy2v5XY6", sheet: "1b0e4Qp3Q0koI3l4IPQPK5NvAKZGK4ydI", key: "1A4dXHyCh-LTxNqARUChL1AH8-nBrN1h6", sol: "1ZDe2SNloLKupTOEAc4_sf7lrNejRX0Ft" }
     ],
     eng: [
       { name: "English \u00b7 Model 1", paper: "1pFqyY3r6nDdUbwau0WoVLjqyXiw3WTAz", sheet: "1F6AHyApNRD_b9itXpFsqQPqhqiz_Y4OR", key: "1k0GUc6uKZ7G4PyvfsJniRBufTtpaS12R", sol: "12aHzSKNAVVmK3MPv4poiHCHr4YoXyzTe" },
