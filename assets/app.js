@@ -1353,6 +1353,28 @@
       if (back.getAttribute('href') === cameFrom) { e.preventDefault(); history.back(); }
     }
   });
+  function goHome() {
+    try { sessionStorage.removeItem("acu-view-state"); } catch (e) {}
+    store = Object.create(null);
+    pagers = Object.create(null);
+    cameFrom = "";
+    var at = location.hash;
+    if (at === "#/" || at === "" || at === "#") {
+      active = null;
+      route();
+      window.scrollTo(0, 0);
+    } else {
+      location.hash = "#/";
+    }
+  }
+  var brandLink = document.querySelector(".brand");
+  if (brandLink) {
+    brandLink.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
+      e.preventDefault();
+      goHome();
+    });
+  }
   window.addEventListener('pagehide', remember);
   window.addEventListener("hashchange", route);
   resumeOnFreshVisit();
