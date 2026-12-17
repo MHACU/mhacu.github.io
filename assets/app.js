@@ -895,43 +895,73 @@
   }
 
   /* ---------- finals material ---------- */
+  var FIN_BADGE = { models: "Model paper", practice: "Practice paper", papers: "Past paper", solutions: "Solutions", videos: "Solutions" };
+  var finFilter = "all";
+
+  function finChips() {
+    var opts = [{ id: "all", name: "All subjects" }].concat(FIN.subjects.map(function (s) { return { id: s.id, name: s.name }; }));
+    return '<div class="chips" role="group" aria-label="Filter finals by subject">' +
+      opts.map(function (o) {
+        return '<button type="button" class="chip-btn' + (finFilter === o.id ? " on" : "") + '" data-fin="' + esc(o.id) +
+          '" aria-pressed="' + (finFilter === o.id ? "true" : "false") + '">' + esc(o.name) + "</button>";
+      }).join("") + "</div>";
+  }
+
+  function finCard(it) {
+    var badge = FIN_BADGE[it.kind] || "Paper";
+    if (it.kind === "models" && /practice/i.test(it.name)) badge = "Practice paper";
+    var html = '<li><a href="#/f/' + esc(it.id) + '">' + shownHtml(it) + '</a>' +
+      '<span class="fin-badge b-' + esc(it.kind) + '">' + esc(badge) + "</span>";
+    if (it.kind === "videos") {
+      html += '<div class="fin-video">' + (it.video
+        ? '<video controls playsinline preload="none"' + (it.thumb ? ' poster="./' + esc(it.thumb) + '"' : '') +
+          '><source src="' + esc(mediaSrc(it.video)) + '" type="video/mp4">Your browser cannot play this video.</video>'
+        : '<div class="embed"><iframe src="https://drive.google.com/file/d/' + esc(it.id) +
+          '/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="' + esc(it.name) + '"></iframe></div>') +
+        '<span class="fin-cap">' + (it.video ? "Played from this site" : "Played from Drive \u00b7 this recording is not copied onto the site") + "</span></div>";
+    }
+    return html + "</li>";
+  }
+
+  function renderFinals() {
+    var box = byId("fin-body");
+    if (!box || !FIN || !FIN.subjects) return;
+    var subs = FIN.subjects.filter(function (s) { return finFilter === "all" || s.id === finFilter; });
+    var hi = "", arch = "", archN = 0;
+    subs.forEach(function (s) {
+      var keep = s.items.filter(function (it) { return it.kind !== "papers"; });
+      var past = s.items.filter(function (it) { return it.kind === "papers"; });
+      if (keep.length) {
+        hi += '<section class="fin-subj"><div class="fin-head"><b>' + esc(s.name) + '</b><span class="fin-code">' + esc(s.code) + "</span></div>" +
+          '<ul class="fin-list">' + keep.map(finCard).join("") + "</ul></section>";
+      }
+      if (past.length) {
+        archN += past.length;
+        arch += '<section class="fin-subj"><div class="fin-head"><b>' + esc(s.name) + '</b><span class="fin-code">' + esc(s.code) + "</span></div>" +
+          '<ul class="fin-list">' + past.map(finCard).join("") + "</ul></section>";
+      }
+    });
+    if (!hi) hi = '<p class="fin-empty">Nothing in the high-yield set for this subject yet.</p>';
+    box.innerHTML = '<h2 class="fin-h2">High-yield</h2>' + hi +
+      (archN ? '<details class="fin-archive"><summary>Full archive <span>' + archN + ' past paper' + (archN === 1 ? "" : "s") + '</span></summary>' + arch + "</details>" : "");
+  }
+
   function viewFinals() {
     var html = crumbs([{ label: "Home", href: "#/" }, { label: "Finals material" }]) + backLink("#/", "subjects");
     html += '<p class="eyebrow"><span class="dot"></span>Finals material</p>';
     html += "<h1>Finals material</h1>";
-    html += '<p class="lede">What each subject has for the final: model and practice papers, past papers, practice sets and worked solutions.</p>';
+    html += '<p class="lede">Model papers, practice papers and worked solutions first. Past papers sit under the full archive.</p>';
     if (!FIN || !FIN.subjects || !FIN.subjects.length) {
       html += '<p class="fin-empty">This list could not be loaded. Refresh to try again.</p>';
       html += foot();
       app.innerHTML = html;
       return;
     }
-    FIN.subjects.forEach(function (s) {
-      html += '<section class="fin-subj">';
-      html += '<div class="fin-head"><b>' + esc(s.name) + '</b><span class="fin-code">' + esc(s.code) + "</span></div>";
-      if (!s.items.length) {
-        html += '<p class="fin-empty">Nothing held for this subject yet.</p>';
-      } else {
-        html += '<ul class="fin-list">';
-        s.items.forEach(function (it) {
-          html += '<li><a href="#/f/' + esc(it.id) + '">' + shownHtml(it) + '</a>' +
-            '<span class="fin-what">' + esc(it.what) + "</span>";
-          if (it.kind === "videos") {
-            html += '<div class="fin-video">' + (it.video
-              ? '<video controls playsinline preload="none"' + (it.thumb ? ' poster="./' + esc(it.thumb) + '"' : '') +
-                '><source src="' + esc(mediaSrc(it.video)) + '" type="video/mp4">Your browser cannot play this video.</video>'
-              : '<div class="embed"><iframe src="https://drive.google.com/file/d/' + esc(it.id) +
-                '/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="' + esc(it.name) + '"></iframe></div>') +
-              '<span class="fin-cap">' + (it.video ? "Played from this site" : "Played from Drive \u00b7 this recording is not copied onto the site") + '</span></div>';
-          }
-          html += "</li>";
-        });
-        html += "</ul>";
-      }
-      html += "</section>";
-    });
+    html += finChips();
+    html += '<div id="fin-body"></div>';
     html += foot();
     app.innerHTML = html;
+    renderFinals();
   }
 
   /* ---------- games: the question bank ---------- */
@@ -1499,6 +1529,17 @@
   }
 
   app.addEventListener('click', function(e) {
+    var chip = e.target.closest('[data-fin]');
+    if (chip) {
+      finFilter = chip.getAttribute('data-fin');
+      document.querySelectorAll('[data-fin]').forEach(function (b) {
+        var on = b.getAttribute('data-fin') === finFilter;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? "true" : "false");
+      });
+      renderFinals();
+      return;
+    }
     var more = e.target.closest('[data-more]');
     if (more) {
       var id = more.dataset.more, box = more.closest('[data-pagebox]'), batch = pagers[id], data = routeState(active.key);

@@ -440,3 +440,23 @@ body.howto-hide .howto-bubble{opacity:0;transform:translateY(6px);pointer-events
 .foot-extra a{color:var(--accent);text-decoration:none;font-weight:600}
 .foot-extra a:hover{text-decoration:underline}
 .foot-extra .fx-sub{color:var(--muted);font-weight:400;font-size:12.5px;margin-inline-start:6px}
+
+.chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;margin:12px 0 0}
+.chips::-webkit-scrollbar{display:none}
+.chip-btn{flex:0 0 auto;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font-size:13.5px;font-weight:600;min-height:38px}
+.chip-btn.on{background:rgba(11,124,140,.10);border-color:var(--accent);color:var(--accent)}
+.fin-h2{font-size:13px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:18px 0 8px;font-weight:600}
+.fin-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:4px 10px;padding:12px 0;border-top:1px solid var(--line)}
+.fin-list li:first-child{border-top:0}
+.fin-badge{grid-column:2;grid-row:1;justify-self:end;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.06em;padding:4px 8px;border-radius:999px;border:1px solid var(--line);background:var(--raised);color:var(--muted);white-space:nowrap}
+.fin-badge.b-models{color:#8A621F;border-color:#E6D3B4;background:#FBF5EA}
+.fin-badge.b-practice{color:#0B7C8C;border-color:#BFE0E4;background:#EFF8F9}
+.fin-badge.b-solutions{color:#2F6B3A;border-color:#C7E0CB;background:#F0F8F1}
+.fin-badge.b-papers{color:var(--muted)}
+.fin-archive{margin:20px 0 0;border-top:1px solid var(--line);padding-top:6px}
+.fin-archive>summary{cursor:pointer;padding:12px 0;font-weight:600;font-size:15px;list-style:none;display:flex;align-items:baseline;gap:8px}
+.fin-archive>summary::-webkit-details-marker{display:none}
+.fin-archive>summary:before{content:"\203A";color:var(--accent);font-weight:700;transition:transform .15s ease;display:inline-block}
+.fin-archive[open]>summary:before{transform:rotate(90deg)}
+.fin-archive>summary span{font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:400}
+.fin-list{list-style:none;margin:0;padding:0}
