@@ -15,15 +15,21 @@ button{min-height:46px;padding:6px 12px;cursor:pointer}button[aria-pressed=true]
 #subs{display:flex;flex-wrap:wrap;gap:8px}label{display:flex;gap:10px;min-height:44px;align-items:center}
 input{width:22px;height:22px;accent-color:var(--acc)}textarea{width:100%;min-height:90px;padding:10px}
 #t{font-size:44px;font-weight:800;text-align:center;direction:ltr}a{color:var(--acc)}
+.resource-list{display:grid;gap:8px;margin-top:10px}
+.resource-link{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;background:var(--bg);color:var(--ink);overflow-wrap:anywhere}
+.resource-link:hover{border-color:var(--acc)}
+.resource-meta{display:block;font-size:13px;color:var(--mut);margin-top:2px}
 </style></head><body><main>
 <h1>ليلة الامتحان</h1><p>مادة واحدة، أربع خطوات، وتنام وأنت عارف وقفت فين.</p>
 <div class="c" id="subs"></div>
 <div class="c"><b id="name"></b> <span id="pct"></span><div id="steps"></div></div>
 <div class="c"><div id="t">25:00</div><button id="go" style="width:100%">ابدأ 25 دقيقة</button></div>
 <div class="c"><b>غلطت في إيه؟</b><textarea id="notes" placeholder="اكتبها هنا وارجع لها الصبح"></textarea></div>
+<div class="c"><b>ملفات الامتحان للمادة المختارة</b><div id="resources" class="resource-list" aria-live="polite"><p>جاري تحميل موارد المادة...</p></div></div>
 <p><a href="./">افتح ملفات المواد</a></p>
 </main><script>
 const S=["Math","Physics","Chemistry","Mechanics","Drawing","English","Ethics"],
+IDS=["math","phys","chem","mech","draw","eng","eth"],
 K=["راجعت ملخص المحاضرات","حليت الشيت من غير ما أبص","حليت امتحان سابق بوقت","راجعت أغلاطي"];
 let d={},cur=0,end=0,iv;try{d=JSON.parse(localStorage.getItem("night"))||{}}catch(e){}
 const $=i=>document.getElementById(i),save=()=>{try{localStorage.setItem("night",JSON.stringify(d))}catch(e){}};
@@ -31,10 +37,37 @@ const rec=s=>d[s]||(d[s]={c:[],n:""}),done=s=>K.filter((_,i)=>rec(s).c[i]).lengt
 function draw(){const s=S[cur],r=rec(s);$("subs").innerHTML="";
 S.forEach((x,i)=>{const b=document.createElement("button");b.textContent=x+" "+done(x)+"/4";b.setAttribute("aria-pressed",i==cur);b.onclick=()=>{cur=i;draw()};$("subs").append(b)});
 $("name").textContent=s;$("pct").textContent=done(s)*25+"%";$("notes").value=r.n;$("steps").innerHTML="";
-K.forEach((k,i)=>{const l=document.createElement("label"),c=document.createElement("input");c.type="checkbox";c.checked=!!r.c[i];c.onchange=()=>{r.c[i]=c.checked;save();draw()};l.append(c,k);$("steps").append(l)})}
+K.forEach((k,i)=>{const l=document.createElement("label"),c=document.createElement("input");c.type="checkbox";c.checked=!!r.c[i];c.onchange=()=>{r.c[i]=c.checked;save();draw()};l.append(c,k);$("steps").append(l)})
+drawResources();
+}
 $("notes").oninput=e=>{rec(S[cur]).n=e.target.value;save()};
 function stop(txt){clearInterval(iv);iv=0;$("go").textContent="ابدأ 25 دقيقة";$("t").textContent=txt}
 $("go").onclick=()=>{if(iv)return stop("25:00");end=Date.now()+15e5;$("go").textContent="وقّف";
 iv=setInterval(()=>{const s=Math.max(0,Math.round((end-Date.now())/1000));if(!s)return stop("خلصت، خد راحة");$("t").textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0")},500)};
+let finalsSubjects=null,finalsLoadFailed=false;
+const kindAr={models:"نماذج امتحان",papers:"امتحانات سابقة",practice:"تدريبات",solutions:"حلول",videos:"فيديو"};
+function drawResources(){
+ const box=$("resources");
+ box.replaceChildren();
+ if(finalsLoadFailed){const p=document.createElement("p");p.textContent="تعذر تحميل فهرس الامتحانات. افتح ملفات المادة من الصفحة الرئيسية.";box.append(p);return}
+ if(finalsSubjects===null){const p=document.createElement("p");p.textContent="جاري تحميل موارد المادة...";box.append(p);return}
+ const subject=finalsSubjects.find(x=>x.id===IDS[cur]);
+ const items=(subject&&Array.isArray(subject.items)?subject.items:[]).filter(item=>{
+  const url=item&&(typeof item.web==="string"?item.web:typeof item.video==="string"?item.video:"");
+  return url.startsWith("https://")||url.startsWith("./");
+ });
+ if(!items.length){const p=document.createElement("p");p.textContent="لا توجد موارد امتحان مسجلة للمادة دي حاليًا.";box.append(p);return}
+ items.forEach(item=>{
+  const a=document.createElement("a"),name=document.createElement("span"),meta=document.createElement("span");
+  const url=(typeof item.web==="string"&&(item.web.startsWith("https://")||item.web.startsWith("./")))?item.web:item.video;
+  a.className="resource-link";a.href=url;a.target="_blank";a.rel="noopener noreferrer";
+  name.textContent=item.label||item.name||"فتح الملف";
+  meta.className="resource-meta";meta.textContent=kindAr[item.kind]||item.what||"ملف المادة";
+  a.append(name,meta);box.append(a);
+ });
+}
+fetch("./data/finals.json").then(response=>{if(!response.ok)throw new Error("HTTP "+response.status);return response.json()}).then(data=>{
+ finalsSubjects=Array.isArray(data.subjects)?data.subjects:[];drawResources();
+}).catch(()=>{finalsLoadFailed=true;drawResources()});
 draw();
 </script></body></html>
