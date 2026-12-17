@@ -804,8 +804,8 @@
     if (f.note) html += '<p class="file-note">' + esc(f.note) + '</p>';
 
     html += '<div class="actions">' +
-      '<a class="btn primary" href="' + esc(f.web) + '" target="_blank" rel="noopener">Open in Drive</a>' +
-      '<a class="btn" href="' + esc(f.download) + '" target="_blank" rel="noopener">Download</a></div>';
+      '<a class="btn primary" href="' + esc(f.web) + '" target="_blank" rel="noopener">' + (f.local ? "Open the file" : "Open in Drive") + '</a>' +
+      '<a class="btn" href="' + esc(f.download) + '" target="_blank" rel="noopener" download>Download</a></div>';
     var shot;
     if (f.video) {
       shot = '<div class="player"><video controls playsinline preload="none"' +

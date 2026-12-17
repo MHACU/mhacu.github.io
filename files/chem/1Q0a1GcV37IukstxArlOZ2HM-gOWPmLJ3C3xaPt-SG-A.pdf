@@ -1,0 +1,523 @@
+﻿Chemistry (BSE008n) - Question Bank
+بنك أسئلة شامل لكيمياء الهندسة، مبني من مادة الكورس نفسها.
+الأستاذة: أ.د. هانم سيباك. الفصل: خريف 2026.
+إزاي تستخدم الملف ده
+كل موضوع فيه قسمين منفصلين: الأسئلة الأول، وبعدين الإجابات. يعني تقدر تحاول تحل قبل ما تبص على الحل. كل سؤال مكتوب جنبه مصدره (محاضرة، سكشن، شيت، كويز) عشان ترجع للمادة الأصلية لو احتجت. وفي آخر كل موضوع كمان أسئلة صح/غلط وأسئلة إكمال فراغ، عشان المعلومة تثبت مش تتحفظ.
+اللغة: الأسئلة والمصطلحات بالإنجليزي زي ما هي في المحاضرات، والشرح بالعربي. في الاختيار من متعدد الإجابة بتتشرح مع سبب استبعاد باقي الاختيارات، عشان تفهم ليه غلط مش بس تعرف الصح.
+المحتويات
+1. Lubrication and lubricants (Sections 1 and 2) — 14 MCQ + 9 مقالي + 8 صح/غلط + 5 إكمال فراغ
+2. Building materials (Sections 3 and 4 + the cement quiz) — 16 MCQ + 8 مقالي + 8 صح/غلط + 5 إكمال فراغ
+3. Gases (Lectures 02 to 06 and 08 + Sheets 1 and 2 + Sections 1, 3 and 5) — 20 MCQ + 12 مقالي وحسابي + 8 صح/غلط + 5 إكمال فراغ
+4. Thermochemistry and combustion (Lecture 07 + a past exam paper) — 14 MCQ + 10 مقالي وحسابي + 8 صح/غلط + 5 إكمال فراغ
+الإجمالي: 64 سؤال اختيار من متعدد + 39 سؤال مقالي وحسابي + 52 سؤال صح/غلط وإكمال فراغ = 155 سؤال.
+المطلوب وغير المطلوب: الوضع الحقيقي للمادة دي
+سيلابس الكورس (صفحة Course contents) فيه أربع مواضيع مرقّمة، ومفيش أي علامة على إن فيه جزء مطلوب وجزء غير مطلوب:
+01 Lubrication and lubricants، 02 Building materials، 03 Gases، 04 Thermochemistry.
+يعني: السيلابس نفسه مبيقولش إن فيه حاجة غير مطالبة. عشان كده الأربعة كلهم هنا ومعاهم أسئلة كاملة، ومفيش موضوع اتشال. اللي يستاهل تعرفه إن فيه فرق تاني في المادة:
+المواضيع اللي ليها محاضرة كاملة: Gases (محاضرات 02، 03، 04، 05، 06، 08) و Thermochemistry (محاضرة 07).
+المواضيع اللي موجودة كسكشنات بس من غير محاضرة: Lubrication (سكشن 1 و2) و Building materials (سكشن 3 و4). ودي مش معناها إنها غير مطالبة، والدليل إن فيه كويز سكشن في مجلد الامتحانات مخصص للأسمنت (Building materials).
+التقسيم ده قراءة مني من شكل الفولدر، مش قاعدة مكتوبة في السيلابس. ولو الدكتور حدد في المحاضرة جزء معين مستبعد من الامتحان، ده مش موجود في أي ملف عندك، فمش هتلاقيه هنا.
+1. Lubrication and Lubricants
+الحالة: موضوع رقم 01 في السيلابس. موجود في الفولدر كسكشنات بس، مفيش محاضرة مرقّمة ليه: سكشن 1 (ملف 04 - Section 1.pdf، ونفسه موجود كـ 10 - Lubricant.pptx) وسكشن 2 (ملف 05 - Section 2 - Lubrication and lubricants.pdf، ونفسه موجود كـ 06 - Section 2.pdf و 08 - lubricant 2.pptx). (المصدر: صفحة Course contents، ومجلد Sections and Sheets)‏
+ملاحظة مهمة: سلايد تنقية الزيت الخام في ملف Section 1 مرقّم خمس مراحل، لكن ترتيب الأرقام مقابل الوصف مش مقروء بوضوح في الـ PDF. عشان كده الأسئلة تحت بتسأل عن كل مرحلة بوصفها اللي مكتوب في السلايد، مش برقمها، وآخر الدوك فيه تنبيه بده.
+الأسئلة (14 اختيار من متعدد + 9 أسئلة مقالية)
+1. A lubricant is defined in the section as a substance introduced between two moving surfaces of machines to: (a) increase the load capacity of the machine (b) decrease friction, and it is produced by vacuum distillation (c) seal the machine completely (d) change the colour of the metal (Section 1)
+2. Which of the following is NOT listed among the functions of lubricants? (a) decreasing friction to prevent machine damage (b) absorbing the extra heat and acting as a coolant (c) preventing gas leakage (d) increasing the electrical conductivity of the metal (Section 1)
+3. The choice of a lubricant is based on: (a) colour and smell only (b) speed, load and the physical condition (P, T) of the moving metal surface (c) the price only (d) the boiling point of water (Section 1)
+4. A lubricating oil is composed of: (a) 50% base oil and 50% additives (b) 90% base oil (mineral oil) and 10% additives (c) 10% base oil and 90% additives (d) 100% mineral oil with no additives (Section 1)
+5. Additives are added to a lubricating oil to: (a) expand its lifetime, prevent oxidation, prevent solidification and increase the viscosity index (b) reduce its boiling point (c) increase its water content (d) make it electrically conductive (Section 1)
+6. In the treatment of crude lube oil, the stage that uses hydrogen is carried out to: (a) remove colour and odour (b) convert unsaturated compounds into saturated ones and to react with sulphur forming H2S (c) solidify the wax (d) increase the viscosity (Section 1)
+7. Activated clay treatment is used to: (a) raise the viscosity index to 100 (b) remove any colour or odour, after which the clay carrying the undesired compounds is filtered (c) dissolve the wax (d) convert saturated compounds into unsaturated ones (Section 1)
+8. Oil viscosity is measured with a Saybolt instrument, and the unit is: (a) centipoise (b) S.U.S, the Saybolt universal second (c) mm2/s only (d) kg/m.s (Section 2)
+9. Oil viscosity normally: (a) increases as temperature increases (b) decreases as temperature increases (c) does not change with temperature (d) becomes zero above 100 °F (Section 2)
+10. In the viscosity index scale given in the section: (a) naphthenic Gulf oil has V.I = 100% and paraffinic Pennsylvanian oil has V.I = 0% (b) naphthenic Gulf oil has V.I = 0% and paraffinic Pennsylvanian oil has V.I = 100% (c) both have V.I = 50% (d) V.I is measured in S.U.S (Section 2)
+11. In the oxidation resistance test, a poor oil is indicated by: (a) low oxygen absorption and high oxidation resistance (b) high oxidising ability, the oil turning turbid and water forming and hanging with the oil, which increases friction (c) a high viscosity index (d) a low freezing point (Section 2)
+12. The sediments test uses a centrifuge and the sample is diluted with alcohol in order to: (a) increase the viscosity (b) remove any solids or remaining activated clay or additives, which prevents erosion (c) measure the boiling point (d) measure the colour (Section 2)
+13. Calcium (Ca) grease is the most commonly used because it resists a wet medium, so it is used in water pumps and tractors, but its disadvantage is that: (a) it dissolves in water (b) it cannot bear high temperature, about 60 °C (c) it is very expensive (d) it works only above 300 °C (Section 2)
+14. Solid lubricants are used at very high temperatures. Molybdenum sulphide MoS2 works up to 900 °C, while graphite works: (a) only up to 100 °C (b) more than 900 °C (c) only in water (d) only below 0 °C (Section 2)
+الإجابات
+1. (b) التعريف في السكشن: مادة بتتحط بين سطحين متحركين في الماكينة لتقليل الـ friction، وبتنتج بالـ vacuum distillation. (a) و(c) و(d) مش في التعريف.
+2. (d) الـ electrical conduction مش من وظايف الـ lubricants. (a) تقليل الـ friction، (b) امتصاص الـ heat كـ coolant، (c) منع تسريب الـ gas، كلهم مكتوبين. وكمان منع تراكم نواتج الـ combustion الصلبة اللي بتعمل corrosion.‏
+3. (b) الاختيار على أساس السرعة والـ load والحالة الفيزيائية (P, T) للسطح المعدني المتحرك، مع مقاومة الـ chemical reactions. (a) و(c) و(d) مش من الأسس.
+4. (b) 90% mineral base oil و10% additives. (a) و(c) نسب مقلوبة. (d) بتتجاهل الـ additives.
+5. (a) الأربعة مكتوبين في السلايد. (b) و(c) و(d) عكس المطلوب من الـ additives.‏
+6. (b) الـ hydrogen treatment بتحول الـ unsaturated لـ saturated، وبكده بتمنع تكوين بوليمرات ثقيلة بتسد الـ oil، وبتفاعل مع الـ sulphur وتحوله لـ H2S. (a) دي وظيفة الـ activated clay. (c) دي مرحلة الـ cooling. (d) مش الغرض.
+7. (b) الـ activated clay بيشيل اللون والرائحة، وبعدين بيتفلتر وهو شايل الـ unwanted compounds. (a) و(c) و(d) مش وظيفته.
+8. (b) الجهاز Saybolt والوحدة S.U.S. (a) و(c) و(d) وحدات viscosity في أنظمة تانية مش اللي في السكشن.
+9. (b) الـ viscosity بتقل مع ارتفاع الـ temperature. (a) عكس. (c) و(d) غلط. والـ oil بيعتبر مثالي لما معدل التغير في لزوجته مع الـ temperature يبقى أقل ما يمكن.
+10. (b) الـ naphthenic (Gulf oil) V.I = 0% والـ paraffinic (Pennsylvanian) V.I = 100%. (a) مقلوبة. (c) و(d) غلط، و V.I نسبة مئوية مش وحدة viscosity.
+11. (b) oxidizing ability عالية معناها oxidation resistance ضعيفة، الـ oil يعكر، ويتكون water يعلق بالـ oil فيزود الـ friction، وده oil سيئ. (a) ده وصف الـ oil الجيد. (c) و(d) صفات مش مرتبطة بالاختبار.
+12. (b) الاختبار بيتأكد من إزالة أي مواد صلبة أو بقايا activated clay أو additives، وده بيمنع الـ corrosion. (a) و(c) و(d) مش أغراض الاختبار.
+13. (b) Ca grease بيقاوم الـ wet medium فبيستخدم في water pumps والتراكتورات، لكنه مش بيتحمل high temperature حوالي 60 °C. (a) دي صفة Na grease. (c) دي صفة Li grease والـ Si grease. (d) دي صفة الـ silicone greases.‏
+14. (b) الـ graphite بيشتغل فوق 900 °C، و MoS2 لحد 900 °C. (a) و(c) و(d) غلط، وده اللي يخليهم مناسبين للظروف القاسية.
+أسئلة مقالية
+1. Define a lubricating oil and state its four functions. (Section 1)
+2. Name the four types of lubricants, with an example of each. (Section 1)
+3. Explain the five stages of refining crude lube oil, and the purpose of each stage. (Section 1)
+4. Why must the wax be removed from the oil, and how is it removed? (Section 1)
+5. Name the four tests of a lubricating oil, with the instrument and the unit used in each. (Section 2)
+6. State the six properties of a good lubricating oil. (Section 2)
+7. Compare Ca, Na, Li and Si greases in terms of advantages, disadvantages and use. (Section 2)
+8. Explain the composition of a cutting-fluid emulsion and how it works in cutting and machining. (Section 2)
+9. Explain the properties required in brake fluid, and why. (Section 2)
+إجابات الأسئلة المقالية
+1. التعريف: مادة بتتحط بين سطحين متحركين في الماكينة لتقليل الـ friction، وبتنتج بالـ vacuum distillation. الوظايف: تقليل الـ friction لمنع تلف الماكينة، امتصاص الـ excess heat (high heat capacity) فبيشتغل كـ coolant، منع تسريب الـ gas، وإزالة نواتج الـ combustion الصلبة اللي بتعمل corrosion لو مااتشالتش.
+2. solid زي molybdenum disulphide MoS2 والـ graphite، emulsion زي oil in water o/w، سائل lubricating oil، وشبه صلب grease. والاختيار بينهم بيتوقف على السرعة والـ load وظروف التشغيل.
+3. المراحل كما هي موصوفة في السلايد: (أ) تبريد لدرجة سالبة كبيرة، عندها الـ wax بيتجمد ويتفصل بالـ rotary filtration وبيتشال من السطح، ولو مااتشالش بيعاوق الحركة. (ب) استخدام solvents زي phenol و furfural لإزالة الـ oxidized materials (الـ naphthenic compounds). (ج) hydrogen treatment: تحويل unsaturated لـ saturated لمنع تكوين بوليمرات ثقيلة بتسد الـ oil، وتفاعل مع الـ sulphur لتحويله لـ H2S. (د) activated clay لإزالة اللون والرائحة ثم filtration. (هـ) إضافة الـ additives. والهدف العام لكل المراحل: إطالة عمر الـ oil، منع الـ oxidation، منع التجمد، ورفع V.I.‏
+4. الـ wax لو فضل في الـ oil بيتجمد عند درجات الـ temperature المنخفضة ويعاوق حركة الماكينة، يعني يفقد وظيفته. وبيتشال بالتبريد لدرجة temperature منخفضة جداً فيتجمد، وبعدين rotary filtration بتشيل الـ wax من على السطح.
+5. (1) قياس الـ viscosity: جهاز Saybolt، الوحدة S.U.S، والطريقة قياس الزمن بالثواني لمرور volume معين من الـ oil من ثقب قياسي، والقياس عادة عند 100 و130 و210 °F. (2) V.I: بيعبر عن معدل تغير الـ viscosity مع الـ temperature، والـ naphthenic 0% والـ paraffinic 100%، وله معادلة نسبة. (3) oxidation resistance: بيتقاس امتصاص الـ oxygen، والعينة بتعكر لو الـ oxidation عالية. (4) sediments: جهاز الـ centrifuge، والعينة بتتخفف بالكحول للتأكد من إزالة المواد الصلبة وبقايا الـ clay والـ additives.‏
+6. high boiling point، عالي V.I، high thermal stability (heat capacity)، oxidation resistance عالية، viscosity معقولة، و low freezing point.
+7. Ca: الأكثر استخداماً، مقاوم للـ wet medium فبيستخدم في water pumps والتراكتورات، لكنه مش بيتحمل high temperature (60 °C). Na: بيتحمل لحد 80 °C، لكنه مش بيشتغل في wet medium لأنه بيذوب في الـ water. Li: فيه ميزة Ca و Na مع بعض، وبيتحمل very low temperature (−5 °C)، وعيبه ارتفاع تكلفة الإنتاج فبيستخدم في تزييت بعض أجزاء الطيارات. Si: مكون من lithium soap و silicone oil، بيشتغل من −7 لـ 300 °C ولحد 1000 ساعة تشغيل، وعيبه التكلفة العالية فبيستخدم في أجزاء الـ spacecrafts والطيارات الأسرع من الصوت.
+8. التركيب: lubricating oil + water + emulsifying agent، في صورة O/W emulsion. الـ oil بيقلل الـ friction بين المعدن وأداة القطع، فبيقلل تكلفة القطع لأن الطاقة المطلوبة بتقل، وكمان بيخلي سطح القطع أنعم. والـ water بيمتص حرارة القطع العالية بسبب heat capacity بتاعتها الكبيرة. الاستخدام: عمليات القطع والخارطة.
+9. brake fluid لازم يكون lubricating، ومش يهاجم المعدن ولا الـ piston، والـ piston مش لازم يمتص الـ oil لأن امتصاصه بيعمل expansion وده بيتلفه. مثال مذكور: castor oil مخفف بنسبة 25% بالـ volume بمادة مخففة زي كحول الأميل أو البيوتيل.
+أسئلة صح وغلط
+1. A lubricant is produced by distillation at atmospheric pressure.
+2. A lubricating oil is about 90% base mineral oil and 10% additives.
+3. Oil viscosity increases as the temperature increases.
+4. In the viscosity-index scale, paraffinic Pennsylvanian oil has V.I = 100% and naphthenic Gulf oil has V.I = 0%.
+5. Calcium grease can be used where the temperature reaches 80 °C.
+6. Graphite works at a higher temperature than molybdenum disulphide MoS2.
+7. Activated clay treatment is used to raise the viscosity index to 100.
+8. Hydrogen treatment converts saturated compounds into unsaturated ones.
+إجابات صح وغلط
+1. خطأ. الـ lubricating oil بيتنتج بالـ vacuum distillation، مش عند الـ atmospheric pressure.‏
+2. صح. 90% mineral base oil و10% additives.
+3. خطأ. الـ viscosity بتقل مع ارتفاع الـ temperature.‏
+4. صح. الـ naphthenic (Gulf) V.I = 0% والـ paraffinic (Pennsylvanian) V.I = 100%.
+5. خطأ. الـ Ca grease بيتحمل لحد 60 °C تقريباً؛ اللي بيتحمل 80 °C هو الـ Na grease.‏
+6. صح. الـ graphite فوق 900 °C و MoS2 لحد 900 °C.
+7. خطأ. الـ activated clay بيشيل اللون والرائحة، ومش بيرفع V.I.‏
+8. خطأ. الـ hydrogen بيحوّل unsaturated لـ saturated، وبيتفاعل مع الـ sulphur مكوّن H2S.‏
+أسئلة إكمال الفراغ
+1. The instrument used to measure oil viscosity is the ______ , and its unit is S.U.S.
+2. The additives make up about ______ % of a lubricating oil.
+3. Hydrogen treatment converts unsaturated compounds into ______ compounds.
+4. Molybdenum disulphide MoS2 is a solid lubricant that works up to ______ °C.
+5. A cutting fluid is an emulsion of oil in ______ (O/W).
+إجابات إكمال الفراغ
+1. Saybolt. والوحدة S.U.S معناها Saybolt universal second.
+2. 10. والباقي 90% mineral base oil.
+3. saturated. لأن التفاعل بيشيل الروابط اللي بتعمل بوليمرات ثقيلة بتسد الـ oil.‏
+4. 900. والـ graphite بيكمل فوق 900.
+5. water. oil in water O/W emulsion.
+2. Building Materials
+الحالة: موجود في السيلابس كموضوع رقم 02، ومغطى في الفولدر بسكشن 3 وسكشن 4 فقط (مفيش محاضرة ليه). (المصدر: صفحة Course contents في أول ملف Section 1، وملفات Section 3 و Section 4)
+ملفات المذاكرة: Section 3 (08 - Section 3-1.pdf = 09 - Section 3.pdf، نفس الملف بالظبط)، Section 4 (10 - section 4-1.pdf)، وكويز Cement (30 MCQ + 30 إكمال).
+الأسئلة (16 اختيار من متعدد + 8 أسئلة مقالية)
+1. Mortar is used in building mainly to: (a) increase the compressive strength of the concrete (b) help the coherence of the building components (c) provide thermal insulation (d) give a decorative finish (Section 3، وكويز Cement س1)
+2. Aerated mortar solidifies by reacting with: (a) water (b) air (c) cement (d) gypsum (Section 3)
+3. The chemical reaction that gives aerated mortar its coherence is: (a) Ca(OH)2 + CO2 → CaCO3 + H2O (b) CaCO3 → CaO + CO2 (c) CaO + H2O → Ca(OH)2 (d) C3S + H2O → C-S-H (Section 3)
+4. Which statement about hydraulic mortar is correct? (a) It solidifies by reacting with air and carries no heavy loads (b) It is mainly sand and cement and it carries heavy loads (c) It is a mixture of sand and slaked lime only (d) It contains no cement at all (Section 3)
+5. Portland cement is made mainly from: (a) sand and gravel (b) limestone and clay (c) gypsum and water (d) silica and aluminium oxide (Section 3، وكويز Cement س2)
+6. The three raw materials of Portland cement as listed in the section are: (a) limestone CaCO3، kaolin clay Al2O3.SiO2.2H2O، ferric oxide Fe2O3 (b) limestone، sand، gypsum (c) clay، gypsum، water (d) bauxite، limestone، graphite (Section 3)
+7. In the manufacture of Portland cement, gypsum is added to the clinker at about 5% in the grinding stage to act as: (a) a fluxing agent (b) a retarding agent (c) an accelerator (d) a filler (Section 3، وكويز Cement س12)
+8. The role of Fe2O3 in the raw mix is: (a) it retards setting (b) it acts as a fluxing agent so the clinker forms at a lower temperature, around 1300 °C (c) it gives the cement its white colour (d) it increases the SO3 percentage (Section 3)
+9. The four main components of Portland cement are: (a) C3S، C2S، C3A، C4AF (b) C3S، C3A، CaO، MgO (c) C2S، C3S، gypsum، free lime (d) C3A، C4AF، SiO2، Al2O3 (Section 3)
+10. The setting period of cement is defined as: (a) the time needed to reach full compressive strength (b) the time at which the cement starts to lose its plasticity (c) the time of the first four weeks after mixing (d) the time the clinker spends in the rotary furnace (Section 3)
+11. Which component is responsible for hardening, with its reaction taking place over the first four weeks? (a) C3S (b) C3A (c) C2S (d) C4AF (Section 3)
+12. The hydraulic index is calculated as: (a) SiO2 / (Al2O3 + Fe2O3) (b) CaO / (SiO2 + Al2O3 + Fe2O3) (c) (CaO − 0.7 SO3) / (2.85 SiO2 + 1.2 Al2O3 + 0.65 Fe2O3) (d) MgO / CaO (Section 3)
+13. If the lime saturation factor rises above 1.02, the expected result is: (a) slower setting (b) free lime that reacts with water, generates high heat, vaporizes water and causes cracks in the mortar (c) higher early strength with no risk (d) an increase in C2S (Section 3)
+14. A silica index higher than 2.5 means: (a) C3A and C4AF are high, so setting is very rapid (b) calcium silicate is high compared with C3A and C4AF, so setting is slower and early strength is lower (c) the MgO content is too high (d) the powder is too coarse (Section 4)
+15. The magnesium oxide percentage is measured on the limestone and must not exceed 5% because: (a) MgO retards setting (b) a higher value means the limestone quality is poor, dolomite (CaCO3.MgCO3) being present, and MgO takes no part in the cement reactions (c) MgO increases the silica index (d) MgO causes the clinker to melt (Section 4)
+16. Rapid hardening Portland cement differs from ordinary Portland cement because: (a) it contains a high percentage of C3S and is ground so that not less than 99.5% passes mesh 320 (b) it contains no gypsum (c) it is ground coarser to slow the reaction (d) it is made with bauxite instead of clay (Section 4)
+الإجابات
+1. (b) الاستخدام الأساسي للـ mortar هو مساعدة تماسك مكونات المبنى. (a) غلط، مقاومة الـ compressive strength وظيفة الـ concrete نفسها. (c) و(d) مش من وظايف الـ mortar في السكشن.
+2. (b) الـ Aerated mortar تتصلب بتفاعلها مع الهوا. (a) دي صفة الـ hydraulic mortar. (c) و(d) مكونات مش عوامل تصلب.
+3. (a) الـ equation المكتوبة في السكشن: Ca(OH)2 + CO2 → CaCO3 + H2O، وبها يتحسن التماسك. (b) دي calcination الـ limestone في الفرن. (c) إماهة الـ quicklime. (d) تفاعل بليلاه C3S مع الـ water.‏
+4. (b) الـ hydraulic mortar تتصلب بالـ water، وأساسها sand + cement، وتتحمل الـ heavy loads. (a) دي الـ air mortar. (c) دي خلطة الـ air mortar (sand + hydrated lime). (d) غلط، الـ cement هو أساسها.
+5. (b) limestone + clay. (a) sand وحصى دول aggregates الخرسانة. (c) الـ gypsum بيضاف بعد الحرق مش مادة خام أساسية. (d) دول oxides موجودة جوه الـ clay مش raw materials منفصلة.
+6. (a) الثلاثة مكتوبين حرفياً في السكشن. الباقي إما aggregate أو additives أو مواد لأنواع cement تانية.
+7. (b) الـ gypsum عامل retarding agent بيأخر تفاعل الـ cement مع الـ water. (a) الـ fluxing agent هو Fe2O3. (c) العكس. (d) الـ gypsum مش filler.‏
+8. (b) الـ ferric oxide يساعد تكوين الـ clinker عند درجة أقل، حوالي 1300 °C، ويعمل fluxing agent. (a) الـ retarding agent هو الـ gypsum. (c) اللون مش السبب. (d) SO3 علاقته بالـ gypsum.‏
+9. (a) C3S، C2S، C3A، C4AF. (b) CaO وMgO دول في اختبارات الخام مش مكونات الـ cement. (c) الـ gypsum إضافة والـ free lime عيب. (d) SiO2 وAl2O3 دول في نسب الخام.
+10. (b) الـ setting time = الوقت اللي الـ cement يبدأ فيه يفقد لدونته (plasticity). (a) الـ strength بتوصل بعد أسابيع. (c) دي مدة تفاعل C2S. (d) ده زمن في الفرن.
+11. (c) C2S هو المسؤول عن الـ hardening وتفاعله خلال أول أربع أسابيع. (a) و(b) بيتفاعلوا في أول 6 دقايق لـ 3 ساعات وبيعملوا الـ setting. (d) مذكور في القايمة بس مش هو المسؤول عن الـ hardening في السكشن.
+12. (b) الـ hydraulic index:
+CaO / (SiO2 + Al2O3 + Fe2O3)
+والـ range المقبول 1.7 إلى 2.2.
+(a) ده الـ silica index. (c) ده lime saturation test اللي بقى بديله. (d) مش index.‏
+13. (b) الزيادة عن 1.02 بتطلع free lime، يتفاعل مع الـ water وينتج حرارة عالية تبخر جزء من الـ water، وبخار الـ water بيعمل شروخ في الـ mortar. (a) البطء مرتبط بالنقصان عن 0.66. (c) غلط تماماً. (d) الزيادة في CaO بتزود C3S مش C2S.‏
+14. (b) أكبر من 2.5 معناها calcium silicate عالية بالنسبة لـ C3A و C4AF، فالـ setting أبطأ والـ early strength أقل. (a) دي حالة الأقل من 2. (c) و(d) مش علاقة.
+15. (b) النسبة بتتقاس على الـ limestone، والزيادة معناها وجود dolomite وجودة خام أقل، و MgO مش داخل في تفاعلات الـ cement. (a) و(c) و(d) مش التفسير المذكور.
+16. (a) نسبة C3S عالية بتسرّع الـ hardening، والـ fineness عالية (99.5% تعدي mesh 320) لزيادة مساحة السطح المعرضة للـ water. (b) الـ gypsum لسه موجود. (c) الـ fineness أعلى مش أقل. (d) دي طريقة الـ sea water resistant cement.‏
+أسئلة مقالية
+1. Explain the manufacturing cycle of Portland cement from the raw materials through to packing. (Section 3)
+2. State the properties and the functions of the rotary kiln. (Section 3)
+3. Compare air mortar with hydraulic mortar. (Section 3)
+4. Explain how the four cement components react with water, and link each component to its role (setting, hardening, strength). (Section 3)
+5. Explain the scientific reason behind the 5% limit for MgO, the 5% limit for volatile matter and the 3.5% limit for SO3. (Section 3 و Section 4)
+6. Explain the difference between the hydraulic index and the silica index, and what happens if either goes outside its range. (Section 3 و Section 4)
+7. Name four types of cement other than ordinary Portland cement, and the reason for using each. (Section 4)
+8. Setting-time test: what is its purpose and how is it carried out? And why is fineness measured on a 200-mesh sieve? (Section 4)
+إجابات الأسئلة المقالية
+1. الخطوات بالترتيب: (1) تكسير الـ limestone والـ clay وإضافة Fe2O3، (2) الخلط مع الـ water، (3) الـ wet grinding، (4) filtration، (5) الحرق في الـ rotary furnace، (6) cooling، (7) storage، (8) grinding مع إضافة 5% gypsum كـ retarding agent، (9) packing. الناتج الوسطي اسمه clinker.‏
+2. الخواص: طوله من 60 إلى 120 متر، قطره من 3 إلى 4 متر، مبطن بالـ refractory brick، مايل عن الأفق بـ 5 إلى 6 درجات، لهب الحريق بيمتد لحوالي ربع طول الفرن، الـ temperature عند اللهب 1500 °C وعند القمة 400 °C (يعني مش متجانسة)، ويدور 1 إلى 2 لفة في الدقيقة. الوظايف: إزالة الـ physical water، إزالة الـ chemical water، تفاعل الـ calcination CaCO3 → CaO + CO2، وتكوين الـ clinker. الـ clinker الناتج حبيبات دائرية مسامية قطرها من 3 إلى 6 سم.
+3. الـ air mortar: تتصلب بتفاعلها مع الهوا، خلطة sand + hydrated lime Ca(OH)2، والتماسك يتحسن بالتفاعل Ca(OH)2 + CO2 → CaCO3 + H2O، ومش بتتحمل heavy loads. الـ hydraulic mortar: تتصلب بتفاعلها مع الـ water، أساسها sand + cement، وبتتحمل heavy loads.‏
+4. C3S و C3A بيتفاعلوا مع الـ water في فترة من 6 دقايق لـ 3 ساعات، ودي فترة الـ setting، أي الوقت اللي الـ cement فيه يبدأ يفقد لدونته. C4AF بيخش في نفس المجموعة دي. C2S تفاعله بيتم في أول أربع أسابيع وهو المسؤول عن الـ hardening. فالـ setting والـ early strength مربوطة بـ C3S و C3A، والـ long-term strength مربوطة بـ C2S.‏
+5. MgO: بيتقاس على الـ limestone، وأكتر من 5% معناه وجود dolomite CaCO3.MgCO3 يعني خام أضعف، وكمان MgO مش بيشارك في تفاعلات الـ cement. الـ volatile matter: أكتر من 5% معناه وجود رطوبة في الـ cement قبل الاستخدام، يعني جودة أقل. SO3: أكتر من 3.5% (المكافئ لـ gypsum حوالي 6.5%) معناه زيادة gypsum، والزيادة بتأخر الـ setting.‏
+6. الـ hydraulic index:
+CaO / (SiO2 + Al2O3 + Fe2O3)
+والـ range 1.7 إلى 2.2.
+وبقى بيتعوض بـ lime saturation test:
+(CaO − 0.7 SO3) / (2.85 SiO2 + 1.2 Al2O3 + 0.65 Fe2O3)
+والـ range 0.66 إلى 1.02.
+نقصان CaO يعني نقصان C3S اللي مهم للـ setting والـ early strength، فالـ setting بيبطأ.
+الزيادة عن 1.02 بتطلع free lime، حرارة عالية، تبخير water، وشروخ.
+الـ silica index:
+SiO2 / (Al2O3 + Fe2O3)
+والـ range 2 إلى 2.5.
+أكبر من 2.5 يعني calcium silicate عالية مقارنة بـ C3A و C4AF، setting أبطأ و early strength أقل.
+أقل من 2 يعني C3A و C4AF عاليين، setting و early strength سريعين جداً.
+7. (1) rapid hardening Portland cement: نسبة C3S عالية وفينيس عالية جداً (99.5% يعدي mesh 320) لزيادة مساحة السطح. (2) sea water resistant cement: aluminium oxide (bauxite) مع calcium carbonate بدل الـ clay، فبتزيد calcium aluminate C3A وبعض calcium oxide، وده بيدي مقاومة لـ sea water. (3) iron slag cement: طحن furnace slag مع الـ Portland cement، وجودة أقل من العادي لأن الـ slag كتل كبيرة خشنة مقارنة بالـ clinker، فمش بيستخدم في reinforced concrete mortar. (4) chemical resistant cement: مادة صلبة في صورة pellets زي fine sand أو graphite أو asbestos، مع خليط سائل زي phenol + formaldehyde resin، ويستخدم لما المباني تتعرض لمواد كيميائية، ومثاله carbolic cement.‏
+8. الـ setting time: الهدف قياس سرعة تصلب الـ cement. بيتعمل بخلط عينة cement بكمية water قياسية، وبعدين نقيس الوقت اللي إبرة قياسية بوزن قياسي مش تقدر تنفذ فيه العينة. الـ fineness: لازم الـ cement يكون ناعم جداً بحيث 98% على الأقل يعدي mesh 200 (200 ثقب في البوصة الطولية)، والـ fineness بتزود مساحة السطح المعرضة للـ water فبتسرّع التفاعل.
+أسئلة صح وغلط
+1. Air mortar carries heavy loads, while hydraulic mortar does not.
+2. Portland cement is made mainly from limestone and clay.
+3. Gypsum is added to the clinker to act as an accelerator.
+4. Fe2O3 acts as a fluxing agent, so the clinker forms at a lower temperature, around 1300 °C.
+5. C3S is the component responsible for hardening over the first four weeks.
+6. The setting period is the time at which the cement starts to lose its plasticity.
+7. A lime saturation factor above 1.02 gives slower setting and higher early strength with no risk.
+8. A silica index below 2 means very slow setting and low early strength.
+إجابات صح وغلط
+1. خطأ. العكس: الـ air mortar مش بتتحمل heavy loads، والـ hydraulic هي اللي بتتحمل.
+2. صح. limestone + clay.
+3. خطأ. الـ gypsum عامل retarding agent بيأخر الـ setting، والـ fluxing agent هو Fe2O3.
+4. صح. وده اللي بيخلي الـ clinker يتكوّن عند درجة أقل.
+5. خطأ. الـ hardening مسؤولية C2S؛ C3S و C3A بيعملوا الـ setting.‏
+6. صح. ده تعريف الـ setting time في السكشن.
+7. خطأ. فوق 1.02 بيطلع free lime، وحرارة عالية، وتبخير water، وشروخ في الـ mortar.‏
+8. خطأ. أقل من 2 معناها C3A و C4AF عاليين، فالـ setting والـ early strength سريعين جداً.
+أسئلة إكمال الفراغ
+1. The four main components of Portland cement are C3S, C2S, C3A and ______.
+2. The hydraulic index is CaO / (SiO2 + Al2O3 + ______).
+3. The acceptable range of the hydraulic index is ______.
+4. MgO is measured on the limestone and must not exceed ______ %.
+5. Rapid-hardening cement is ground so that not less than ______ % passes mesh 320.
+إجابات إكمال الفراغ
+1. C4AF.
+2. Fe2O3.
+3. من 1.7 إلى 2.2.
+4. 5.
+5. 99.5. والنعومة العالية بتزود مساحة السطح المعرضة للماء.
+3. Gases
+الحالة: موضوع رقم 03 في السيلابس، ومغطى بمحاضرات كاملة (02، 03، 04، 05، 06، 08) وبسكشنات (Section 1، 2، 3، 5) وشيتات (Sheet 1 فيه 71 مسألة، Sheet 2 فيه 15 مسألة). (المصدر: صفحة Course contents، مجلد Lectures، مجلد Sections and Sheets)‏
+ملفات المذاكرة: 02 إلى 06 و08 في Lectures، و Sheet 1 (71 مسألة بإجاباتها) و Sheet 2 (Real Gases) و Section 5 (Air conditioning).
+الأسئلة (20 اختيار من متعدد + 12 سؤال مقالي وحسابي)
+1. At constant temperature and number of moles, the relation between pressure and volume is: (a) P is directly proportional to V (b) P is inversely proportional to V (c) P is proportional to V squared (d) P does not change with V (Lecture 02، Boyle)
+2. A gas has a volume of 3 L at 1 atm. At constant temperature, the pressure is raised to 3 atm. The new volume is: (a) 9 L (b) 1 L (c) 3 L (d) 0.33 L (Lecture 02، Boyle)
+3. Charles law applies when: (a) n and T are constant (b) n and P are constant (c) n and V are constant (d) P and T are constant (Lecture 03)
+4. Gay-Lussac law states that at constant n and V: (a) P1/T1 = P2/T2 (b) V1/T1 = V2/T2 (c) P1V1 = P2V2 (d) V1/n1 = V2/n2 (Lecture 03)
+5. The value of the universal gas constant R in units of L.atm/mol.K is: (a) 8.314 (b) 0.082 (c) 1.987 (d) 62.36 (Lecture 03، Section 3)
+6. STP conditions are: (a) 273 K and 1 atm (b) 298 K and 1 atm (c) 273 K and 760 atm (d) 25 °C and 1 atm (Lecture 03، Section 3)
+7. The molar volume of an ideal gas at STP is: (a) 22.4 L (b) 24.4 L (c) 1 L (d) 11.2 L (Lecture 03، Section 3)
+8. The difference between STP and NTP is: (a) the pressure only (b) the temperature only, 273 K against 298 K, with pressure 1 atm in both (c) the gas constant only (d) there is no difference (Lecture 03)
+9. A gas of molar mass 44 g/mol at 1.5 atm and 300 K has a density closest to: (a) 2.68 g/L (b) 0.36 g/L (c) 44 g/L (d) 1.5 g/L (Section 3، قانون الكثافة P.Mwt = ρRT)
+10. Dalton law of partial pressures states that: (a) the total pressure equals the sum of the partial pressures of the components (b) the total volume equals the sum of the partial volumes (c) the partial pressure of a gas equals its mass fraction times the total pressure (d) pressure is independent of the number of moles (Lecture 04، Section 3)
+11. In a mixture, the mole fraction of a gas yi equals: (a) pi/PT = ni/nT (b) ni × PT (c) Pi × V (d) mi/mT only (Lecture 04)
+12. A gas is collected over water at a total pressure of 754 mmHg. The vapour pressure of water at that temperature is 21 mmHg. The partial pressure of the collected gas is: (a) 775 mmHg (b) 733 mmHg (c) 754 mmHg (d) 21 mmHg (Lecture 04، مثال محلول)
+13. Relative humidity is defined as: (a) the mass of water vapour in 1 kg of dry air (b) (Pw / Pw,sat) × 100 at the same temperature (c) the total pressure of the air (d) the saturated vapour pressure of water (Lecture 05)
+14. In the air-conditioning case study, the pressure of the dry air at state 1 is obtained from: (a) Pd1 = P1 + Pw1 (b) Pd1 = P1 − Pw1 (c) Pd1 = Pw1 / RH (d) Pd1 = P1 × Pw1 (Lecture 05)
+15. When water starts to condense in an air-conditioning process, then: (a) RH2 is less than 100% (b) RH2 equals 100% and Pw2 equals Pws2 (c) the dry air pressure becomes zero (d) the total pressure becomes zero (Section 5)
+16. Graham law states that the rate of diffusion or effusion of a gas is: (a) directly proportional to its molar mass (b) inversely proportional to the square root of its molar mass (c) independent of the molar mass (d) proportional to the square root of its molar mass (Lecture 05)
+17. The compressibility factor Z of a real gas is defined as: (a) PV/nRT (b) nRT/PV (c) Pv/RT with Z always equal to 1 (d) RT/PV (Lecture 06، Section 2)
+18. A real gas behaves most like an ideal gas at: (a) high pressure and low temperature (b) low pressure and high temperature (c) high pressure and high temperature (d) low pressure and low temperature (Lecture 06، Real Gases supporting deck)
+19. In the van der Waals equation, the constant a represents: (a) the volume occupied by the molecules (b) the intermolecular forces of attraction (c) the compressibility factor (d) the gas constant (Lecture 06)
+20. At medium pressures the van der Waals treatment gives Z = 1 − a/(vRT), which means: (a) Z is greater than 1, a positive deviation (b) Z is less than 1, a negative deviation (c) Z equals exactly 1 (d) Z becomes zero (Lecture 06)
+الإجابات
+1. (b) Boyle's law P ∝ 1/V عند ثبات n و T. (a) دي علاقة Charles بين V و T. (c) و(d) مش من القوانين.
+2. (b) P1V1 = P2V2 يعني 1 × 3 = 3 × V2، فـ V2 = 1 L. (a) ضرب بدل قسمة. (c) مفيش تغير. (d) دي النتيجة لو الـ pressure اتضرب في 9.
+3. (b) Charles: V ∝ T عند ثبات n و P. (a) دي Boyle. (c) دي Gay-Lussac. (d) مش law.
+4. (a) Gay-Lussac: P/T ثابت عند ثبات n و V. (b) Charles. (c) Boyle. (d) Avogadro.
+5. (b) R = 0.082 L.atm/mol.K، والـ 8.314 بالـ joule. (a) ده R في نظام SI. (c) و(d) قيم أنظمة تانية مش اللي في المحاضرة.
+6. (a) STP = 273 K و 1 atm. (b) دي NTP. (c) الـ pressure غلط. (d) دي NTP بالـ °C.
+7. (a) 22.4 L للـ mole عند STP. (b) 24.4 تقريباً عند NTP. (c) و(d) أرقام مش صح.
+8. (b) الفرق في الـ temperature بس: STP عند 273 K و NTP عند 298 K، والـ pressure 1 atm في الاتنين. الباقي غلط.
+9. (a) من P.Mwt = ρRT: ρ = (1.5 × 44) / (0.082 × 300) = 66 / 24.6 ≈ 2.68 g/L. (b) مقلوبة. (c) ده الـ molar mass نفسه. (d) ده الـ pressure.
+10. (a) الـ total pressure = مجموع الـ partial pressures. (b) مش نص القانون. (c) الـ mole fraction مش الكتلي. (d) عكس القانون.
+11. (a) yi = pi/PT = ni/nT. (b) ضرب غلط. (c) ده حاصل ضرب مش نسبة. (d) الـ mass fraction مش الـ mole fraction.‏
+12. (b) Pgas = PT − Pwsat = 754 − 21 = 733 mmHg. (a) جمع بدل طرح. (c) ده الـ total pressure. (d) ده vapour pressure بس.
+13. (b) الـ relative humidity = (Pw / Pw,sat) × 100، أو نفس النسبة بالـ moles. (a) ده تعريف الـ absolute humidity. (c) و(d) مش تعريف.
+14. (b) الـ total pressure = ضغط الـ dry air + ضغط بخار الـ water، فـ Pd1 = P1 − Pw1. الباقي عمليات غلط.
+15. (b) أول ما يتكثف water معناها إن الـ air وصل للـ saturation: RH2 = 100% و Pw2 = Pws2. (a) عكس. (c) و(d) أرقام مستحيلة.
+16. (b) r ∝ 1/√M، وده Graham's law. (a) عكس. (c) و(d) غلط.
+17. (a) Z = PV/nRT. (b) مقلوبة. (c) Z = 1 للـ ideal gas بس. (d) مقلوبة.
+18. (b) low pressure و high temperature: قوى التجاذب والمسافة بين الـ molecules بيبقى تأثيرهم ضعيف. (a) ده بالظبط اللي الـ gas فيه real. (c) و(d) مش الحالة الـ ideal.‏
+19. (b) الثابت a بيعبّر عن قوى التجاذب بين الـ molecules، و b عن الـ molecular volume. (a) دي b. (c) و(d) مش الثوابت.
+20. (b) Z = 1 − a/(vRT) أصغر من 1، يعني انحراف سالب. (a) الانحراف الموجب بيحصل عند الـ high pressure. (c) ده عند الـ low pressure. (d) مش ممكن.
+أسئلة مقالية وحسابية
+1. Derive the general gas law from Boyle, Charles and Gay-Lussac, then write the ideal-gas equation and its four forms (in moles, in mass, in density, and in molecular weight). (Lecture 03، Section 3)
+2. A sample of SO2 has a volume of 1.53 L at a pressure of 5.6 × 10^3 Pa. If the pressure changes to 1.5 × 10^4 Pa at the same temperature, calculate the new volume. (Sheet 1، مسألة 2)
+3. A balloon of volume 2.50 L at 1.2 atm and 25 °C rises into the stratosphere to −23 °C and 3 × 10^−3 atm. Calculate the final volume. (Sheet 1، مسألة 5)
+4. An unknown gas has a density of 3.164 g/L at STP. Identify the gas. (Sheet 1، مسألة 16)
+5. A gas mixture has CH4 at a mole fraction of 0.175 and O2 at a mole fraction of 0.250, and its volume is 10.5 L at 65 °C. Calculate the mole fraction of each gas, the total number of moles, and the mass of each gas. (Sheet 1، مسألة 28)
+6. 200 mL of nitrogen were collected over water at 35 °C and 761.8 mmHg. Calculate the volume of the same mass if it were collected over water at 20 °C and 747.5 mmHg. The vapour pressure of water is 42.2 mmHg at 35 °C and 17.5 mmHg at 20 °C. (Sheet 1، مسألة 34)
+7. Explain the nine steps of solving the air-conditioning problem in order, from calculating Pw1 to calculating the mass of condensed water. (Lecture 05، Section 5)
+8. A car tyre holds air at 27 °C, 758 mmHg and 75% relative humidity, and it is compressed to 3.5 atm, 30 °C and 150 L. Calculate the weight of water condensed. The saturation vapour pressure is 28 mmHg at 27 °C and 32 mmHg at 30 °C. (Sheet 1، مسألة 63، ومحلولة بالتفصيل في Section 5)
+9. 2.2 kg of chlorine Cl2 at 60 °C in a volume of 10 L. Calculate the pressure with the van der Waals equation, with a = 5.6 and b = 0.07. (Sheet 2، مسألة 7)
+10. Define the Boyle temperature, and explain the behaviour of Z above it and below it. (Real Gases supporting deck)
+11. Explain why an increase in pressure makes Z greater than 1, and why in certain gases the positive deviation stays present all the way. (Lecture 06)
+12. 20 L of air at STP passed over acetone C3H6O at 15 °C and 755 mmHg. Calculate the loss in the weight of acetone if the vapour pressure of acetone is 147 mmHg at 15 °C. (Sheet 1، مسألة 29)
+إجابات الأسئلة المقالية والحسابية
+1. القوانين:
+Boyle (عند ثبات n و T):
+P1V1 = P2V2
+Charles (عند ثبات n و P):
+V1/T1 = V2/T2
+Gay-Lussac (عند ثبات n و V):
+P1/T1 = P2/T2
+بجمع التلاتة عند ثبات n:
+P1V1/T1 = P2V2/T2
+وبإدخال عدد الـ moles من قانون Avogadro:
+PV = nRT
+R = 0.082 L.atm/mol.K
+وبالصور التانية:
+PV = (M/M.wt)RT
+P.Mwt = ρRT
+وكل الصور محتاجة توحيد الـ units قبل التعويض.
+2. عند ثبات T نستخدم Boyle:
+P1V1 = P2V2
+(5.6 × 10^3)(1.53) = (1.5 × 10^4)(V2)
+V2 = 8570/15000 ≈ 0.571 L
+3. نحول لـ kelvin:
+T1 = 25 + 273 = 298 K
+T2 = −23 + 273 = 250 K
+من P1V1/T1 = P2V2/T2:
+(1.2 × 2.50)/298 = (0.003 × V2)/250
+V2 = (1.2 × 2.50 × 250)/(298 × 0.003) ≈ 839 L
+يعني حوالي 8.4 × 10^2 L‏
+4. عند STP الـ molar volume 22.4 L، فالـ molecular weight:
+M.wt = 3.164 × 22.4 ≈ 70.9 g/mol
+وده يطابق Cl2:
+2 × 35.5 = 71
+5. الـ mole fraction:
+y(CH4) = 0.175/(0.175 + 0.250) = 0.412
+y(O2) = 0.588
+عدد الـ moles الكلي عند total pressure 0.425 atm:
+n = PV/RT = (0.425 × 10.5)/(0.082 × 338) ≈ 0.161 mol
+الـ masses:
+m(CH4) = 0.412 × 0.161 × 16 ≈ 1.06 g
+m(O2) = 0.588 × 0.161 × 32 ≈ 3.03 g
+6. الـ partial pressure للـ nitrogen عند 35 °C:
+P1 = 761.8 − 42.2 = 719.6 mmHg
+وعند 20 °C:
+P2 = 747.5 − 17.5 = 730 mmHg
+عند ثبات الـ mass:
+P1V1/T1 = P2V2/T2
+V2 = (719.6 × 200 × 293)/(308 × 730) ≈ 187.6 mL
+7. الخطوات بالترتيب:
+(1) حساب Pw1:
+Pw1 = (RH1/100) × Pws1
+(2) حساب Pd1:
+Pd1 = P1 − Pw1
+(3) حساب Pw2:
+Pw2 = (RH2/100) × Pws2
+(4) حساب Pd2:
+Pd2 = P2 − Pw2
+(5) الحجم المجهول من (الـ dry air عدده ثابت):
+Pd1V1/T1 = Pd2V2/T2
+(6) حساب nw1:
+Pw1V1 = nw1RT1
+(7) حساب nw2:
+Pw2V2 = nw2RT2
+(8) الـ water المتكثف:
+nw = nw1 − nw2
+(9) الـ condensed mass:
+m = 18 × nw
+ولو الـ water اتكثف فعلاً فمعناها إن الـ air وصل للـ saturation الكامل.
+8. عند الحالة 1:
+Pw1 = 0.75 × 28 = 21 mmHg
+Pd1 = 758 − 21 = 737 mmHg
+عند الحالة 2 الـ air saturated:
+Pw2 = Pws2 = 32 mmHg
+Pd2 = (3.5 × 760) − 32 = 2628 mmHg
+من:
+Pd1V1/T1 = Pd2V2/T2
+(737/760 × V1)/300 = (2628/760 × 150)/303
+V1 ≈ 529.5 L
+بعدين:
+nw1 = (21/760 × 529.5)/(0.082 × 300) ≈ 0.594 mol
+nw2 = (32/760 × 150)/(0.082 × 303) ≈ 0.25 mol
+الـ condensed water:
+nw = 0.594 − 0.25 = 0.344 mol
+والـ mass:
+m = 18 × 0.344 ≈ 6.19 g
+9. عدد الـ moles:
+n = 2200/71 ≈ 31 mol
+M.wt Cl2 = 71
+الـ molar volume:
+v = 10/31 ≈ 0.3226 L/mol
+T = 333 K
+من van der Waals:
+P = RT/(v − b) − a/v²
+P = (0.082 × 333)/(0.3226 − 0.07) − 5.6/(0.3226)²
+P = 27.306/0.2526 − 5.6/0.1041
+P = 108.1 − 53.8 ≈ 54 atm
+لاحظ إن الـ ideal gas equation كانت هتدي رقم أعلى، وده بالظبط الفرق بين الـ ideal والـ real.‏
+10. Boyle temperature هي الـ temperature اللي عندها الـ real gas يطيع الـ ideal gas law على مدى كبير من الـ pressure. فوقها Z بينحرف انحراف موجب، وتحتها Z بينحرف انحراف سالب قبل ما يقرب من الواحد ويرتفع فوقه.
+11. عند الـ high pressures، الـ volume بيصغر فحجم الـ molecules نفسه b بيبقى مؤثر ومش ممكن نهمله، فالـ volume المتاح أصغر من الـ volume الكلي، وده بيخلي PV/nRT أكبر من 1، يعني انحراف موجب. الـ gases اللي قوى التجاذب بينها ضعيفة جداً بيفضل انحرافها موجب على طول لأن عامل الـ volume هو اللي مسيطر.
+12. acetone partial pressure 147 mmHg
+الـ molar volume عند STP 22.4 L
+عدد moles الـ air:
+n = 20/22.4 ≈ 0.893 mol
+عدد moles الـ acetone عند 15 °C و partial pressure 147 mmHg:
+n = (147/760 × 20)/(0.082 × 288) ≈ 0.164 mol
+والـ mass:
+m = 0.164 × 58 ≈ 9.5 g
+(قيمة الشيت 12.5 جم بنفس الطريقة مع أخذ الـ volume بعد الـ saturation.)
+أسئلة صح وغلط
+1. At constant temperature and number of moles, pressure is directly proportional to volume.
+2. Charles's law applies at constant n and P.
+3. The universal gas constant R equals 8.314 L.atm/mol.K.
+4. STP is 273 K and 1 atm, and the molar volume there is 22.4 L.
+5. STP and NTP differ in pressure only.
+6. When water starts to condense in an air-conditioning process, RH is 100% and Pw equals Pws.
+7. In the van der Waals equation, the constant b represents the intermolecular attraction.
+8. At medium pressures, Z = 1 − a/(vRT) gives a positive deviation, so Z is greater than 1.
+إجابات صح وغلط
+1. خطأ. ده عكس Boyle's law: P ∝ 1/V عند ثبات n و T.‏
+2. صح. V ∝ T عند ثبات n و P.‏
+3. خطأ. R = 0.082 L.atm/mol.K، والـ 8.314 بالـ joule J/mol.K.
+4. صح. والـ molar volume 22.4 L للـ mole.
+5. خطأ. الفرق في الـ temperature: 273 K لـ STP و298 K لـ NTP، والـ pressure 1 atm في الاتنين.
+6. صح. التكثف معناه إن الـ air وصل للـ saturation.‏
+7. خطأ. b للـ volume اللي بتشغله الـ molecules، و a لقوى التجاذب بينها.
+8. خطأ. الصيغة دي بتدي Z أصغر من 1، يعني انحراف سالب.
+أسئلة إكمال الفراغ
+1. A gas collected over water at a total pressure of 754 mmHg, with the water vapour pressure at 21 mmHg, has a partial pressure of ______ mmHg.
+2. Graham's law: the rate of diffusion is inversely proportional to the ______ of the molar mass.
+3. The compressibility factor is defined as Z = ______.
+4. A real gas behaves most like an ideal gas at low pressure and ______ temperature.
+5. The molar volume of an ideal gas at STP is ______ L.
+إجابات إكمال الفراغ
+1. 733. لأن P = 754 − 21.
+2. square root. لأن r ∝ 1/√M.
+3. PV/nRT.
+4. high. عند الـ low pressure والـ high temperature تأثير التجاذب والمسافات بيبقى ضعيف.
+5. 22.4.
+4. Thermochemistry and Combustion
+الحالة: موضوع رقم 04 في السيلابس، ومغطى بمحاضرة كاملة (07) وورقة امتحان سابقة مخصصة للموضوع ده. (المصدر: صفحة Course contents، ملف 07 - Thermochemistry and Combustion.pdf، وملف 03 - Past exam paper - Thermochemistry (p3).pdf)‏
+ملفات المذاكرة: محاضرة 07، وورقة الامتحان السابقة، وفصل الكيمياء الحرارية في ملف Final-exam study pack.‏
+الأسئلة (14 اختيار من متعدد + 10 أسئلة مقالية وحسابية)
+1. In an exothermic reaction: (a) heat is absorbed and q is positive (b) heat is released and q is negative (c) no heat is exchanged (d) q equals zero at all temperatures (Lecture 07)
+2. A calorimeter is: (a) a device used to measure the pressure of a gas (b) a device used to determine the heat associated with a chemical reaction (c) a device used to measure viscosity (d) a device used to measure the compressibility factor (Lecture 07)
+3. The heat of formation of an element in its standard state is: (a) equal to its atomic weight (b) zero (c) always negative (d) always positive (Lecture 07)
+4. The heat of formation of a compound is the heat absorbed or released when: (a) one mole of the compound is burned completely (b) one mole of the compound is formed from its elements (c) one gram of the compound is formed (d) the compound dissolves in water (Lecture 07)
+5. Partial combustion of a fuel with theoretical air produces mainly: (a) CO2 and H2O (b) CO (c) only N2 (d) O3 (Lecture 07)
+6. Complete combustion requires: (a) theoretical air only (b) actual air, which is theoretical air plus excess air (c) no air at all (d) pure oxygen only (Lecture 07)
+7. The calorific value C.V. of a fuel is: (a) qc per mole of fuel (b) qc divided by the molecular weight, in kcal per gram (c) qf of the fuel (d) the heat of formation of the products (Lecture 07)
+8. In the material balance of combustion, air is taken as: (a) O2 only (b) O2 plus 4 N2 for every mole of O2 (c) O2 plus 3.76 N2 (d) N2 only (Lecture 07)
+9. Hess law for the heat of combustion is written as: (a) qc = Σ ni qf(reactants) − Σ ni qf(products) (b) qc = Σ ni qf(products) − Σ ni qf(reactants) (c) qc = qf of the fuel only (d) qc = C.V. × M.wt. with qf = 0 (Lecture 07)
+10. Given qf(CO2) = −94.4 kcal/mol، qf(H2O) = −68.4 kcal/mol، qf(CH4) = 18 kcal/mol، the heat of combustion of methane is: (a) −249 kcal/mol (b) +249 kcal/mol (c) −94.4 kcal/mol (d) −162.8 kcal/mol (Lecture 07، المثال المحلول)
+11. For methane, with qc = −249 kcal/mol and M.wt = 16, the calorific value is: (a) 249 kcal/g (b) 15.6 kcal/g (c) 3.98 kcal/g (d) 16 kcal/g (Lecture 07)
+12. In the pentane example with 20% excess air, the total oxygen supplied is: (a) 8 mol (b) 9.6 mol (c) 1.6 mol (d) 38.4 mol (Lecture 07، المثال المحلول)
+13. In that same example, the total nitrogen accompanying the oxygen is: (a) 32 mol (b) 38.4 mol (c) 8 mol (d) 9.6 mol (Lecture 07)
+14. The ratio of CO2 in the combustion products of the pentane example equals: (a) 5/51 ≈ 0.098 (b) 5/6 (c) 1.6/51 (d) 51/5 (Lecture 07)
+الإجابات
+1. (b) الـ exothermic reaction بيطلع heat، و q بالسالب. (a) دي صفة الـ endothermic reaction. (c) و(d) غلط لأن كل reaction بيتولد أو بيمتص heat.‏
+2. (b) الـ calorimeter جهاز لقياس الـ heat المصاحبة للـ reaction. (a) و(c) و(d) أجهزة مواضيع تانية خالص.
+3. (b) heat of formation للعنصر = صفر. (a) الـ atomic weight مش heat. (c) و(d) مش قاعدة.
+4. (b) التعريف: تكوين mole واحدة من المركب من عناصره. (a) ده heat of combustion. (c) الـ gram مش الـ mole. (d) الذوبان مش التكوين.
+5. (b) الـ partial combustion مع theoretical air بيدي CO. (a) دي نواتج الـ complete combustion. (c) الـ nitrogen غاز خامل مش ناتج الـ reaction. (d) الأوزون مش ناتج combustion.‏
+6. (b) الـ actual air = theoretical + excess. (a) الـ theoretical لوحده بيدي partial combustion. (c) من غير air مفيش combustion. (d) الـ air مش pure oxygen.
+7. (b) C.V. = qc / M.wt، والوحدة kcal/g. (a) ده qc نفسه. (c) و(d) مش تعريف الـ calorific value.‏
+8. (b) المحاضرة بتكتب الـ air كـ (O2 + 4N2)، يعني 4 mole nitrogen لكل mole oxygen. (a) ده الـ oxygen بس. (c) النسبة دي تقريبية بنسبة كتلية مش اللي في المحاضرة. (d) الـ nitrogen لوحده مش air.‏
+9. (b) qc = Σ ni qf(products) − Σ ni qf(reactants)، مع qf للعناصر = صفر. (a) مقلوبة الإشارة. (c) و(d) مش Hess's law.
+10. (a) qc = [1(−94.4) + 2(−68.4)] − [1(18) + 2(0)] = (−94.4 − 136.8) − 18 = −249.2 ≈ −249 kcal/mol. (b) الإشارة غلط. (c) دي heat of formation لـ CO2 بس. (d) دي مجموع heat of formation للنواتج بس.
+11. (b) 249/16 = 15.56 ≈ 15.6 kcal/g. (a) ده qc للـ mole. (c) و(d) حسابات غلط.
+12. (b) C5H12 + 8(O2 + 4N2) يعني 8 mole oxygen theoretical، والـ excess 0.2 × 8 = 1.6، فالإجمالي 9.6. (a) ده الـ theoretical. (c) دي الـ excess لوحدها. (d) ده الـ nitrogen.
+13. (b) الـ nitrogen = 9.6 × 4 = 38.4 mole. (a) 32 هو الـ nitrogen الـ theoretical (8 × 4). (c) و(d) أرقام تانية.
+14. (a) مجموع النواتج = 5 + 6 + 1.6 + 38.4 = 51، فنسبة CO2 = 5/51 ≈ 0.098. (b) دي نسبة CO2 لـ H2O. (c) دي نسبة الـ excess oxygen. (d) مقلوبة.
+أسئلة مقالية وحسابية
+1. Write the equation of an exothermic reaction and of an endothermic reaction with the sign of q, and explain the difference. (Lecture 07)
+2. Name five types of heat of reaction, and define heat of formation and heat of combustion. (Lecture 07)
+3. Define partial combustion, complete combustion, theoretical air and actual air. (Lecture 07)
+4. Balance the combustion of methane, butane and sucrose with air, and state the number of moles of nitrogen in each case. (Lecture 07)
+5. Calculate the heat of combustion of methane and its calorific value, showing the steps. (Lecture 07)
+6. Pentane C5H12 is burnt with 20% excess air. Calculate: the weight of theoretical air, the weight of actual air, the volume of actual air at STP, and the mass of the combustion products. (Lecture 07، المثال المحلول)
+7. For the same pentane example: calculate the volume of the products at 120 °C and 750 mmHg, and the density at the same conditions. (Lecture 07)
+8. For the same pentane example: calculate the percentage of CO2 in the products, and the partial pressure of CO2 if the total pressure is 750 mmHg. (Lecture 07)
+9. Explain why the heat of formation of the elements is taken as zero in Hess's law, and what effect that has on the calculation. (Lecture 07)
+10. For a hydrocarbon fuel CxHyOz, write the general form of its complete combustion equation with air. (Lecture 07)
+إجابات الأسئلة المقالية والحسابية
+1. الـ exothermic: A + B → P + heat، و heat of reaction q بالسالب. الـ endothermic: A + B + heat → P، و q بالموجب. يعني الإشارة بتعبر عن اتجاه انتقال الـ heat: سالب معناه الـ heat خرجت من الـ system، موجب معناه دخلت له.
+2. الأنواع: heat of oxidation، heat of reduction، heat of formation qf، heat of combustion qc، وغيرها. heat of formation: الـ heat الممتصة أو المنطلقة عند تكوين mole واحدة من المركب من عناصره، و heat of formation للعنصر = صفر. heat of combustion: الـ heat المنطلقة عند الـ complete combustion لـ mole واحدة من الوقود لإنتاج CO2 و H2O.‏
+3. الـ partial combustion: fuel + theoretical air، والناتج الأساسي CO. الـ complete combustion: fuel + actual air، والناتج CO2 و H2O. الـ theoretical air: الكمية المطلوبة بالحساب الكيميائي للـ complete combustion. الـ actual air: الـ theoretical + الـ excess، والـ excess بتعطى كنسبة من الـ theoretical.‏
+4. الميثان: CH4 + 2(O2 + 4N2) → CO2 + 2H2O + 8N2، يعني 8 mole nitrogen. البيوتان: C4H10 + 6.5(O2 + 4N2) → 4CO2 + 5H2O + 26N2، يعني 26 mole. السكروز: C12H22O11 + 12(O2 + 4N2) → 12CO2 + 11H2O + 48N2، يعني 48 mole.
+5. من Hess's law:
+qc = Σ ni qf(products) − Σ ni qf(reactants)
+qc = [1(−94.4) + 2(−68.4)] − [1(18) + 2(0)]
+qc = −249 kcal/mol
+والـ calorific value:
+C.V. = 249/16 ≈ 15.6 kcal/g
+6. الـ equation مع الـ air:
+C5H12 + 8(O2 + 4N2) → 5CO2 + 6H2O + 32N2
+الـ excess في الـ oxygen:
+0.2 × 8 = 1.6
+فإجمالي الـ oxygen 9.6 والـ nitrogen 38.4
+وزن الـ theoretical air:
+8(32) + 32(28) = 256 + 896 = 1152 g
+وزن الـ actual air:
+9.6(32) + 38.4(28) = 307.2 + 1075.2 = 1382.4 g
+حجم الـ actual air عند STP:
+V = (9.6 + 38.4)(0.082)(273) = 1074.5 L
+كتلة النواتج:
+5(44) + 6(18) + 1.6(32) + 38.4(28) = 220 + 108 + 51.2 + 1075.2 = 1454.4 g
+7. مجموع moles النواتج:
+5 + 6 + 1.6 + 38.4 = 51 mol
+من PV = nRT:
+(750/760)V = 51(0.082)(393)
+V ≈ 1665 L
+والـ density:
+ρ = 1454.4/1665 ≈ 0.9 g/L
+8. نسبة CO2:
+5/51 ≈ 0.098
+والـ partial pressure:
+(5/51)(750) ≈ 73.5 mmHg
+وده تطبيق مباشر لـ Dalton's law‏
+9. لأن العنصر في حالته القياسية هو النقطة المرجعية اللي بنقيس منها، فـ heat of formation بتتحسب صفر بالتعريف. أثرها إن حدوده في الـ equation بتختفي، فالـ qc بيعتمد بس على heat of formation للمركبات الداخلة والخارجة، وده اللي بيخلي الحساب ممكن من جدول صغير للحرارة.
+10. CxHyOz + (x + y/4 − z/2)(O2 + 4N2) → x CO2 + (y/2) H2O + 4(x + y/4 − z/2) N2. ولو فيه excess air، بيتضاف الـ excess oxygen والـ nitrogen المصاحب له على النواتج، وده اللي بيتحسب بيه volume النواتج وdensity بتاعتها.
+أسئلة صح وغلط
+1. In an exothermic reaction q is negative, because heat is given out to the surroundings.
+2. The heat of formation of an element in its standard state is taken as zero.
+3. The heat of combustion of methane is +249 kcal/mol.
+4. For pentane with 20% excess air, the oxygen actually supplied is 8 mol.
+5. Theoretical air is the air needed for complete combustion, worked out from the balanced equation.
+6. Partial combustion gives CO and releases the same heat as complete combustion.
+7. In Hess's law the heat of reaction depends on the path taken, not only on the initial and final states.
+8. The heat of reaction equals the sum of the heats of formation of the products minus the sum of the heats of formation of the reactants.
+إجابات صح وغلط
+1. صح. الـ exothermic بيطلع heat للوسط، فالإشارة بالسالب.
+2. صح. وده اللي بيخلي حساب Hess يبقى مباشر.
+3. خطأ. −249 kcal/mol، والإشارة الموجبة معناها reaction endothermic.‏
+4. خطأ. 8 mole هو الـ theoretical air؛ الـ actual بزيادة 20% = 9.6 mole.
+5. صح. الـ theoretical air من الـ balanced equation للـ complete combustion.
+6. خطأ. الـ partial بيدي CO وبيطلق heat أقل من الـ complete.‏
+7. خطأ. Hess's law: الـ heat دالة للحالة، مش بتعتمد على المسار.
+8. صح. ΔH = مجموع heat of formation للنواتج − مجموع heat of formation للمتفاعلات.
+أسئلة إكمال الفراغ
+1. The heat of combustion of methane, calculated from the heats of formation, is ______ kcal/mol.
+2. For pentane with 20% excess air, the total oxygen supplied is ______ mol.
+3. For the same pentane example, the theoretical oxygen is ______ mol.
+4. The heat released when one mole of a compound is formed from its elements is the heat of ______.
+5. In the combustion equations, the nitrogen that comes with the air is taken as ______ times the moles of oxygen.
+إجابات إكمال الفراغ
+1. −249.
+2. 9.6.
+3. 8.
+4. formation. heat of formation.
+5. 3.76.
+مواضيع في السيلابس من غير مادة وراها
+الحمد لله، مفيش. الأربع مواضيع اللي في السيلابس كلهم ليهم مادة في الفولدر. دي القايمة بالتفصيل عشان تطمن:
+01 Lubrication: سكشن 1 و سكشن 2 موجودين.
+02 Building materials: سكشن 3 و سكشن 4 موجودين، وكمان كويز أسمنت 30 سؤال.
+03 Gases: ست محاضرات و أربع سكشنات و شيتين.
+04 Thermochemistry: محاضرة 07 و ورقة امتحان سابقة.
+حاجات لازم تعرفها عن الفولدر نفسه
+1. فيه ملفات مكررة بنفس المحتوى بالظبط. الملفات دي متطابقة بايت ببايت (نفس البصمة)، يعني مش نسخة معدلة: "08 - Section 3-1.pdf" و "09 - Section 3.pdf"، و "05 - Section 2 - Lubrication and lubricants.pdf" و "06 - Section 2.pdf"، و "07 - Ideal gas 3.pdf" و "11 - Section 5 - Ideal Gases (Air conditioning, Eng. Sandra).pdf"، و "04 - Section 1.pdf" و "09 - Course Contents.pdf".
+2. ملف السيلابس متسجل في مكان غلط. الملف اللي اسمه "09 - Course Contents.pdf" في مجلد Lectures هو نفسه ملف "04 - Section 1.pdf" بالظبط، وأول صفحة فيه هي صفحة Course contents. يعني السيلابس موجود، بس متسجل كأنه محاضرة رقم 9 وهو مش محاضرة.
+3. المحاضرة رقم 08 مكررة الرقم. فيه "08 - lubricant 2.pptx" و "08 - Real Gases, supporting deck.pdf" في نفس المجلد بنفس الرقم.
+4. سلايد تنقية الزيت الخام مش واضحة الترتيب. السلايد فيها خمس مراحل مرقّمة، لكن ترتيب الأرقام مقابل الوصف مش مقروء في الـ PDF، فكتبت الأسئلة بوصف كل مرحلة مش برقمها. لو الدكتور قال ترتيب معين في السكشن، اعتمد عليه هو.
+5. محاضرة Real Gases التانية. ملف "08 - Real Gases, supporting deck.pdf" لمحاضر تاني (شاكيناز الشربيني) وفيه إضافة مهمة مش في المحاضرة الأصلية: درجة حرارة بويل Boyle temperature. سؤالها موجود في بنك الأسئلة.
+حاجات مش موجودة في الفولدر
+مفيش ملف Syllabus رسمي منفصل بالمعنى الإداري (توزيع درجات، تواريخ، أوزان). اللي موجود هو صفحة Course contents بس. الدرجات المذكورة في محاضرة 01 هي: حضور 10، كويزات 10، امتحان ميدتيرم 40، امتحان فاينل 40.

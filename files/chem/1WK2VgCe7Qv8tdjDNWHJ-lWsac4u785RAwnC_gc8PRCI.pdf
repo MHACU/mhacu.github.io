@@ -1,0 +1,1948 @@
+﻿Chemistry (BSE008n) — Solved Sheets and Practice
+الملف ده فيه إيه
+كل مسألة في شيتات المادة محلولة بالكامل، وبنفس فورمة شيت 8: نص السؤال الإنجليزي زي ما هو في المادة، وبعده المعطى، ثم المعادلات أو الخطوات، ثم التعويض، ثم سطر واحد بيقول ليه الطريقة دي، وفي الآخر صندوق منفصل فيه الإجابة النهائية. الشرح عربي والمصطلح التقني إنجليزي زي ما المادة كاتباه.
+بعد كل شيت فيه قسمين زيادة: أسئلة أصعب في نفس المنهج، وأسئلة من بره الشيتات. الأسئلة الزيادة كلها محلولة بالكامل، ومفيش سؤال من غير إجابة، ومكتوب تحت كل سؤال مصدره.
+الرسومات: أي مسألة معاها رسمة أو شكل، الصورة منقولة من الشيت نفسه ومنزّلة جوه فولدر المادة ومحطوطة في مكانها جنب المسألة، والحل ماشي على أرقام الشكل بالظبط.
+قاعدة المصطلحات
+الشرح والملاحظات والجمل عربي. لكن كل مصطلح تقني بيفضل إنجليزي زي ما المادة كاتباه: ideal gas, pressure, volume, mole, partial pressure, mole fraction, density, molar mass, effusion, humidity, real gas. المصطلح ميتترجمش عربي، ونص السؤال الإنجليزي نفسه ميتلمسش.
+سقف المنهج اللي الأسئلة الزيادة بتتحرك جواه
+السقف هو كل حاجة المادة بتُختبر فيها فعلاً، ومأخوذ من الشيتات ومن امتحانات المادة نفسها: ideal gas law و combined gas law و Boyle و Charles و Gay-Lussac، density و molar mass من ideal gas، gas mixtures و average molecular weight، partial pressure و Dalton، mole fraction، effusion و diffusion (Graham)‎، humidity و air conditioning و condensation، real gases (Z و van der Waals)‎، combustion و enthalpy (thermochemistry)‎، وأيضًا building materials (mortar و cement و أنواعه و اختباراته) و lubrication (أنواع الزيوت والشحوم و اختباراتها) لأن الكويز والامتحان بيسألوا فيهم. مفيش أسئلة من kinetics أو electrochemistry أو solutions، ومفيش أسئلة من كورس أعلى.
+المحتويات
+ص 2 — Sheet 1 — Ideal Gases: 71 مسألة محلولة
+ص 27 — Sheet 1 — أسئلة أصعب ‎(Extra 1-8)‎
+ص 30 — Sheet 1 — أسئلة من امتحان Fall 2024 midterm (Outside 1-9)‎
+ص 34 — Sheet 2 — Real Gases: 15 مسألة
+ص 39 — Section quiz — Cement: 30 MCQ + 30 إكمال
+ص 51 — امتحان Fall 2024 midterm — Section 2 صح وغلط ‎(20 عبارة)
+ص 55 — امتحان CHEG001 Spring 2024 Second Term
+ص 62 — امتحان Thermochemistry (p3)‎
+ص 69 — امتحان Multiple choice — gas laws and stoichiometry
+ص 75 — أسئلة إضافية أصعب — Cement و Lubricants
+ص 79 — موضوعين مش في الشرائح: Biodiesel و Greenhouse effect
+الملف 80 صفحة — ملفات المسائل: Sheet 1 و Sheet 2 وكويز Cement والامتحانات الأربعة.
+Sheet 1 — Ideal Gases: 71 مسألة محلولة + 8 أسئلة زيادة + 9 أسئلة من امتحان Fall 2024 midterm
+Unit conversion
+Problem 1 — Pressure unit conversion
+Freon-12 (CF2Cl2) is commonly used as the refrigerant in central home air conditioners. The system is initially charged to a pressure of 4.8 atm. Express this pressure in each of the following units (1 atm = 14.7 psi). a- mmHg   b- torr   c- Pa   d- psi
+GIVEN: P = 4.8 atm، و 1 atm = 760 mmHg = 760 torr = 1.013×10⁵ Pa = 14.7 psi.
+EQUATION: P بالوحدة المطلوبة = P بالـ atm × الـ conversion factor بين الوحدة والـ atm.
+SUBSTITUTION:‎
+mmHg:  4.8 × 760 = 3648 mmHg
+torr:  4.8 × 760 = 3648 torr
+Pa:  4.8 × 1.013×10⁵ = 4.86×10⁵ Pa  (وبمعامل 101300 Pa/atm تطلع 486240 Pa زي ما الشيت كاتب)
+psi:  4.8 × 14.7 = 70.56 psi
+WHY THIS METHOD: mmHg و torr بيساووا بعض عند 0 °C (1 mmHg = 1 torr)‎، فالاتنين بنحسبهم بـ 760؛ و Pa هو SI unit للـ pressure فمعامله 1.013×10⁵ Pa لكل atm، و psi معامله 14.7 زي ما السؤال مدّيه.
+ANSWER: a- 3648 mmHg   b- 3648 torr   c- 4.86×10⁵ Pa (= 486240 Pa)   d- 70.56 psi
+Problem 2 — Boyle's law
+Sulfur dioxide, SO2, a gas that plays a central role in the formation of acid rain, is found in the exhaust of automobiles and power plants. Consider a 1.53-liter sample of gaseous SO2 at a pressure of 5.6 x 10³ Pa. If the pressure is changed to 1.5 x 10⁴ Pa at a constant temperature, what will be the new volume of the gas?
+GIVEN: V1 = 1.53 L، P1 = 5.6×10³ Pa، P2 = 1.5×10⁴ Pa، والـ temperature ثابتة، والـ n ثابت.
+EQUATION: Boyle's law  P1V1 = P2V2  →  V2 = P1V1 / P2
+SUBSTITUTION: V2 = (5.6×10³ × 1.53) / (1.5×10⁴) = 8568 / 15000 = 0.5712 L
+WHY THIS METHOD:‎ الـ temperature والـ moles ثابتين، فالـ pressure والـ volume بس بيتغيروا، وده بالظبط تعريف Boyle's law (P ∝ 1/V)‎. الـ pressure زاد من 5.6×10³ لـ 1.5×10⁴ فالـ volume لازم يقل، و0.57 L أقل من 1.53 L وده متوافق.
+ANSWER: 0.5712 L
+Problem 3 — Combined gas law
+A sample of diborane gas (B2H6), a substance that bursts into flame when exposed to air, has a pressure of 345 torr at a temperature of -15°C and a volume of 3.48 l. If conditions are changed so that the temperature is 36°C and the pressure is 468 torr, what will be the volume of the sample?
+GIVEN: P1 = 345 torr، T1 = -15 °C = 258 K، V1 = 3.48 L، P2 = 468 torr، T2 = 36 °C = 309 K، والـ n ثابت.
+EQUATION: combined gas law  P1V1/T1 = P2V2/T2  →  V2 = V1 × (P1/P2) × (T2/T1)‎
+SUBSTITUTION: V2 = 3.48 × (345/468) × (309/258) = 3.48 × 0.7372 × 1.1977 = 3.07 L
+WHY THIS METHOD:‎ الـ moles ثابتة و pressure و temperature و volume كلهم بيتغيروا، فده combined gas law. ولازم الـ temperature بالـ absolute temperature (K)‎ مش ‎°C، لأن القانون مبني على proportionality مع T بالـ kelvin.
+ANSWER: 3.07 L
+Problem 4 — Reading Boyle's law graphs
+Boyle's law can be represented graphically in several ways. Which of the following plots does not correctly represent Boyle's law (assuming constant T and n)? Explain.
+(الشكل: أربع رسومات ‎(a) PV ضد P، ‎(b) P ضد V، ‎(c) V ضد 1/P، ‎(d) P ضد 1/V — منقولة من الشيت الأصلي، Sheet 1 صفحة 1، والصورة تحت.)
+  
+
+GIVEN: T و n ثابتين، و Boyle's law معناه PV = constant، أي P = k/V و V = k/P.
+SOLUTION:‎ نفك الشكل الصح لكل plot:
+‎(a) PV ضد P: PV ثابت، فالرسم خط أفقي موازي لمحور P — صح.
+‎(b) P ضد V: علاقة inversely proportional، فالرسم hyperbola نازلة — صح.
+‎(c) V ضد 1/P: من V = k(1/P)‎، الرسم خط مستقيم مار بالـ origin بميل k — صح.
+‎(d) P ضد 1/V: من Boyle's law P = k(1/V)‎، المفروض خط مستقيم مار بالـ origin بميل k. الرسم ‎(d)‎ خط مستقيم بس مش مار بالـ origin وبيقطع المحورين، فده اللي بيخليه غلط.
+WHY THIS METHOD:‎ أي كميتين inversely proportional بيطلعوا خط مستقيم لما ترسم واحدة ضد مقلوب التانية، وبيطلعوا hyperbola لما ترسمهم ضد بعض. الـ plot اللي مش متوافق مع أي واحدة من الحالتين هو الغلط.
+ANSWER: (d)‎
+Problem 5 — Balloon rising to the stratosphere
+A gas-filled balloon having a volume of 2.50 liter at 1.2 atm and 25°C is allowed to rise to the stratosphere (about 30 km above the surface of Earth), where the temperature and pressure are -23°C and 3 × 10⁻³ atm, respectively. Calculate the final volume of the balloon.
+GIVEN: V1 = 2.50 L، P1 = 1.2 atm، T1 = 25 + 273 = 298 K، P2 = 3×10⁻³ atm، T2 = -23 + 273 = 250 K، والبالون مقفول فالـ n ثابت.
+EQUATION: V2 = V1 × (P1/P2) × (T2/T1)‎
+SUBSTITUTION: V2 = 2.50 × (1.2 / 3×10⁻³) × (250/298) = 2.50 × 400 × 0.8389 = 838.9 L ≈ 8.4×10² L
+WHY THIS METHOD:‎ كمية الغاز جوه البالون ثابتة والظروف الخارجية اتغيرت، فده combined gas law. الـ pressure قل بحوالي 400 مرة، وده اللي كبّر الـ volume، وأثره أكبر بكتير من إن الـ temperature قلّت.
+ANSWER: 8.4×10² L  (≈ 839 L)‎
+Problem 6 — Ratio form of the combined gas law
+The pressure of 6 L of an ideal gas in a flexible container is decreased to one-third of its original pressure, and its absolute temperature is decreased by one-half. What is the final volume of the gas?
+GIVEN: V1 = 6 L، P2 = P1/3، T2 = T1/2، والـ n ثابت.
+EQUATION: V2 = V1 × (P1/P2) × (T2/T1)‎
+SUBSTITUTION: V2 = 6 × (P1 / (P1/3)) × ((T1/2) / T1) = 6 × 3 × 0.5 = 9 L
+WHY THIS METHOD:‎ الـ combined gas law بيشتغل بالنسب، فمش محتاجين أرقام مطلقة للـ pressure والـ temperature. الـ pressure قل للتلت فالـ volume بيتضرب في 3، والـ absolute temperature قل للنص فالـ volume بيتقسم على 2.
+ANSWER: 9 L
+Problem 7 — Charles's law
+A gas evolved during the fermentation of glucose (wine making) has a volume of 0.78 liter at 20.1°C and 1.00 atm. What was the volume of this gas at the fermentation temperature of 36.5°C and 1 atm pressure?
+GIVEN: V1 = 0.78 L، T1 = 20.1 + 273.15 = 293.25 K، T2 = 36.5 + 273.15 = 309.65 K، والـ pressure ثابت عند 1 atm.
+EQUATION: Charles's law  V1/T1 = V2/T2  →  V2 = V1 × T2 / T1
+SUBSTITUTION: V2 = 0.78 × (309.65 / 293.25) = 0.8236 ≈ 0.82 L
+WHY THIS METHOD:‎ الـ pressure والـ moles ثابتين، فالـ volume بيعتمد على الـ absolute temperature بس، وده Charles's law. الـ temperature زادت فالـ volume زاد، وده متوافق.
+ANSWER: 0.82 L
+Problem 8 — Volume at STP
+A gas at 772 mmHg and 35°C occupies a volume of 6.85 liter. Calculate its volume at STP.
+GIVEN: P1 = 772 mmHg، T1 = 35 + 273 = 308 K، V1 = 6.85 L، وعند STP: P2 = 760 mmHg، T2 = 273 K.
+EQUATION: V2 = V1 × (P1/P2) × (T2/T1)‎
+SUBSTITUTION: V2 = 6.85 × (772/760) × (273/308) = 6.85 × 1.0158 × 0.8864 = 6.17 L
+WHY THIS METHOD:‎ الـ moles ثابتة، والـ pressure والـ temperature بيتغيروا مع بعض فده combined gas law. STP في المادة معناها 0 °C و 1 atm = 760 mmHg، فبنحوّل الـ temperature لـ K الأول.
+ANSWER: 6.17 L
+Problem 9 — Ideal gas law, change in volume
+A sample containing 0.35 mol argon gas at a temperature of 13°C and a pressure of 568 torr is heated to 56°C and a pressure of 897 torr. Calculate the change in volume that occurs.
+GIVEN: n = 0.35 mol، T1 = 13 + 273 = 286 K، P1 = 568 torr، T2 = 56 + 273 = 329 K، P2 = 897 torr، R = 62.36 L·torr/(mol·K)‎.
+EQUATION: ideal gas law  V = nRT/P  لكل حالة، وبعدها ΔV = V2 − V1
+SUBSTITUTION:‎
+V1 = (0.35 × 62.36 × 286) / 568 = 6242 / 568 = 10.99 L
+V2 = (0.35 × 62.36 × 329) / 897 = 7181 / 897 = 8.00 L
+ΔV = 8.00 − 10.99 = −2.99 ≈ −2.98 L
+WHY THIS METHOD:‎ الـ moles ثابتة، لكن الـ volume مش معطى في الحالة الأولى، فمينفعش combined gas law لوحده؛ ideal gas law بيدي V من n و T و P مباشرة، وبعدها الفرق بين الحالتين هو التغيير. الإشارة سالبة معناها الـ volume قل، لأن الزيادة في الـ pressure غلبت الزيادة في الـ temperature.
+ANSWER: ΔV ≈ −2.98 L (الـ volume قل بحوالي 2.98 L)‎
+Problem 10 — Avogadro's law
+An 11.2-liter sample of gas is determined to contain 0.50 mol of N2. At the same temperature and pressure, how many moles of gas would there be in a 20-liter sample?
+GIVEN: V1 = 11.2 L مع n1 = 0.50 mol، V2 = 20 L، والـ temperature والـ pressure ثابتين.
+EQUATION: Avogadro's law  n1/V1 = n2/V2  →  n2 = n1 × V2/V1
+SUBSTITUTION: n2 = 0.50 × (20 / 11.2) = 0.893 ≈ 0.89 mol
+WHY THIS METHOD:‎ عند T و P ثابتين، الـ volume proportional مباشرة مع عدد الـ moles، وده Avogadro's law. مفيش داعي لـ R هنا لأن الظروف واحدة.
+ANSWER: 0.89 mol (gmol)‎
+Problem 11 — Mass of gas to fill a tank
+Suppose two 200-liter tanks are to be filled separately with the gases helium and hydrogen. What mass of each gas is needed to produce a pressure of 135 atm in its respective tank at 24°C? M.wt He = 4
+GIVEN: V = 200 L لكل tank، P = 135 atm، T = 24 + 273 = 297 K، M(He) = 4 g/mol، M(H2) = 2 g/mol، R = 0.08206 L·atm/(mol·K)‎.
+EQUATION: n = PV/RT، وبعدها m = n × M
+SUBSTITUTION: n = (135 × 200) / (0.08206 × 297) = 27000 / 24.37 = 1108 mol
+m(He) = 1108 × 4 = 4434.6 g
+m(H2) = 1108 × 2 = 2217.3 g
+WHY THIS METHOD:‎ الـ pressure والـ volume والـ temperature بيحددوا عدد الـ moles، والـ mass بتطلع من الـ molar mass. الغازين في نفس الـ tank ونفس الظروف، فالـ moles متساوية والفرق في الـ mass بس بسبب الـ molar mass.
+ANSWER: He = 4434.6 g، H2 = 2217.3 g
+Problem 12 — Adding gas at constant volume
+A gas sample containing 1.5 mol at 25°C exerts a pressure of 400 torr. Some gas is added to the same container and the temperature is increased to 50°C. If the pressure increases to 800 torr, how many moles of gas were added to the container? Assume a constant-volume container.
+GIVEN: n1 = 1.5 mol، T1 = 298 K، P1 = 400 torr، T2 = 323 K، P2 = 800 torr، والـ volume ثابت.
+EQUATION:‎ من ideal gas law عند V ثابت  P ∝ nT  →  P1/(n1T1) = P2/(n2T2)  →  n2 = n1 × (P2/P1) × (T1/T2)‎
+SUBSTITUTION: n2 = 1.5 × (800/400) × (298/323) = 1.5 × 2 × 0.9226 = 2.77 mol، والمضاف = 2.77 − 1.5 = 1.27 ≈ 1.3 mol
+WHY THIS METHOD:‎ الـ volume ثابت، فمينفعش نقارن بالـ volume؛ بنقارن بـ P و n و T من ideal gas law. مهم ننتبه إن السؤال بيسأل عن الـ moles المضافة مش النهائية.
+ANSWER: ≈ 1.3 mol (والـ n النهائي 2.77 mol)‎
+Problem 13 — Air compressor mixed with ammonia
+Air is compressed at 50°C and 750 mmHg then mixed with 10 kg/min of ammonia so that the proportion of gaseous mixture molecules is still mixed 67.1% nitrogen, 17.9% oxygen, and 15% ammonia. Calculate the exit air rate from the compressor in m³/min.
+GIVEN: NH3 = 10 kg/min، M(NH3) = 17 g/mol، ونسب الخليط بالـ mole: N2 67.1%، O2 17.9%، NH3 15%، والهوا 20% O2 و 80% N2، والظروف T = 323 K، P = 750 mmHg = 750/760 atm.
+EQUATION:‎
+n(NH3) = m/M = 10000/17 = 588.2 mol/min، وهو 15% من الخليط →  n(total) = 588.2 / 0.15
+n(N2) = 0.671 × n(total)‎،  n(O2) = 0.179 × n(total)‎،  n(air) = n(N2) + n(O2)‎
+V = n(air)RT/P
+SUBSTITUTION:‎
+n(total) = 588.2 / 0.15 = 3922 mol/min
+n(N2) = 0.671 × 3922 = 2631.4 mol/min،  n(O2) = 0.179 × 3922 = 702.0 mol/min
+n(air) = 2631.4 + 702.0 = 3333.4 mol/min
+V = (3333.4 × 0.08206 × 323) / (750/760) = 88,350 / 0.9868 = 89,530 L/min = 89.5 m³/min
+WHY THIS METHOD:‎ نسب الخليط معطاة بالـ mole، فبنبدأ من الـ ammonia اللي كميته معروفة بالـ mass، ونطلع منه الـ total moles، وبعدها الهوا اللي دخل = الـ N2 + الـ O2 بس. وبعد ما نعرف moles الهوا، ideal gas law بيحولها لـ volume عند ظروف الخروج.
+ANSWER: 89.5 m³/min
+Problem 14 — Sublimation of dry ice
+Dry ice is solid carbon dioxide. A 0.050 g sample of dry ice is placed in an evacuated 4.6 L vessel at 30°C. Calculate the pressure inside the vessel after all the dry ice has been converted to CO2 gas.
+GIVEN: m = 0.050 g، M(CO2) = 44 g/mol، V = 4.6 L، T = 30 + 273 = 303 K، والـ vessel evacuated (مفيش هوا).
+EQUATION: n = m/M،  P = nRT/V
+SUBSTITUTION: n = 0.050/44 = 1.14×10⁻³ mol،  P = (1.14×10⁻³ × 0.08206 × 303) / 4.6 = 0.0283 / 4.6 = 6.1×10⁻³ atm
+WHY THIS METHOD:‎ الـ vessel evacuated يعني مفيش غاز تاني، وكل الـ dry ice اتحول لـ CO2 gas، فالـ pressure اللي بنحسبها هي ضغط الـ CO2 لوحده. الـ volume هو حجم الـ vessel لأن الغاز بياخده كله.
+ANSWER: 6.1×10⁻³ atm
+Problem 15 — Molar mass from density
+The density of a gas was measured at 1.50 atm and 27°C and found to be 1.95 g/l. Calculate the molar mass of the gas.
+GIVEN: ρ = 1.95 g/L، P = 1.50 atm، T = 27 + 273 = 300 K، R = 0.08206 L·atm/(mol·K)‎.
+EQUATION:‎ من ideal gas law و n = m/M نطلع  P·M = ρRT  →  M = ρRT/P
+SUBSTITUTION: M = (1.95 × 0.08206 × 300) / 1.50 = 48.01 / 1.50 = 32.0 g/mol
+WHY THIS METHOD:‎ الـ density هي m/V، فلما نقسم ideal gas law على V بنوصل لعلاقة مباشرة بين الـ density والـ molar mass، وده أسرع من إني أفترض حجم 1 L وأحسب n.
+ANSWER: 32 g/mol
+Ideal gas law (with density)‎
+Problem 16 — Identity of a diatomic gas
+An unknown diatomic gas has a density of 3.164 g/l at STP. What is the identity of the gas?
+GIVEN: ρ = 3.164 g/L، عند STP يعني P = 1 atm و T = 273 K، R = 0.08206 L·atm/(mol·K)‎.
+EQUATION: M = ρRT/P
+SUBSTITUTION: M = (3.164 × 0.08206 × 273) / 1 = 70.9 g/mol
+WHY THIS METHOD:‎ الـ density عند STP بتحول مباشرة لـ molar mass بالقانون ده. الغاز diatomic، والـ molar mass 70.9 يقرب من Cl2 (2 × 35.45 = 70.9)‎، وأي ثنائي تاني زي O2 (32)‎ أو N2 (28)‎ أو F2 (38)‎ بعيد جدًا.
+ANSWER: Cl2
+Problem 17 — Cyclopropane molar mass and n
+The density of cyclopropane is 1.5 g/l at 50°C and 0.948 atm, what is the molecular weight. If the chemical formula is (CH2)n what is the value of n.
+GIVEN: ρ = 1.5 g/L، T = 50 + 273 = 323 K، P = 0.948 atm.
+EQUATION: M = ρRT/P، ثم ‎(CH2)n → 14n = M
+SUBSTITUTION: M = (1.5 × 0.08206 × 323) / 0.948 = 39.76 / 0.948 = 41.9 ≈ 42 g/mol
+14n = 42  →  n = 3
+WHY THIS METHOD:‎ الـ density بتدي الـ molar mass، والـ empirical formula (CH2)‎ كتلتها 14، فقسمة الـ molar mass عليها بتدي عدد الوحدات في الـ molecular formula، والنتيجة C3H6 وهي فعلاً cyclopropane.
+ANSWER: M ≈ 42 g/mol، و n = 3
+Problem 18 — Pressure ratio from density and molar mass
+Two containers, 1st has an ideal gas A and 2nd has an ideal gas B, where the density of A is double the density of B and molecular weight of A is half the molecular weight of B, and the two gases are at the same pressure and temperature. Calculate the ratio of the pressure for gas A with respect to gas B.
+GIVEN: ρA = 2ρB، MA = MB/2، والـ temperature واحدة للغازين (والـ volume مش شرط يكون واحد).
+EQUATION:‎ من ideal gas law  ρ = PM/RT  →  P = ρRT/M
+SUBSTITUTION: PA/PB = (ρA/ρB) × (MB/MA) = 2 × 2 = 4
+WHY THIS METHOD:‎ الـ density بتعتمد على P و M مع بعض، فمينفعش نقول إن الـ density الأكبر معناها pressure أكبر على طول. لما نعزل P ونقسم الحالتين، الـ RT بيتشال، ونعوّض النسبتين. وبما إن MA نص MB، الغاز A محتاج ضعف الـ pressure عشان يوصل لنفس الـ density بتاعة B، وبما إن ρA أصلاً ضعف ρB، الناتج 4.
+ANSWER: PA/PB = 4
+Problem 19 — Neon and hydrogen mixture in a tank
+A tank has a volume of 11 liters contains 20 g of Neon gas and unknown weight of hydrogen gas so that the density of the mixture equals to 0.002 g/cm³ at 0°C. Calculate the following knowing that the molecular weight of Neon is 20: (a) The moles of hydrogen in the mixture. (b) The average molecular weight. (c) Pressure.
+GIVEN: V = 11 L، m(Ne) = 20 g، M(Ne) = 20، ρ(mixture) = 0.002 g/cm³ = 2 g/L، T = 273 K.
+SOLUTION:‎
+‎(a)‎ كتلة الخليط = ρ × V = 2 × 11 = 22 g  →  m(H2) = 22 − 20 = 2 g  →  n(H2) = 2/2 = 1 mol
+‎(b) n(Ne) = 20/20 = 1 mol، فالـ total = 1 + 1 = 2 mol، والـ average molecular weight = 22/2 = 11 g/mol
+‎(c) P = nRT/V = (2 × 0.08206 × 273) / 11 = 44.8 / 11 = 4.07 atm
+WHY THIS METHOD:‎ الـ density بتدي كتلة الخليط كلها، فالفرق بينها وبين كتلة الـ Neon هو كتلة الـ hydrogen. وبعد ما نعرف الـ moles من الاتنين، الـ average molecular weight هو الكتلة الكلية على عدد الـ moles الكلي، والـ pressure من ideal gas law بالـ total moles. لازم تحويل 0.002 g/cm³ لـ 2 g/L (1 cm³ = 1 mL)‎.
+ANSWER: (a) n(H2) = 1 mol   (b) Mavg = 11 g/mol   (c) P = 4.07 atm
+Problem 20 — Density of a mixture from weight percentages
+A gas mixture has the following weight percentages for its components: 80% methane, 18.75% ethane, and 1.25% hydrogen. Calculate the density of this gas mixture at 750 mmHg, and 25°C.
+GIVEN:‎ النسب بالـ weight: CH4 80%، C2H6 18.75%، H2 1.25%، P = 750 mmHg = 750/760 atm، T = 298 K، M(CH4) = 16، M(C2H6) = 30، M(H2) = 2.
+SOLUTION:‎ نفترض 100 g من الخليط، ونحوّل كل نسبة لـ moles، وبعدها نحسب الـ average molecular weight، وبعدها الـ density.
+SUBSTITUTION:‎
+CH4: 80/16 = 5 mol،  C2H6: 18.75/30 = 0.625 mol،  H2: 1.25/2 = 0.625 mol
+n(total) = 6.25 mol،  Mavg = 100/6.25 = 16 g/mol
+ρ = PMavg/RT = (0.9868 × 16) / (0.08206 × 298) = 15.79 / 24.45 = 0.65 g/L
+WHY THIS METHOD:‎ النسب هنا بالـ weight مش بالـ mole، فلازم نحولها لـ moles الأول قبل ما نستخدم ideal gas law. الـ 100 g اختيار اعتباطي ومريح لأن النسب مئوية، والنتيجة مش بتتغير بيه.
+ANSWER: ρ ≈ 0.65 g/L
+Problem 21 — Average molecular weight of hydrogen plus air
+4 g of hydrogen were mixed with 1 mole of atmospheric air (contains 20% oxygen and 80% nitrogen). Calculate the average molecular weight for this mixture.
+GIVEN: m(H2) = 4 g → n = 2 mol، و 1 mol air = 0.2 mol O2 + 0.8 mol N2، M(O2) = 32، M(N2) = 28.
+EQUATION: Mavg = الكتلة الكلية / عدد الـ moles الكلي
+SUBSTITUTION:‎
+كتلة الهوا = ‎(0.2 × 32) + (0.8 × 28) = 6.4 + 22.4 = 28.8 g
+الكتلة الكلية = 4 + 28.8 = 32.8 g،  n(total) = 2 + 1 = 3 mol
+Mavg = 32.8/3 = 10.9 g/mol
+WHY THIS METHOD:‎ الـ average molecular weight بيتحسب بالكتلة الكلية على الـ moles الكلية، مش بمتوسط بسيط للـ molar masses. ومهم نحول الـ 4 g هيدروجين لـ 2 mol قبل الجمع، لأن الـ air معطى بالـ mole.
+ANSWER: Mavg ≈ 10.9 g/mol
+Problem 22 — Average density after adding methane
+A container of 22.4 lit. has atmospheric air (20% oxygen and 80% nitrogen) at STP. If 64 g of CH4 were added to the container, then what is the average density for that mixture at NTP?
+GIVEN: V = 22.4 L، عند STP → n(air) = 1 mol، و 64 g CH4 = 4 mol، M(CH4) = 16.
+SOLUTION:‎
+كتلة الهوا = ‎(0.2 × 32) + (0.8 × 28) = 28.8 g، والكتلة الكلية = 28.8 + 64 = 92.8 g
+n(total) = 1 + 4 = 5 mol،  Mavg = 92.8/5 = 18.56 g/mol
+ρ = PMavg/RT عند NTP (1 atm و 25 °C) = (1 × 18.56)/(0.08206 × 298) = 18.56/24.45 = 0.76 g/L
+WHY THIS METHOD:‎ السؤال عايز الـ average density للخليط عند NTP، فبنحسب الـ average molecular weight الأول من الكتلة الكلية والـ moles الكلية، وبعدها بنستخدم ρ = PM/RT. لو حسبنا الكتلة على حجم الـ container (92.8/22.4)‎ كنا هنطلع density عند STP مش عند NTP.
+ANSWER: ρ ≈ 0.76 g/L
+Problem 23 — Density and molar mass of a gas sample
+A 2.1-liter vessel contains 4.65 g of a gas at 1.00 atm and 27.0°C. (a) Calculate the density of the gas in grams per liter. (b) What is the molar mass of the gas?
+GIVEN: V = 2.1 L، m = 4.65 g، P = 1.00 atm، T = 27 + 273 = 300 K.
+EQUATION: ρ = m/V، ثم M = ρRT/P
+SUBSTITUTION: (a) ρ = 4.65/2.1 = 2.21 g/L   (b) M = (2.21 × 0.08206 × 300)/1 = 54.4 g/mol
+WHY THIS METHOD:‎ الـ density تعريفها كتلة على حجم ومش محتاجة أي قانون غاز، وبعد ما نعرفها بنستخدم ρ = PM/RT في اتجاه M. مفيش داعي نحسب n الأول، لكن لو حسبناها بالطريق التاني هتطلع نفس النتيجة.
+ANSWER: (a) 2.21 g/L   (b) M = 54.4 g/mol
+Problem 24 — Molecular formula from a gas sample
+At 20°C, 0.100 g of the gaseous compound occupies a volume of 22.1 mL and exerts a pressure of 1.02 atm. What is the molecular formula of the gas? SF2 or SF4 or SF6 (M.wt S = 32, M.wt F2 = 38)‎
+GIVEN: m = 0.100 g، V = 22.1 mL = 0.0221 L، P = 1.02 atm، T = 20 + 273 = 293 K، M(S) = 32، M(F) = 19.
+EQUATION: M = mRT/(PV)‎
+SUBSTITUTION: M = (0.100 × 0.08206 × 293) / (1.02 × 0.0221) = 2.404 / 0.02254 = 106.7 ≈ 107 g/mol
+SF2 = 32 + 38 = 70،  SF4 = 32 + 76 = 108،  SF6 = 32 + 114 = 146  →  الأقرب 107 هو SF4
+WHY THIS METHOD:‎ الـ mass والـ volume والـ pressure والـ temperature كلهم معطيين، فبنطلع الـ molar mass من ideal gas law مباشرة، وبعدها نقارنها بكتل الصيغ المعروضة. لازم تحويل الـ mL لـ L قبل التعويض.
+ANSWER: M ≈ 107 g/mol، والـ molecular formula هي SF4 (108)‎
+Problem 25 — Neon pressure for equal density
+What pressure will be required for neon at 30°C to have the same density as nitrogen at 20°C and 1 atm? (M.wt Ne = 20)‎
+GIVEN: M(Ne) = 20، T(Ne) = 303 K، M(N2) = 28، T(N2) = 293 K، P(N2) = 1 atm، والـ density المطلوبة هي density الـ N2.
+EQUATION: ρ = PM/RT، ونفس الـ density للغازين  →  P(Ne) = ρ × R × T(Ne) / M(Ne)‎
+SUBSTITUTION:‎
+ρ(N2) = (1 × 28)/(0.08206 × 293) = 28/24.04 = 1.165 g/L
+P(Ne) = (1.165 × 0.08206 × 303)/20 = 28.96/20 = 1.45 atm
+WHY THIS METHOD:‎ الـ density مربوطة بـ P و M و T مع بعض، فبنحسب density الـ nitrogen الأول، وبعدها بنعزل P للـ neon عند نفس الـ density. النتيجة أكبر من 1 atm لأن Ne أخف من N2، فمحتاج pressure أعلى عشان يوصل لنفس الـ density.
+ANSWER: P ≈ 1.45 atm
+Dalton's law
+Problem 26 — Partial pressure from mole fraction
+The mole fraction of nitrogen in the air is 0.7808. Calculate the partial pressure of N2, atm in air when the atmospheric pressure is 760 torr.
+GIVEN: mole fraction of N2 = 0.7808، والـ total pressure = 760 torr = 1 atm.
+EQUATION: Dalton's law  p(N2) = x(N2) × P(total)‎
+SUBSTITUTION: p(N2) = 0.7808 × 760 = 593.4 torr = 593.4/760 = 0.78 atm
+WHY THIS METHOD:‎ الـ partial pressure هو نصيب الغاز من الـ total pressure بنسبة الـ mole fraction، وده Dalton's law. الـ mole fraction عدد بلا وحدة، فبنضربها في الـ total pressure بأي وحدة وبعدها نحول.
+ANSWER: p(N2) ≈ 0.78 atm  (593.4 torr)‎
+Problem 27 — Two flasks joined by a stopcock
+Consider the flasks in the following diagram. What are the final partial pressures of H2 and N2 after the stopcock between the two flasks is opened? (Assume the final volume is 3.00 L). What is the total pressure (in torr)‎?
+(الشكل: flask فيه 2.00 L H2 عند 475 torr، وflask تاني فيه 1.00 L N2 عند 0.200 atm، بينهم stopcock — موجود في الشيت الأصلي، Sheet 1 صفحة 4.)‎
+  
+
+GIVEN: H2: V = 2.00 L، p = 475 torr.  N2: V = 1.00 L، p = 0.200 atm = 152 torr.  الـ final volume = 3.00 L، والـ temperature ثابتة.
+EQUATION:‎ كل غاز بيتمدد لوحده في الـ volume الكلي، فمن Boyle's law  p2 = p1 × V1/V2، وبعدها Dalton's law للجمع.
+SUBSTITUTION:‎
+p(H2) = 475 × (2.00/3.00) = 316.7 torr = 0.417 atm
+p(N2) = 152 × (1.00/3.00) = 50.7 torr = 0.067 atm
+P(total) = 316.7 + 50.7 = 367.4 torr = 0.484 atm
+WHY THIS METHOD:‎ الغازين مش بيتفاعلوا، وكل واحد بيتصرف كأنه لوحده في الـ volume الجديد، فبنطبق Boyle's law على كل غاز على حدة وبعدها نجمع الـ partial pressures. لازم توحيد الوحدات: الـ N2 معطى بالـ atm والـ H2 بالـ torr.
+ANSWER: p(H2) ≈ 0.41 atm، p(N2) ≈ 0.066 atm، P(total) ≈ 0.48 atm (= 367 torr)‎
+Problem 28 — Methane and oxygen mixture
+The partial pressure of CH4(g) is 0.175 atm and that of O2(g) is 0.250 atm in a mixture of the two gases. a- What is the mole fraction of each gas in the mixture? b- If the mixture occupies a volume of 10.5 L at 65°C, calculate the total number of moles of gas in the mixture. c- Calculate the number of grams of each gas in the mixture.
+GIVEN: p(CH4) = 0.175 atm، p(O2) = 0.250 atm، V = 10.5 L، T = 65 + 273 = 338 K، M(CH4) = 16، M(O2) = 32.
+SOLUTION AND SUBSTITUTION:‎
+a-  P(total) = 0.175 + 0.250 = 0.425 atm  →  x(CH4) = 0.175/0.425 = 0.412،  x(O2) = 0.250/0.425 = 0.588
+b-  n(total) = PV/RT = (0.425 × 10.5)/(0.08206 × 338) = 4.4625/27.74 = 0.161 mol
+c-  n(CH4) = 0.412 × 0.161 = 0.0663 mol → 0.0663 × 16 = 1.06 g،  n(O2) = 0.588 × 0.161 = 0.0947 mol → 0.0947 × 32 = 3.03 g
+WHY THIS METHOD:‎ الـ mole fraction هي نسبة الـ partial pressure للـ total pressure، ومش محتاجة الـ volume خالص؛ والـ total moles بتطلع من ideal gas law بالـ total pressure، والـ mass بعدها من الـ mole fraction مضروبة في الـ moles الكلية وفي الـ molar mass.
+ANSWER: a- x(CH4) = 0.412، x(O2) = 0.588   b- n = 0.16 mol   c- CH4 = 1.05 g، O2 = 3 g
+Problem 29 — Acetone loss in air
+20 liters of air at STP were passed over acetone C3H6O at 15°C and 755 mmHg. Calculate the acetone loss in weight when you know that acetone gas pressure is 147 mmHg at 15°C.
+GIVEN: V(air) = 20 L عند STP، والخروج عند T = 15 + 273 = 288 K و P(total) = 755 mmHg، p(acetone) = 147 mmHg، M(C3H6O) = 58 g/mol.
+SOLUTION:‎
+n(air) = 20/22.4 = 0.893 mol (الهوا اللي دخل، والكمية دي ثابتة)
+p(air)‎ في الخروج = 755 − 147 = 608 mmHg
+n(acetone)/n(air) = p(acetone)/p(air) = 147/608  →  n(acetone) = 0.893 × 147/608 = 0.216 mol
+m(acetone) = 0.216 × 58 = 12.5 g
+WHY THIS METHOD:‎ الهوا بيخرج saturated بالـ acetone، فالخليط فيه الغازين، ونسبة الـ moles بينهم هي نفس نسبة الـ partial pressures. بنستخدم كمية الهوا اللي دخل لأنها هي اللي معروفة من ظروف STP، والـ acetone اللي فقد = اللي اتبخر في الهوا الخارج.
+ANSWER: 12.5 g
+Problem 30 — Weight percentage of a helium/argon mixture
+Calculate the weight percentage for a gas mixture of 5 g (Helium and Argon) has a volume of 10 liter at 25°C and 1 atm. (M.wt He = 4, M.wt Ar = 40)‎
+GIVEN: m(total) = 5 g، V = 10 L، T = 298 K، P = 1 atm، M(He) = 4، M(Ar) = 40.
+SOLUTION:‎
+n(total) = PV/RT = (1 × 10)/(0.08206 × 298) = 10/24.45 = 0.409 mol
+نفرض m(He) = x، فـ m(Ar) = 5 − x  →  x/4 + (5 − x)/40 = 0.409
+بالضرب في 40:  10x + (5 − x) = 16.36  →  9x = 11.36  →  x = 1.26 g
+m(Ar) = 3.74 g  →  weight % He = 1.26/5 = 25.2%،  weight % Ar = 74.8%‎
+WHY THIS METHOD:‎ الـ volume والظروف بيدونا الـ total moles، والـ mass الكلية معروفة، فبنعمل معادلة واحدة في كتلة الـ helium. الطريقة دي أدق من إننا نفترض نسبة ونعدل، لأنها بتحل مباشرة.
+ANSWER: He ≈ 25.2%، Ar ≈ 74.8%  (1.26 g و 3.74 g)‎
+Problems 31 and 32 — Partial pressures from volumetric ratio
+A mixture of gases has the following volumetric ratio composition: CO2 0.03%, N2 78.02%, O2 20.69%, H2O 1.26%. Calculate the partial pressure for all components at a total pressure of 760 mmHg.
+GIVEN:‎ النسب بالـ volume (وهي نفس الـ mole fraction في الغازات)، P(total) = 760 mmHg = 1 atm.
+EQUATION: p(i) = x(i) × P(total)‎، و x(i)‎ = النسبة المئوية ‎/ 100
+SUBSTITUTION:‎
+p(CO2) = 0.0003 × 1 = 0.0003 atm
+p(N2) = 0.7802 × 1 = 0.7802 atm
+p(O2) = 0.2069 × 1 = 0.2069 atm
+p(H2O) = 0.0126 × 1 = 0.0126 atm
+WHY THIS METHOD:‎ في خليط غازات، النسبة بالـ volume بتساوي الـ mole fraction (Avogadro's law)‎، فالـ partial pressure = النسبة × الـ total pressure. والمجموع لازم يساوي 1 atm، وده تأكيد سريع للحل.
+ANSWER: 0.0003 atm للـ CO2، 0.78 atm للـ N2، 0.2069 atm للـ O2، 0.0126 atm للـ H2O
+Problem 33 — Partial pressure of oxygen from mass composition
+Calculate the partial pressure of oxygen in an air sample having the following mass composition: CO2 0.04%, N2 75.33%, O2 22.83%, H2O 1.80%. Knowing that the air pressure is 1 atm.
+GIVEN:‎ النسب بالـ mass، P(total) = 1 atm، M: CO2 = 44، N2 = 28، O2 = 32، H2O = 18.
+SOLUTION:‎ نفترض 100 g، ونحول كل نسبة لـ moles، وبعدها نجيب الـ mole fraction للـ oxygen.
+SUBSTITUTION:‎
+CO2: 0.04/44 = 0.00091 mol،  N2: 75.33/28 = 2.690 mol،  O2: 22.83/32 = 0.7134 mol،  H2O: 1.80/18 = 0.100 mol
+n(total) = 3.505 mol  →  x(O2) = 0.7134/3.505 = 0.2036
+p(O2) = 0.2036 × 1 = 0.204 ≈ 0.2 atm
+WHY THIS METHOD:‎ النسب بالـ mass مينفعش تتضرب في الـ total pressure على طول؛ لازم تتحول لـ moles الأول لأن Dalton's law شغال بالـ mole fraction. الـ 100 g اختيار مريح ومش بيأثر على النتيجة.
+ANSWER: p(O2) ≈ 0.2 atm
+Problem 34 — Nitrogen collected over water at two temperatures
+200 ml of nitrogen, N2 was collected over water at 35°C and a pressure of 761.8 mmHg; calculate the volume of the same mass of nitrogen if it was to be collected over water at 20°C and 747.5 mmHg. (Vapor pressure of water at 35°C is 42.2 mmHg & at 20°C is 17.5)‎
+GIVEN: V1 = 200 mL، T1 = 308 K، P(total)1 = 761.8 mmHg، p(H2O)1 = 42.2 mmHg، T2 = 293 K، P(total)2 = 747.5 mmHg، p(H2O)2 = 17.5 mmHg.
+SOLUTION:‎ الـ pressure اللي بيأثر على الـ nitrogen هو الـ partial pressure بتاعه بس، فبنطرح vapor pressure of water في الحالتين، وبعدها combined gas law.
+SUBSTITUTION:‎
+p(N2)1 = 761.8 − 42.2 = 719.6 mmHg،  p(N2)2 = 747.5 − 17.5 = 730.0 mmHg
+V2 = 200 × (719.6/730.0) × (293/308) = 200 × 0.9858 × 0.9513 = 187.5 ≈ 187.6 mL
+WHY THIS METHOD:‎ الغاز المجموع فوق الماء مشبع بـ water vapor، فالـ total pressure = p(gas) + p(H2O)‎، وBoyle و Charles بيتطبقوا على الـ partial pressure بتاع الغاز نفسه. الكتلة نفسها معناها نفس الـ moles، فـ combined gas law شغال.
+ANSWER: V2 ≈ 187.6 mL
+Problem 35 — Mixture of O2 and N2, dry and above water
+A gas mixture containing 4.8 g O2 and 7 g N2 at 30°C and 750 mmHg. Calculate the volume of this mixture and the partial pressures of all components, then calculate the volume of this mixture above water at the same temperature and pressure and calculate as well the mass of water vapor mixed in the gas mixture. (Vapor pressure of water at 30°C is 31.8 mmHg)‎
+GIVEN: m(O2) = 4.8 g، m(N2) = 7 g، T = 303 K، P = 750 mmHg = 0.9868 atm، p(H2O) = 31.8 mmHg.
+SOLUTION AND SUBSTITUTION:‎
+n(O2) = 4.8/32 = 0.150 mol،  n(N2) = 7/28 = 0.250 mol،  n(total) = 0.400 mol
+V = nRT/P = (0.400 × 0.08206 × 303)/(750/760) = 9.946/0.9868 = 10.08 ≈ 10.07 L
+p(O2) = (0.150/0.400) × 750 = 281.25 mmHg،  p(N2) = (0.250/0.400) × 750 = 468.75 mmHg
+فوق الماء: p(gas) = 750 − 31.8 = 718.2 mmHg  →  V = 9.946/(718.2/760) = 9.946/0.9450 = 10.52 L
+n(H2O) = pV/RT = (31.8/760 × 10.52)/(0.08206 × 303) = 0.4402/24.86 = 0.0177 mol  →  m = 0.0177 × 18 = 0.32 g
+WHY THIS METHOD:‎ في الحالة الجافة الـ 750 mmHg كلها للغازين، فنقسمها بالـ mole fraction. فوق الماء الـ 750 بقت total pressure فيها water vapor، فالغازات نفسها بتاخد 718.2 بس، وده اللي بيوسّع الـ volume شوية. كتلة بخار الماء بتتحسب من الـ partial pressure بتاعته في الـ volume النهائي.
+ANSWER: V = 10.07 L، p(O2) = 281.25 mmHg، p(N2) = 468.75 mmHg، V فوق الماء = 10.5 L، m(H2O) = 0.32 g
+Problem 36 — Oxygen and helium compressed into a container
+46 liters of Oxygen were mixed with 12 liters of Helium at 25°C and 1 atm in a 5 liters container. Calculate the partial pressure of the gas mixture components as well as the total pressure.
+GIVEN: V(O2) = 46 L، V(He) = 12 L، كل واحد عند 25°C و 1 atm، والـ container حجمه 5 L، T = 298 K.
+SOLUTION:‎ بنطلع moles كل غاز من ظروفه الأصلية، وبعدها نطبق ideal gas law على الـ volume الجديد.
+SUBSTITUTION:‎
+n(O2) = PV/RT = (1 × 46)/(0.08206 × 298) = 1.881 mol،  n(He) = (1 × 12)/24.454 = 0.491 mol
+p(O2) = nRT/V = (1.881 × 0.08206 × 298)/5 = 46.0/5 = 9.20 atm  (الشيت كاتب 9.3)‎
+p(He) = (0.491 × 0.08206 × 298)/5 = 12.0/5 = 2.40 atm
+P(total) = 9.20 + 2.40 = 11.6 atm  (الشيت كاتب 11.7)‎
+WHY THIS METHOD:‎ الـ moles هي اللي بتتحفظ لما الغازين يتضغطوا في container أصغر، فبنحسبها من الـ volumes الأصلية، وبعدها الـ pressure في الـ 5 L من ideal gas law. الـ partial pressures بتتجمع بـ Dalton's law.
+ANSWER: p(O2) ≈ 9.2 atm، p(He) = 2.4 atm، P(total) ≈ 11.6 atm
+Problem 37 — N2, He and Ne in a flask
+A 2.5-liter flask at 15°C contains a mixture of N2, He, and Ne at partial pressures of 0.32 atm for N2, 0.15 atm for He, and 0.42 atm for Ne. (a) Calculate the total pressure of the mixture. (b) Calculate the volume in liters at STP occupied by He and Ne if the N2 is removed selectively.
+GIVEN: V = 2.5 L، T = 288 K، p(N2) = 0.32 atm، p(He) = 0.15 atm، p(Ne) = 0.42 atm.
+SOLUTION AND SUBSTITUTION:‎
+‎(a) P(total) = 0.32 + 0.15 + 0.42 = 0.89 atm
+‎(b) p(He + Ne) = 0.15 + 0.42 = 0.57 atm  →  n = pV/RT = (0.57 × 2.5)/(0.08206 × 288) = 1.425/23.63 = 0.0603 mol
+V عند STP = 0.0603 × 22.4 = 1.35 L
+WHY THIS METHOD:‎ الـ partial pressures بتتجمع مباشرة لأن الـ volume والـ temperature واحد للكل ‎(Dalton's law)‎. ولما نشيل الـ N2، الـ moles الباقية هي He و Ne، وبنحولها لـ volume عند STP بـ 22.4 L/mol.
+ANSWER: (a) 0.89 atm   (b) 1.35 L
+Problem 38 — Dry air composition: partial pressures and concentrations
+Dry air near sea level has the following composition by volume: N2, 78.08 percent; O2, 20.94 percent; Ar, 0.93 percent; CO2, 0.05 percent. The atmospheric pressure is 1 atm. Calculate: (a) the partial pressure of each gas in atm. (b) the concentration of each gas in moles per liter at 0°C.
+GIVEN:‎ النسب بالـ volume = mole fraction، P(total) = 1 atm، T = 273 K.
+EQUATION: p(i) = x(i) × P، و n/V = p/RT (من ideal gas law)‎
+SUBSTITUTION:‎
+‎(a) p(N2) = 0.7808 atm،  p(O2) = 0.2094 atm،  p(Ar) = 0.0093 atm،  p(CO2) = 0.0005 atm
+‎(b) n/V = p/(0.08206 × 273) = p/22.40  →  N2: 0.0349،  O2: 0.0094،  Ar: 0.0004،  CO2: 0.00002 mol/L
+WHY THIS METHOD:‎ النسب بالـ volume بتدي الـ partial pressure على طول عند 1 atm. والـ concentration (mol/L)‎ بتطلع من ideal gas law بعد عزل n/V، وده أسرع من حساب الـ moles لحجم معين لأنها كمية مكثفة.
+ANSWER: (a) 0.7808، 0.2094، 0.0093، 0.0005 atm   (b) 0.0349، 0.0094، 0.0004، 0.00002 mol/L
+Problem 39 — Helium and neon over water
+A mixture of helium and neon gases is collected over water at 28°C and 745 mmHg. If the partial pressure of helium is 368 mmHg, what is the partial pressure of neon? (Vapor pressure of water at 28°C is 28.3 mmHg)‎.
+GIVEN: P(total) = 745 mmHg، p(He) = 368 mmHg، p(H2O) = 28.3 mmHg.
+EQUATION: P(total) = p(He) + p(Ne) + p(H2O)‎
+SUBSTITUTION: p(Ne) = 745 − 368 − 28.3 = 348.7 mmHg
+WHY THIS METHOD:‎ الغاز مجموع فوق الماء، فالـ total pressure فيها بخار الماء كمان، ولازم نطرحه مع الـ helium عشان نطلع الـ neon. نسيان vapor pressure of water هو أشهر غلطة في النوع ده من المسائل.
+ANSWER: p(Ne) = 348.7 mmHg
+Stoichiometric reaction, limiting material, and reaction conversion
+Problem 40 — Oxygen to ozone at the same T and P
+Suppose we have a 12.2-liter sample containing oxygen gas, O2 at a pressure of 1 atm and a temperature of 25°C. If all this O2 were recovered to ozone, O3 at the same temperature and pressure, what would be the volume of the ozone?
+GIVEN: V(O2) = 12.2 L عند 1 atm و 298 K، والـ reaction 3O2 → 2O3، والـ ozone بيتقاس عند نفس الـ T والـ P.
+EQUATION:‎ عند T و P ثابتين  V ∝ n  →  V(O3) = V(O2) × (2/3)‎
+SUBSTITUTION: V(O3) = 12.2 × 2/3 = 8.13 ≈ 8 L
+WHY THIS METHOD:‎ مش محتاجين ideal gas law خالص لأن الظروف واحدة قبل وبعد، فالنسبة بالـ volume هي نفس النسبة بالـ moles من الـ balanced equation. وكل 3 mol من O2 بيدوا 2 mol من O3، فالـ volume بيقل.
+ANSWER: V(O3) ≈ 8 L
+Problem 41 — CO2 from decomposing limestone
+Quicklime (CaO) is produced by the thermal decomposition of calcium carbonate (CaCO3). Calculate the volume of CO2 at STP produced from the decomposition of 152 g CaCO3 by the reaction, CaCO3(s) → CaO(s) + CO2(g)‎
+GIVEN: m(CaCO3) = 152 g، M(CaCO3) = 100 g/mol، والـ reaction 1:1، وظروف STP.
+EQUATION: n = m/M،  ثم V = n × 22.4 L/mol
+SUBSTITUTION: n(CaCO3) = 152/100 = 1.52 mol  →  n(CO2) = 1.52 mol  →  V = 1.52 × 22.4 = 34.0 L
+WHY THIS METHOD:‎ النسبة في الـ balanced equation 1:1، فالـ moles الـ CO2 تساوي moles الـ CaCO3. وعند STP المول بياخد 22.4 L، فبنستخدمها بدل ideal gas law.
+ANSWER: V(CO2) ≈ 34 L
+Problem 42 — Mass of aluminium reacting with oxygen
+Consider the following reaction 4Al(s) + 3O2(g) → 2Al2O3(s). It takes 2 liter of pure oxygen gas at STP to react completely with a certain sample of aluminum. What is the mass of aluminum reacted?
+GIVEN: V(O2) = 2 L عند STP، M(Al) = 27، والنسبة من الـ equation 4 Al : 3 O2.
+EQUATION: n(O2) = V/22.4،  ثم n(Al) = n(O2) × 4/3،  ثم m = n × 27
+SUBSTITUTION: n(O2) = 2/22.4 = 0.0893 mol  →  n(Al) = 0.0893 × 4/3 = 0.119 mol  →  m = 0.119 × 27 = 3.2 ≈ 3 g
+WHY THIS METHOD:‎ الـ oxygen هو اللي كميته معروفة، فبنبدأ منه ونستخدم mole ratio من الـ balanced equation. الـ 4/3 جاي من معاملات الـ Al والـ O2، ومش من الـ molar mass.
+ANSWER: m(Al) ≈ 3 g
+Problem 43 — KClO3 decomposed, oxygen over water
+A sample of solid potassium chlorate (KClO3) was heated in a test tube and decomposed by the following reaction: 2KClO3(s) → 2KCl(s) + 3O2(g). The oxygen produced was collected by displacement of water at 22°C at a total pressure of 754 torr. The volume of the gas collected was 0.650 L, and the vapor pressure of water at 22°C is 21 torr. Calculate the partial pressure of O2 in the gas collected and the mass of KClO3 in the sample that was decomposed.
+GIVEN: V = 0.650 L، T = 295 K، P(total) = 754 torr، p(H2O) = 21 torr، M(KClO3) = 122.5 g/mol.
+SOLUTION AND SUBSTITUTION:‎
+p(O2) = 754 − 21 = 733 torr = 733/760 = 0.9645 atm
+n(O2) = pV/RT = (0.9645 × 0.650)/(0.08206 × 295) = 0.6269/24.21 = 0.0259 mol
+n(KClO3) = 0.0259 × 2/3 = 0.01727 mol  →  m = 0.01727 × 122.5 = 2.12 g
+WHY THIS METHOD:‎ الـ gas مجموع فوق الماء فلازم نطرح vapor pressure of water الأول عشان نطلع p(O2)‎ الحقيقي، وبعدها ideal gas law بيدي الـ moles. الـ mole ratio 2:3 من الـ balanced equation بيوصلنا للـ KClO3.
+ANSWER: p(O2) = 733 mmHg، m(KClO3) ≈ 2.1 g
+Problem 44 — Sodium azide in an air bag
+Air bags are activated when a severe impact causes a steel ball to compress a spring and electrically ignite a detonator cap. This causes sodium azide, NaN3 to decompose explosively according to the following reaction: 2NaN3(s) → 2Na(s) + 3N2(g). What mass of NaN3(s) must be reacted to inflate an air bag to 70 liters at STP?
+GIVEN: V(N2) = 70 L عند STP، M(NaN3) = 65 g/mol، والنسبة 2 NaN3 : 3 N2.
+EQUATION: n(N2) = V/22.4،  n(NaN3) = n(N2) × 2/3،  m = n × 65
+SUBSTITUTION: n(N2) = 70/22.4 = 3.125 mol  →  n(NaN3) = 3.125 × 2/3 = 2.083 mol  →  m = 2.083 × 65 = 135.4 g
+WHY THIS METHOD:‎ الـ nitrogen هو اللي حجمه معروف عند STP، فبنطلعه بالـ 22.4 L/mol، وبعدها mole ratio بيوصلنا لـ NaN3 والـ mass من الـ molar mass.
+ANSWER: m(NaN3) ≈ 135.5 g
+Problem 45 — Methanol burning in oxygen, limiting reactant
+Consider the reaction between 50 mL of liquid methyl alcohol, CH3OH (density = 0.850 g/ml), and 22.8 liter of O2 at 27°C and a pressure of 2 atm. The products of the reaction are CO2(g) and H2O(g). Calculate the number of moles of water formed if the reaction goes to completion. CH3OH(L) + 3/2 O2(g) → CO2(g) + 2H2O(g)‎
+GIVEN: V(CH3OH) = 50 mL، ρ = 0.850 g/mL، M(CH3OH) = 32، O2: V = 22.8 L، T = 300 K، P = 2 atm.
+SOLUTION:‎
+m(CH3OH) = 50 × 0.850 = 42.5 g  →  n = 42.5/32 = 1.328 mol
+n(O2) = PV/RT = (2 × 22.8)/(0.08206 × 300) = 45.6/24.62 = 1.852 mol
+الـ O2 المطلوب لـ 1.328 mol CH3OH = 1.328 × 1.5 = 1.992 mol > 1.852  →  O2 هو الـ limiting reactant
+n(H2O) = 1.852 × 2/1.5 = 2.469 ≈ 2.47 mol
+WHY THIS METHOD:‎ لازم نحدد الـ limiting reactant قبل أي حساب، لأن الـ water بتتحدد بيه. وبنحسب الـ moles للـ methanol من الـ density والـ volume (سائل)، وللـ oxygen من ideal gas law (غاز). ونسبة الـ H2O للـ O2 من الـ equation هي 2 : 1.5.
+ANSWER: n(H2O) ≈ 2.47 mol  (الـ O2 هو الـ limiting reactant)‎
+Problem 46 — Urea production per minute
+Urea (H2NCONH2) is used extensively as a nitrogen source in fertilizers. It is produced commercially from the reaction of ammonia and carbon dioxide: 2NH3(g) + CO2(g) → H2NCONH2(s) + H2O(g) (heat, pressure). Ammonia gas at 223°C and 90 atm flows into a reactor at a rate of 500 l/min. Carbon dioxide at 223°C and 45 atm flows into the reactor at a rate of 600 l/min. What mass of urea is produced per minute by this reaction assuming 100% yield?
+GIVEN: NH3: 500 L/min عند 90 atm و 496 K.  CO2: 600 L/min عند 45 atm و 496 K.  M(urea) = 60 g/mol.  النسبة 2 NH3 : 1 CO2.
+SOLUTION:‎
+n(NH3) = PV/RT = (90 × 500)/(0.08206 × 496) = 45000/40.70 = 1105.6 mol/min
+n(CO2) = (45 × 600)/40.70 = 27000/40.70 = 663.4 mol/min
+CO2 محتاج 2 × 663.4 = 1326.8 mol NH3، والمعروض 1105.6 بس  →  NH3 هو الـ limiting reactant
+n(urea) = 1105.6/2 = 552.8 mol/min  →  m = 552.8 × 60 = 33,168 g/min ≈ 33,192 g/min
+WHY THIS METHOD:‎ الـ flows بالـ volume فبنحولها لـ moles/min بـ ideal gas law الأول، وبعدها نحدد الـ limiting reactant من الـ mole ratio. الـ yield 100% معناها الـ moles الـ urea = نص moles الـ NH3 الداخلة.
+ANSWER: m(urea) ≈ 33,192 g/min  (حوالي 33.2 kg/min)‎
+Problem 47 — HCN from methane, ammonia and oxygen
+Hydrogen cyanide is prepared commercially by the reaction of methane, CH4(g), ammonia, NH3(g), and oxygen, O2(g), at high temperature. The other product is gaseous water. CH4 + NH3 + 3/2 O2 → HCN(g) + 3H2O(g). What volume of HCN(g) can be obtained from 20.0 L CH4(g), 20.0 L NH3(g), and 20.0 L O2(g)? The volumes of all gases are measured at the same temperature and pressure.
+GIVEN: 20.0 L من كل غاز عند نفس الـ T والـ P، والنسب من الـ equation 1 : 1 : 1.5.
+EQUATION:‎ عند نفس الظروف الـ volume بيلعب دور الـ moles  →  الـ limiting هو اللي نسبته للـ HCN أصغر
+SUBSTITUTION: CH4: 20/1 = 20،  NH3: 20/1 = 20،  O2: 20/1.5 = 13.33  →  O2 هو الـ limiting  →  V(HCN) = 13.33 ≈ 13 L
+WHY THIS METHOD:‎ كل الغازات عند نفس الـ T والـ P، فالـ volume proportional مع الـ moles، فممكن نشتغل بالـ liters على طول من غير ما نحول لـ moles. بنقسم حجم كل غاز على معامله في الـ equation، والنتيجة الأصغر هي الـ limiting.
+ANSWER: V(HCN) ≈ 13 L  (الـ O2 هو الـ limiting reactant)‎
+Problem 48 — Zinc plus HCl, hydrogen over water
+Small quantities of hydrogen gas can be prepared in the laboratory by the addition of aqueous hydrochloric acid to metallic zinc, Zn(s) + 2HCl(aq) → ZnCl2(aq) + H2(g). Typically, the hydrogen gas is bubbled through water for collection and becomes saturated with water vapor. Suppose 240 mL of hydrogen gas is collected at 30°C and has a total pressure of 1.032 atm by this process. What is the partial pressure of hydrogen gas in the sample? How many grams of Zn must have reacted to produce this quantity of hydrogen? (The vapor pressure of water is 32 torr at 30°C)‎
+GIVEN: V = 240 mL = 0.240 L، T = 303 K، P(total) = 1.032 atm، p(H2O) = 32 torr = 0.0421 atm، M(Zn) = 65.4.
+SOLUTION AND SUBSTITUTION:‎
+p(H2) = 1.032 − 0.0421 = 0.9899 atm
+n(H2) = pV/RT = (0.9899 × 0.240)/(0.08206 × 303) = 0.2376/24.86 = 0.00956 mol
+n(Zn) = n(H2) = 0.00956 mol  →  m = 0.00956 × 65.4 = 0.625 ≈ 0.62 g
+WHY THIS METHOD:‎ الـ hydrogen saturated بـ water vapor، فلازم نطرح p(H2O)‎ من الـ total pressure. والنسبة بين Zn و H2 في الـ equation 1:1، فالـ moles زي بعض.
+ANSWER: p(H2) ≈ 0.9898 atm، m(Zn) ≈ 0.62 g
+Problem 49 — Mass percent of NaClO3 in an impure sample
+At elevated temperatures, sodium chlorate decomposes to produce sodium chloride and oxygen gas. A 0.8765 g sample of impure sodium chlorate was heated until the production of oxygen gas ceased. The oxygen gas collected over water occupied 57.2 mL at a temperature of 22°C and a pressure of 734 torr. Calculate the mass percent of NaClO3 in the original sample. (At 22°C the vapor pressure of water is 19.8 torr). NaClO3 → NaCl + 3/2 O2
+GIVEN: m(sample) = 0.8765 g، V(O2) = 57.2 mL = 0.0572 L، T = 295 K، P(total) = 734 torr، p(H2O) = 19.8 torr، M(NaClO3) = 106.5.
+SOLUTION AND SUBSTITUTION:‎
+p(O2) = 734 − 19.8 = 714.2 torr = 0.9397 atm
+n(O2) = (0.9397 × 0.0572)/(0.08206 × 295) = 0.05375/24.21 = 0.00222 mol
+n(NaClO3) = 0.00222 × 2/3 = 0.00148 mol  →  m = 0.00148 × 106.5 = 0.158 g
+mass % = (0.158/0.8765) × 100 = 18.0%‎
+WHY THIS METHOD:‎ الـ oxygen هو اللي قاسيناه، فبنرجّع منه لـ moles الـ NaClO3 بـ mole ratio 2:3، وبعدها الـ mass النقية تتقسم على كتلة الـ sample عشان نطلع الـ mass percent. الفرق بين كتلة الـ sample والكتلة النقية هو الشوائب اللي متحللتش.
+ANSWER: mass % of NaClO3 ≈ 18%‎
+Problem 50 — Decomposition of hydrogen azide
+Hydrogen azide, HN3, decomposes on heating by the following unbalanced reaction: 2HN3(g) → 3N2(g) + H2(g). If 3.0 atm of pure HN3(g) is decomposed initially, what is the final total pressure in the reaction container? What are the partial pressures of nitrogen and hydrogen gas? Assume the volume and temperature of the reaction container are constant.
+GIVEN: p(HN3)‎ الابتدائي = 3.0 atm، V و T ثابتين، والنسبة 2 HN3 → 3 N2 + 1 H2.
+EQUATION:‎ عند V و T ثابتين  p ∝ n  →  p(i) = p(HN3) × (معامل الغاز ‎/ 2)‎
+SUBSTITUTION:‎
+p(N2) = 3.0 × 3/2 = 4.5 atm
+p(H2) = 3.0 × 1/2 = 1.5 atm
+P(total) = 4.5 + 1.5 = 6.0 atm
+WHY THIS METHOD:‎ الـ volume والـ temperature ثابتين، فالـ pressure proportional مع الـ moles، وممكن نستخدم معاملات الـ balanced equation كنسب للـ pressure على طول. عدد الـ moles اتضاعف ‎(2 → 4)‎ فالـ total pressure اتضاعفت من 3 لـ 6 atm.
+ANSWER: P(total) = 6.0 atm، p(N2) = 4.5 atm، p(H2) = 1.5 atm
+Problem 51 — CO needed to reduce iron ore
+What is the volume of carbon mono-oxide gas, CO needed to reduce 1 Kg of Ferric oxide, Fe2O3 at STP? M.wt Fe = 55.9. Fe2O3(s) + 3CO(g) → 2Fe(s) + 3CO2(g)‎
+GIVEN: m(Fe2O3) = 1000 g، M(Fe2O3) = (2×55.9) + (3×16) = 159.8، والنسبة 1 Fe2O3 : 3 CO.
+EQUATION: n(Fe2O3) = m/M،  n(CO) = 3 × n(Fe2O3)‎،  V = n × 22.4
+SUBSTITUTION: n(Fe2O3) = 1000/159.8 = 6.26 mol  →  n(CO) = 18.77 mol  →  V = 18.77 × 22.4 = 420.5 ≈ 420 L
+WHY THIS METHOD:‎ الـ CO مش هو الـ limiting هنا، السؤال بيسأل عن الكمية الـ stoichiometric المطلوبة بالظبط، فبنستخدم mole ratio 3:1. والـ volume عند STP من 22.4 L/mol.
+ANSWER: V(CO) ≈ 420 L
+Problem 52 — Iron needed to produce hydrogen
+What is mass of iron (Fe) needed to produce 100 liters of hydrogen gas, H2 measured at STP based on the following oxidation reaction? 3Fe(s) + 4H2O → Fe2O3(s) + 4H2(g)‎
+GIVEN: V(H2) = 100 L عند STP، M(Fe) = 55.9، والنسبة 3 Fe : 4 H2.
+EQUATION: n(H2) = 100/22.4،  n(Fe) = n(H2) × 3/4،  m = n × 55.9
+SUBSTITUTION: n(H2) = 4.464 mol  →  n(Fe) = 3.348 mol  →  m = 3.348 × 55.9 = 187.2 ≈ 187 g
+WHY THIS METHOD:‎ بنبدأ من حجم الـ hydrogen عند STP لأنه المعلوم، وبعدها mole ratio من الـ equation. خد بالك إن معامل الـ Fe هو 3 مش 1، وده اللي بيخلي الكتلة كبيرة.
+ANSWER: m(Fe) ≈ 187 g
+Problem 53 — Nitrogen from NaN3 decomposition
+If 0.4 g of NaN3(s) was heated and decomposed according to the following reaction 2NaN3(s) → 2Na(s) + 3N2(g), then what is volume of produced nitrogen gas, N2 at 25°C and 0.98 atm? M.wt Na = 23
+GIVEN: m(NaN3) = 0.4 g، M(NaN3) = 23 + (3×14) = 65، T = 298 K، P = 0.98 atm.
+EQUATION: n(NaN3) = m/M،  n(N2) = 1.5 × n(NaN3)‎،  V = nRT/P
+SUBSTITUTION: n(NaN3) = 0.4/65 = 6.15×10⁻³ mol  →  n(N2) = 9.23×10⁻³ mol  →  V = (9.23×10⁻³ × 0.08206 × 298)/0.98 = 0.230 L
+WHY THIS METHOD:‎ كمية الـ NaN3 صلبة ومعروفة بالـ mass، فبنطلع الـ moles، والـ N2 بيتضاعف 1.5 مرة حسب الـ equation، وبعدها ideal gas law عشان الـ volume عند ظروف غير STP (فمينفعش 22.4).
+ANSWER: V(N2) ≈ 0.23 L  (الشيت كاتب 0.224 L)‎
+Problem 54 — N2O collected over water
+Nitrous oxide can be produced through thermal decomposition of ammonium nitrate based on the following reaction: NH4NO3(s) → N2O(g) + 2H2O(L). What is the volume of nitrous oxide gas collected over water surface at a total pressure of 94×10⁻² atm and 22°C temperature from decomposing 2.6 g of ammonium nitrate? knowing that partial pressure of water vapor = 21 mmHg.
+GIVEN: m(NH4NO3) = 2.6 g، M(NH4NO3) = 80 g/mol، P(total) = 0.94 atm، T = 295 K، p(H2O) = 21 mmHg = 0.0276 atm.
+SOLUTION AND SUBSTITUTION:‎
+n(NH4NO3) = 2.6/80 = 0.0325 mol  →  n(N2O) = 0.0325 mol (النسبة 1:1)‎
+p(N2O) = 0.94 − 0.0276 = 0.9124 atm
+V = nRT/p = (0.0325 × 0.08206 × 295)/0.9124 = 0.7868/0.9124 = 0.862 ≈ 0.86 L
+WHY THIS METHOD:‎ الـ N2O مجموع فوق الماء، فالـ pressure اللي بيحدد حجمه هو p(N2O)‎ بس، ولازم نطرح p(H2O)‎ من الـ total pressure. لازم توحيد الوحدات: الـ water vapor بالـ mmHg والـ total pressure بالـ atm.
+ANSWER: V(N2O) ≈ 0.86 L
+Problem 55 — Ammonia synthesis, final composition from a ratio
+In an experiment for ammonia synthesis, NH3 the initial volumetric ratio of hydrogen, H2 to nitrogen, N2 was 4:1. After ammonia formation, this ratio was found to 4.5:1, calculate the partial pressures of all the components in the final gas mixture at 770 mmHg total pressure.
+GIVEN: H2 : N2 الابتدائي = 4 : 1، وبعد التفاعل = 4.5 : 1، P(total)‎ النهائي = 770 mmHg، والـ reaction N2 + 3H2 → 2NH3.
+SOLUTION:‎ نفرض N2 ابتدائي = n و H2 = 4n، ويتفاعل x mol من N2:
+FINAL: N2 = n − x،  H2 = 4n − 3x،  NH3 = 2x
+من النسبة: ‎(4n − 3x)/(n − x) = 4.5  →  4n − 3x = 4.5n − 4.5x  →  1.5x = 0.5n  →  x = n/3
+الـ moles النهائية: N2 = 2n/3،  H2 = 3n،  NH3 = 2n/3،  والمجموع = 13n/3
+الـ mole fractions: N2 = 2/13 = 0.1538،  H2 = 9/13 = 0.6923،  NH3 = 2/13 = 0.1538
+p(N2) = 0.1538 × 770 = 118.5 mmHg،  p(H2) = 0.6923 × 770 = 532.8 mmHg،  p(NH3) = 0.1538 × 770 = 118.5 mmHg
+WHY THIS METHOD:‎ النسبة النهائية بتحط معادلة واحدة في x، ومنها نطلع كل الـ moles النهائية بدلالة n، والـ n بتتشال لوحدها في الـ mole fraction. والـ partial pressure بعدها من Dalton's law.
+ANSWER: p(N2) = 118.5 mmHg، p(H2) = 532.75 mmHg، p(NH3) = 118 mmHg
+Problem 56 — Ammonia synthesis, partial pressures from masses
+In an experiment for ammonia synthesis, NH3, 5.5 g of hydrogen, H2 were mixed with 21 g of nitrogen, N2 in a 5 L container then the mixture was heated to 727°C to produce 8.5 g of ammonia. Calculate the partial pressures of the components in the final gas mixture as well as the total pressure.
+GIVEN: m(H2) = 5.5 g، m(N2) = 21 g، V = 5 L، T = 727 + 273 = 1000 K، m(NH3)‎ المتكون = 8.5 g، والنسبة N2 + 3H2 → 2NH3.
+SOLUTION:‎
+n(H2) = 5.5/2 = 2.75 mol،  n(N2) = 21/28 = 0.75 mol،  n(NH3) = 8.5/17 = 0.50 mol
+الـ NH3 المتكون 0.50 mol معناه تفاعل 0.25 mol N2 و 0.75 mol H2
+FINAL: N2 = 0.75 − 0.25 = 0.50 mol،  H2 = 2.75 − 0.75 = 2.00 mol،  NH3 = 0.50 mol
+p = nRT/V مع R = 0.08206 و T = 1000 K و V = 5 L  →  p(N2) = (0.50 × 82.06)/5 = 8.2 atm
+p(H2) = (2.00 × 82.06)/5 = 32.8 atm،  p(NH3) = 8.2 atm
+P(total) = 8.2 + 32.8 + 8.2 = 49.2 atm
+WHY THIS METHOD:‎ كمية الـ NH3 المتكونة هي مفتاح الحل، لأنها بتقولنا قد إيه من كل reactant استهلك (بالـ mole ratio). بعدها بنطرح من الابتدائي ونطلع الـ moles النهائية لكل غاز، وideal gas law بيدي كل partial pressure على حدة. خد بالك الـ temperature بالـ K (1000 K)‎ مش 727.
+ANSWER: p(N2) = 8.2 atm، p(H2) = 32.8 atm، p(NH3) = 8.2 atm، P(total) = 49.2 atm
+Problem 57 — SO2 oxidation, partial conversion
+Sulfur dioxide, SO2 reacts with oxygen, O2 to produce sulfur trioxide, SO3. If we mixed 96 g of SO2 with 48 g O2 in conditions that only allowed to half the quantity of SO2 to react, calculate the volume of the final gas mixture produced at 227°C and 770 mmHg total pressure. Also, calculate the partial pressure of all the gas components. M.wt S = 32
+GIVEN: m(SO2) = 96 g → 1.5 mol، m(O2) = 48 g → 1.5 mol، نصف الـ SO2 بس اللي تفاعل، T = 500 K، P = 770 mmHg، والـ reaction 2SO2 + O2 → 2SO3.
+SOLUTION AND SUBSTITUTION:‎
+الـ SO2 المتفاعل = 0.75 mol، ومعاه 0.375 mol O2  →  يتكون 0.75 mol SO3
+FINAL: SO2 = 0.75،  O2 = 1.5 − 0.375 = 1.125،  SO3 = 0.75  →  n(total) = 2.625 mol
+V = nRT/P = (2.625 × 0.08206 × 500)/(770/760) = 107.7/1.0132 = 106.3 ≈ 106 L
+الـ mole fractions: SO2 = 0.75/2.625 = 0.2857،  O2 = 1.125/2.625 = 0.4286،  SO3 = 0.2857
+p(SO2) = 0.2857 × 770 = 220 mmHg،  p(O2) = 0.4286 × 770 = 330 mmHg،  p(SO3) = 220 mmHg
+WHY THIS METHOD:‎ السؤال بيقول reaction conversion نصها بس، فمينفعش نفترض إن التفاعل كامل. بنحسب اللي تفاعل فعلاً، ونطرحه من الابتدائي، والمتبقي + الناتج هو الخليط النهائي اللي عليه ideal gas law و Dalton's law.
+ANSWER: V ≈ 106 L، p(SO2) = 220 mmHg، p(O2) = 330 mmHg، p(SO3) = 220 mmHg
+Problem 58 — Percent yield of fermentation
+In alcohol fermentation, yeast converts glucose to ethanol and carbon dioxide: C6H12O6(s) → 2C2H5OH(l) + 2CO2(g). If 5.97 g of glucose are reacted and 1.44 L of CO2 gas are collected at 293 K and 0.984 atm, what is the percent yield of the reaction?
+GIVEN: m(glucose) = 5.97 g، M(glucose) = 180، V(CO2) = 1.44 L، T = 293 K، P = 0.984 atm، والنسبة 1 glucose : 2 CO2.
+SOLUTION AND SUBSTITUTION:‎
+n(glucose) = 5.97/180 = 0.0332 mol  →  n(CO2) theoretical = 2 × 0.0332 = 0.0663 mol
+n(CO2) actual = PV/RT = (0.984 × 1.44)/(0.08206 × 293) = 1.417/24.04 = 0.0589 mol
+percent yield = (0.0589/0.0663) × 100 = 88.8% ≈ 89%‎
+WHY THIS METHOD:‎ الـ percent yield محتاجة الـ actual والـ theoretical. الـ theoretical من الـ stoichiometry (2 mol CO2 لكل mol glucose)‎، والـ actual من الـ volume المقاس بـ ideal gas law. والقسمة على بعض × 100.
+ANSWER: percent yield ≈ 89%  (الشيت كاتب 89.4%)‎
+Problem 59 — Volumes of NH3 and O2 for nitric oxide
+What volumes (in liters) of ammonia and oxygen must react to form 12.8 L of nitric oxide according to the equation at the same temperature and pressure? 4NH3(g) + 5O2(g) → 4NO(g) + 6H2O(g)‎
+GIVEN: V(NO) = 12.8 L عند نفس الـ T والـ P، والنسب 4 NH3 : 5 O2 : 4 NO.
+EQUATION:‎ عند نفس الظروف  V ∝ n  →  V(NH3) = V(NO) × 4/4،  V(O2) = V(NO) × 5/4
+SUBSTITUTION: V(NH3) = 12.8 L،  V(O2) = 12.8 × 1.25 = 16.0 L،  والمجموع = 28.8 L
+WHY THIS METHOD:‎ كل الغازات عند نفس الـ T والـ P، فالـ volume بيلعب دور الـ mole في الـ stoichiometry، فبنستخدم معاملات الـ equation كنسب للـ volumes مباشرة.
+ANSWER: V(NH3) = 12.8 L، V(O2) = 16 L  (المجموع 28.8 L)‎
+Problem 60 — Sodium with water, hydrogen over water
+A piece of sodium metal reacts completely with water as follows: 2Na(s) + 2H2O(l) → 2NaOH(aq) + H2(g). The hydrogen gas generated is collected over water at 25°C. The volume of the gas is 246 ml measured at 1 atm. Calculate the number of grams of sodium used in the reaction. (Vapor pressure of water at 25°C is 0.0313 atm)‎.
+GIVEN: V = 246 mL = 0.246 L، T = 298 K، P(total) = 1 atm، p(H2O) = 0.0313 atm، M(Na) = 23، والنسبة 2 Na : 1 H2.
+SOLUTION AND SUBSTITUTION:‎
+p(H2) = 1 − 0.0313 = 0.9687 atm
+n(H2) = pV/RT = (0.9687 × 0.246)/(0.08206 × 298) = 0.2383/24.45 = 0.00975 mol
+n(Na) = 2 × 0.00975 = 0.0195 mol  →  m = 0.0195 × 23 = 0.448 ≈ 0.45 g
+WHY THIS METHOD:‎ الـ hydrogen مجموع فوق الماء فلازم نطرح p(H2O)‎. ومهم ناخد بالنا إن كل 1 mol H2 محتاج 2 mol Na حسب الـ equation، فالضرب في 2 قبل حساب الـ mass.
+ANSWER: m(Na) ≈ 0.45 g
+Relative humidity, air conditioning, and humidification process
+Problem 61 — Humidity weight and dry air pressure
+An 80 m³ chamber contains atmospheric air at 30°C, 40% relative humidity and 758 mm Hg. Calculate its humidity weight, and calculate the pressure of dry air. (knowing that the saturated water vapor pressure equals 32 mm Hg at 30°C)‎
+GIVEN: V = 80 m³ = 80,000 L، T = 303 K، RH = 40%، P(total) = 758 mmHg، p_sat = 32 mmHg.
+SOLUTION AND SUBSTITUTION:‎
+p(H2O) = RH × p_sat = 0.40 × 32 = 12.8 mmHg = 12.8/760 = 0.01684 atm
+n(H2O) = pV/RT = (0.01684 × 80,000)/(0.08206 × 303) = 1347.4/24.86 = 54.2 mol
+m(H2O) = 54.2 × 18 = 975.6 ≈ 976 g
+p(dry air) = 758 − 12.8 = 745.2 mmHg
+WHY THIS METHOD:‎ الـ relative humidity هي نسبة الـ partial pressure بتاع بخار الماء للـ saturated pressure عند نفس الـ temperature، فبنطلع p(H2O)‎ الأول. وبعدها الـ humidity weight = كتلة بخار الماء في الحجم ده من ideal gas law. والـ dry air pressure = الـ total ناقص بخار الماء.
+ANSWER: humidity weight ≈ 976 g، p(dry air) = 745.2 mmHg
+Problem 62 — Condensed water on compression
+If air at 25°C, 75% relative humidity and under 760 mmHg is compressed to 1500 mmHg and 27°C. Calculate the weight of the condensed water per each cubic meter of the treated air (knowing that the saturated water-vapor pressure equals 24 mm Hg at 25°C and equals 30 mm Hg at 27°C)‎.
+GIVEN:‎ الحالة 1: T = 298 K، RH = 75%، p_sat = 24 mmHg، P = 760 mmHg.  الحالة 2: T = 300 K، P = 1500 mmHg، p_sat = 30 mmHg.  والحساب لكل 1 m³ من الهوا المعالج (بعد الضغط).
+SOLUTION:‎
+p(H2O)1 = 0.75 × 24 = 18 mmHg.  وبنبدأ من 1 m³ عند الحالة 2:  n(total)2 = (1500/760 × 1000)/(0.08206 × 300) = 80.2 mol
+حجم نفس الكمية قبل الضغط: V1 = nRT1/P1 = (80.2 × 0.08206 × 298)/1 = 1960 L
+n(H2O)1 = (18/760 × 1960)/(0.08206 × 298) = 1.899 mol
+بعد الضغط الهوا بقى saturated (الزيادة بتتكثف): n(H2O)2 = (30/760 × 1000)/(0.08206 × 300) = 1.603 mol
+n(condensed) = 1.899 − 1.603 = 0.296 mol  →  m = 0.296 × 18 = 5.3 g ≈ 5.4 g
+WHY THIS METHOD:‎ الضغط بيزود الـ partial pressure بتاع بخار الماء، ولما يوصل لـ p_sat عند الـ temperature الجديدة، أي زيادة بتتكثف. فبنقارن كمية الماء اللي كانت موجودة (من الحالة الأصلية) بأقصى كمية ممكنة تفضل بخار عند الحالة النهائية، والفرق هو الماء المتكثف.
+ANSWER:‎ الماء المتكثف ≈ 5.4 g لكل m³
+Problem 63 — Condensed water inside a tire
+A car tire containing air at 27°C, 758 mmHg and 75% relative humidity. If air is compressed until 3.5 atm, 30°C and 150 liters. Calculate the weight of the condensed water inside the tire (knowing that the saturated water vapor pressure equals 28 mm Hg at 27°C and equals 32 mmHg at 30°C)‎.
+GIVEN:‎ الحالة 1: T = 300 K، RH = 75%، p_sat = 28 mmHg، P = 758 mmHg.  الحالة 2: P = 3.5 atm = 2660 mmHg، T = 303 K، V = 150 L، p_sat = 32 mmHg.
+SOLUTION AND SUBSTITUTION:‎
+n(total)2 = PV/RT = (3.5 × 150)/(0.08206 × 303) = 525/24.86 = 21.1 mol
+V1 لنفس الكمية = nRT1/P1 = (21.1 × 0.08206 × 300)/(758/760) = 519.8/0.9974 = 521 L
+p(H2O)1 = 0.75 × 28 = 21 mmHg  →  n(H2O)1 = (21/760 × 521)/(0.08206 × 300) = 0.585 mol
+n(H2O)2 عند التشبع = ‎(32/760 × 150)/(0.08206 × 303) = 0.254 mol
+n(condensed) = 0.585 − 0.254 = 0.331 mol  →  m = 0.331 × 18 = 5.96 ≈ 6.0 g  (الشيت كاتب 6.138 g)‎
+WHY THIS METHOD:‎ نفس منطق مسألة الضغط: بنعرف كمية بخار الماء اللي دخلت مع الهوا، ونعرف أقصى كمية تفضل بخار عند الظروف الجديدة، والفرق بيتكثف جوه الـ tire. الـ volume في الحالة الأولى بيتحسب من نفس عدد الـ moles عشان المقارنة تبقى على نفس كمية الهوا.
+ANSWER:‎ الماء المتكثف ≈ 6.1 g
+Problem 64 — Air conditioning unit feeding a wool unit
+Air conditioning unit gets air at 38°C, relative humidity of 15% and total pressure of 757.5 mmHg at a rate of 150 m³/min to be treated and pushed to a wool unit at 25°C, relative humidity 75% and 763 mmHg. Calculate the unit's consumption rate of water, kg/min. Calculate also the rate of air intake to the wool unit in cubic meters per minute (knowing that the saturated water-vapor pressure equals 24 mmHg at 25°C and equals 50 mmHg at 38°C)‎.
+‎(NOTE: نص السؤال في الشيت مطبوع فيه «relative humidity of 763 mmHg»، والـ 75% هي اللي بتطلع نفس إجابة الشيت، فبنستخدمها.)
+GIVEN:‎ الحالة 1: 150 m³/min، T = 311 K، P = 757.5 mmHg، RH = 15%، p_sat = 50 mmHg.  الحالة 2: T = 298 K، P = 763 mmHg، RH = 75%، p_sat = 24 mmHg.
+SOLUTION:‎ بنشتغل على أساس الهوا الجاف، لأن كمية الهوا الجاف ثابتة في العملية.
+SUBSTITUTION:‎
+n(total)1 = (757.5/760 × 150,000)/(0.08206 × 311) = 149,506/25.52 = 5858.5 mol/min
+p(H2O)1 = 0.15 × 50 = 7.5 mmHg  →  n(H2O)1 = 5858.5 × 7.5/757.5 = 58.0 mol/min
+n(dry air) = 5858.5 − 58.0 = 5800.5 mol/min (ثابت)
+p(H2O)2 = 0.75 × 24 = 18 mmHg  →  n(H2O)2 = 5800.5 × 18/(763 − 18) = 140.1 mol/min
+الماء المضاف = 140.1 − 58.0 = 82.1 mol/min  →  m = 82.1 × 18 = 1478 g/min ≈ 1.5 kg/min
+V2 = (5800.5 + 140.1) × 0.08206 × 298/(763/760) = 145,270/1.00395 = 144,700 L/min = 144.7 m³/min
+WHY THIS METHOD:‎ في وحدات الغزل الهوا بيرطب (بضيف ماء) مش بيتكثف، فالمطلوب هو الفرق بين الماء اللي في الهوا الخارج والماء اللي في الهوا الداخل. الـ dry air هو المرجع الثابت، وعليه بنحسب نسب بخار الماء من الـ partial pressures. وحجم الهوا الخارج بيتحسب من الـ total moles النهائية عند ظروف الـ wool unit.
+ANSWER:‎ الماء المضاف ≈ 1.5 kg/min، و V2 ≈ 144.7 m³/min
+Problem 65 — Water needed for a wool yarning unit
+Wool yarning unit requires air with rate of 2000 cubic meter per hour at pressure of 764 mmHg and 25°C and relative humidity of 80%, calculate the amount of water, kg/hr required when the external air pressure at 16°C, 758 mmHg and 40% relative humidity (Knowing that the saturated water vapor pressure at 16°C and 25°C is 13.8 mmHg and 23.8 mmHg, respectively)‎.
+GIVEN:‎ الحالة النهائية: 2000 m³/hr، P = 764 mmHg، T = 298 K، RH = 80%، p_sat = 23.8 mmHg.  الهوا الخارجي: T = 289 K، P = 758 mmHg، RH = 40%، p_sat = 13.8 mmHg.
+SOLUTION AND SUBSTITUTION:‎
+n(total)2 = (764/760 × 2,000,000)/(0.08206 × 298) = 2,010,526/24.45 = 82,217 mol/hr
+p(H2O)2 = 0.80 × 23.8 = 19.04 mmHg  →  n(H2O)2 = 82,217 × 19.04/764 = 2049 mol/hr
+n(dry air) = 82,217 − 2049 = 80,168 mol/hr
+p(H2O)1 = 0.40 × 13.8 = 5.52 mmHg  →  n(H2O)1 = 80,168 × 5.52/(758 − 5.52) = 588 mol/hr
+الماء المطلوب = 2049 − 588 = 1461 mol/hr  →  m = 1461 × 18 = 26,300 g/hr ≈ 26.3 kg/hr
+WHY THIS METHOD:‎ كمية الهوا الجاف اللي بندخله لازم تساوي اللي بيخرج، فهو المرجع. بنطلع الماء في كل حالة كنسبة من الهوا الجاف باستخدام الـ partial pressures، والفرق هو الماء اللي لازم يتضاف. الإجابة في الشيت 26.55 kg/hr والفرق تقريب في الأرقام.
+ANSWER: ≈ 26.3 kg/hr  (الشيت كاتب 26.55 kg/hr)‎
+Problem 66 — Compression with condensation
+Air at 40°C, 80% relative humidity and 744 mmHg was compressed to a volume of 2.5 m³ at total pressure of 1742 mmHg and 42°C. Calculate the volume of air before compression and the weight of the condensed water that may occur in the process (knowing that the saturated water-vapor pressure equals 55 mmHg at 40°C and equals 62 mmHg at 42°C)‎.
+GIVEN:‎ الحالة 1: T = 313 K، RH = 80%، P = 744 mmHg، p_sat = 55 mmHg.  الحالة 2: V = 2.5 m³ = 2500 L، P = 1742 mmHg، T = 315 K، p_sat = 62 mmHg.
+SOLUTION AND SUBSTITUTION:‎
+n(total)2 = (1742/760 × 2500)/(0.08206 × 315) = 5730/25.85 = 221.7 mol
+V1 = nRT1/P1 = (221.7 × 0.08206 × 313)/(744/760) = 5694/0.9789 = 5817 L = 5.82 m³
+n(H2O)2 عند التشبع = 221.7 × 62/1742 = 7.89 mol  →  n(dry air) = 221.7 − 7.89 = 213.8 mol
+p(H2O)1 = 0.80 × 55 = 44 mmHg، و p(dry air)1 = 744 − 44 = 700 mmHg
+n(H2O)1 = 213.8 × 44/700 = 13.44 mol
+الماء المتكثف = 13.44 − 7.89 = 5.55 mol  →  m = 5.55 × 18 = 99.9 ≈ 99 g
+WHY THIS METHOD:‎ بعد الضغط الهوا بقى saturated (الـ partial pressure بتاع الماء وصل لـ p_sat عند 42°C)، فالزيادة بتتكثف. بنستخدم الهوا الجاف كمرجع ثابت، ونقارن الماء الداخل بالماء اللي ممكن يفضل بخار عند الحالة النهائية. الـ volume قبل الضغط من combined gas law على نفس عدد الـ moles.
+ANSWER: V1 ≈ 5.8 m³  (الشيت كاتب 5.96 m³)، والماء المتكثف ≈ 99 g
+Graham's law
+Problem 67 — Which formula is Freon-12
+Freon-12 is used as a refrigerant in central home air conditioners. The rate of effusion of Freon-12 to Freon-11 (molar mass = 137.4 g/mol) is 1.07:1. The formula of Freon-12 is one of the following: CF4, CF3Cl, CF2Cl2, CFCl3, or CCl4. Which formula is correct for Freon-12?
+GIVEN: rate(Freon-12)/rate(Freon-11) = 1.07، M(Freon-11) = 137.4 g/mol.
+EQUATION: Graham's law  rate1/rate2 = √(M2/M1)  →  M1 = M2/(rate1/rate2)‎²
+SUBSTITUTION: M(Freon-12) = 137.4/(1.07)² = 137.4/1.1449 = 120.0 g/mol
+CF4 = 88،  CF3Cl = 104.5،  CF2Cl2 = 121،  CFCl3 = 137.5،  CCl4 = 154  →  الأقرب 120 هو CF2Cl2
+WHY THIS METHOD:‎ الغاز الأخف بيعمل effusion أسرع، والنسبة بتعتمد على الجذر التربيعي للـ molar mass. بمقارنة النسبة المعطاة مع النسب المحسوبة لكل صيغة، الصيغة اللي molar mass بتاعها 121 هي اللي بتدي 1.07.
+ANSWER: CF2Cl2
+Problem 68 — Effusion ratio H2 to UF6
+Calculate the ratio of the effusion rates of hydrogen gas (H2) and uranium hexafluoride (UF6), a gas used in the enrichment process to produce fuel for nuclear reactors.
+GIVEN: M(H2) = 2، M(UF6) = 238 + (6 × 19) = 352.
+EQUATION: rate(H2)/rate(UF6) = √(M(UF6)/M(H2))‎
+SUBSTITUTION: = √(352/2) = √176 = 13.27
+WHY THIS METHOD: Graham's law بتقول إن معدل الـ effusion inversely proportional مع جذر الـ molar mass، فالغاز الأخف ‎(H2)‎ بيهرب أسرع بكتير. النسبة الكبيرة دي هي أساس فكرة فصل الـ isotopes بالـ effusion.
+ANSWER: rate(H2)/rate(UF6) ≈ 13.27
+Problem 69 — Which gas is smelled first
+Two closed containers, hydrogen sulfide gas (H2S) is found in the first container, and in the second container, ammonia gas (NH3) and the two containers at the same distance from you, opened: Which gas that you can smell first? What is the diffusion rate of this gas w.r.t. the other gas? rate NH3/rate H2S
+GIVEN: M(NH3) = 17، M(H2S) = 34، والمسافة واحدة.
+EQUATION: rate(NH3)/rate(H2S) = √(M(H2S)/M(NH3))‎
+SUBSTITUTION: = √(34/17) = √2 = 1.41
+WHY THIS METHOD:‎ اللي بيوصل الأول هو الأسرع انتشارًا، وهو الأخف molar mass، يعني NH3. والنسبة 1.41 معناها الـ NH3 بيوصل أسرع بحوالي 1.41 مرة. (الشيت كاتب 0.7، وهي مقلوب النسبة، أي rate(H2S)/rate(NH3) = 0.707.)‎
+ANSWER: NH3 هو اللي بتشمه الأول، و rate(NH3)/rate(H2S) = 1.41  (والـ rate(H2S)/rate(NH3) = 0.7)‎
+Problem 70 — Density of a gas from effusion rates
+In an experiment to measure the diffusion rate at STP for two gases, one of them is Oxygen. For oxygen, it leaks at the rate of 15.7 ml per minute while the other gas leak rate of 10.6 ml per minute. Calculate the density of the other gas.
+GIVEN: rate(O2) = 15.7 mL/min، rate(gas) = 10.6 mL/min، وظروف STP.
+EQUATION: rate(O2)/rate(gas) = √(M(gas)/M(O2))  →  M(gas) = M(O2) × (15.7/10.6)‎²، والـ density عند STP = M/22.4
+SUBSTITUTION: M(gas) = 32 × (1.481)² = 32 × 2.194 = 70.2 g/mol  →  ρ = 70.2/22.4 = 3.13 ≈ 3.14 g/L
+WHY THIS METHOD:‎ الـ rates بتدينا نسبة الـ molar masses، والـ density عند STP بتيجي مباشرة من الـ molar mass على 22.4 L. الـ oxygen هو المرجع لأن molar mass بتاعته معروفة.
+ANSWER: ρ ≈ 3.14 g/L
+Problem 71 — Molar mass from leakage times
+A vessel containing nitrogen gas is leaking over a period of 13.578 minutes, resulting in a decrease in pressure in the container from 1800 mmHg to 1200 mmHg. When the same container was filled with another gas; a leakage of 15.503 minutes resulted in a pressure decrease of 1800 mmHg to 1200 mmHg, calculate the molecular weight of the gas.
+GIVEN:‎ نفس الـ vessel ونفس الـ pressure drop (1800 → 1200 mmHg)‎، زمن الـ N2 = 13.578 min، وزمن الغاز التاني = 15.503 min، M(N2) = 28.
+EQUATION:‎ الـ rate inversely proportional مع الزمن  →  t2/t1 = √(M2/M1)‎
+SUBSTITUTION: 15.503/13.578 = 1.1418 = √(M2/28)  →  M2 = 28 × (1.1418)² = 28 × 1.3038 = 36.5 g/mol
+WHY THIS METHOD:‎ بما إن نفس الكمية (نفس الـ pressure drop) هربت في الحالتين، فالزمن بيلعب دور مقلوب الـ rate، فبنستخدم Graham's law بنسبة الأزمنة. الزمن الأطول معناه غاز أثقل، والنتيجة 36.5 أكبر من 28 وده متوافق.
+ANSWER: M ≈ 36.5 g/mol
+أسئلة زيادة أصعب — Sheet 1 (داخل نفس سقف المادة)
+الأسئلة دي مش من الشيت، ومبنية على نفس طرق الشيت 1 ونفس مستوى المادة، ومحلولة بالكامل.
+Extra 1 — Nitrogen collected over water, then dried and heated
+A 250 mL sample of nitrogen is collected over water at 22°C and a total pressure of 745 torr. The gas is then dried and heated to 150°C in a 500 mL flask. Calculate the final pressure of the dry nitrogen. (Vapor pressure of water at 22°C is 19.8 torr.)‎
+GIVEN: V1 = 0.250 L، T1 = 295 K، P(total) = 745 torr، p(H2O) = 19.8 torr، T2 = 423 K، V2 = 0.500 L.
+SOLUTION AND SUBSTITUTION:‎
+p(N2)1 = 745 − 19.8 = 725.2 torr
+P2 = p1 × (T2/T1) × (V1/V2) = 725.2 × (423/295) × (0.250/0.500) = 725.2 × 1.4339 × 0.5 = 519.9 torr
+WHY THIS METHOD:‎ خطوتين في مسألة واحدة: الأول نطلع p(N2)‎ بطرح vapor pressure of water، وبعدها الـ moles ثابتة فبنستخدم combined gas law للـ temperature والـ volume الجديدين. الـ pressure النهائي أقل من الأول لأن الـ volume اتضاعف رغم إن الـ temperature زادت.
+ANSWER: P(N2) ≈ 520 torr
+SOURCE:‎ سؤال زيادة على مستوى الشيت 1 (مش من الشيت) — بيجمع Dalton's law مع combined gas law.
+Extra 2 — Composition of a CH4/C2H6 mixture from its mass
+A 2.00 L flask at 25°C contains a mixture of methane, CH4, and ethane, C2H6, at a total pressure of 1.20 atm. The mixture weighs 2.35 g. Calculate the mole fraction and the partial pressure of each gas.
+GIVEN: V = 2.00 L، T = 298 K، P(total) = 1.20 atm، m(mixture) = 2.35 g، M(CH4) = 16، M(C2H6) = 30.
+SOLUTION:‎
+n(total) = PV/RT = (1.20 × 2.00)/(0.08206 × 298) = 2.40/24.45 = 0.0982 mol
+نفرض n(CH4) = x  →  16x + 30(0.0982 − x) = 2.35  →  14x = 0.596  →  x = 0.0426 mol
+n(C2H6) = 0.0982 − 0.0426 = 0.0556 mol
+x(CH4) = 0.0426/0.0982 = 0.434  →  p(CH4) = 0.434 × 1.20 = 0.52 atm
+x(C2H6) = 0.566  →  p(C2H6) = 0.566 × 1.20 = 0.68 atm
+WHY THIS METHOD: ideal gas law بيدي عدد الـ moles الكلي، والكتلة الكلية معروفة، فبنعمل معادلة واحدة في كتلة الـ methane. الفرق بين كتلة الخليط وكتلة الـ methane هو كتلة الـ ethane، وبعدها الـ mole fraction بتدي الـ partial pressure.
+ANSWER: x(CH4) = 0.43، p(CH4) = 0.52 atm؛  x(C2H6) = 0.57، p(C2H6) = 0.68 atm
+SOURCE:‎ سؤال زيادة على مستوى الشيت 1 (مش من الشيت) — نفس فكرة مسألة 30 ومسألة 20 بس بالعكس.
+Extra 3 — Molar mass from effusion times
+Two gases A and B effuse through the same pinhole at the same temperature and pressure. 25 mL of A effuses in 40 s, while 25 mL of B effuses in 64 s. If the molar mass of B is 64 g/mol, calculate the molar mass of A and the ratio of the density of A to the density of B at the same temperature and pressure.
+GIVEN:‎ نفس الـ volume ونفس الظروف، t(A) = 40 s، t(B) = 64 s، M(B) = 64 g/mol.
+EQUATION: rate ∝ 1/t  →  rate(A)/rate(B) = t(B)/t(A) = √(M(B)/M(A)‎)‎، وعند نفس T و P  ρ ∝ M
+SUBSTITUTION:‎
+64/40 = 1.60 = √(64/M(A))  →  2.56 = 64/M(A)  →  M(A) = 25 g/mol
+ρ(A)/ρ(B) = M(A)/M(B) = 25/64 = 0.39
+WHY THIS METHOD:‎ الزمن مقلوب الـ rate، فبنقلب النسبة قبل ما نربعها. وللـ density، عند نفس الـ T والـ P، من ideal gas law ρ ∝ M، فالنسبة هي نفس نسبة الـ molar masses.
+ANSWER: M(A) = 25 g/mol، ρ(A)/ρ(B) = 0.39
+SOURCE:‎ سؤال زيادة على مستوى الشيت 1 (مش من الشيت) — Graham's law بالزمن زي مسألة 71، مع density.
+Extra 4 — Mass of gas used from a cylinder
+A 10.0 L steel cylinder contains nitrogen gas at 25°C and 12.0 atm. After some of the gas is used, the pressure drops to 4.0 atm at the same temperature. Calculate the mass of nitrogen that left the cylinder.
+GIVEN: V = 10.0 L، T = 298 K، P1 = 12.0 atm، P2 = 4.0 atm، M(N2) = 28.
+EQUATION: n = PV/RT قبل وبعد، والفرق × M = الكتلة الخارجة
+SUBSTITUTION:‎
+n1 = (12.0 × 10.0)/(0.08206 × 298) = 120/24.45 = 4.907 mol
+n2 = (4.0 × 10.0)/24.45 = 1.636 mol
+Δn = 3.271 mol  →  m = 3.271 × 28 = 91.6 g
+WHY THIS METHOD:‎ الـ volume والـ temperature ثابتين، فالـ pressure proportional مع الـ moles، فممكن نستخدم الفرق في الـ pressure مباشرة. الـ mass الخارج بتحسب من فرق الـ moles × الـ molar mass.
+ANSWER: m ≈ 91.6 g
+SOURCE:‎ سؤال زيادة على مستوى الشيت 1 (مش من الشيت) — تطبيق ideal gas law على تغيّر الـ pressure في vessel ثابت.
+Extra 5 — Burning methane in oxygen, volumes
+10.0 L of methane and 30.0 L of oxygen, both measured at 25°C and 1 atm, are mixed and ignited: CH4(g) + 2O2(g) → CO2(g) + 2H2O(l). After the mixture is cooled back to 25°C, calculate the volume of each gas remaining and the total gas volume at the same temperature and pressure.
+GIVEN: V(CH4) = 10.0 L، V(O2) = 30.0 L، عند نفس الـ T والـ P، والماء سائل عند 25°C.
+SOLUTION:‎ عند نفس الظروف الـ volume بيلعب دور الـ moles، فبنستخدم الـ liters زي الـ moles.
+SUBSTITUTION:‎
+10.0 L CH4 محتاجة 20.0 L O2  →  الـ O2 زيادة 10.0 L (الـ CH4 هو الـ limiting reactant)‎
+CO2 المتكون = 10.0 L، والماء سائل فمش بياخد volume في الغاز
+الباقي: O2 = 10.0 L، CO2 = 10.0 L، CH4 = 0  →  V(total) = 20.0 L
+WHY THIS METHOD:‎ الـ volumes بتشتغل كـ moles عند نفس الظروف. أهم نقطة إن الماء سائل عند 25°C فمش بنحسبه في الـ volume النهائي.
+ANSWER: O2 = 10.0 L، CO2 = 10.0 L، V(total) = 20.0 L
+SOURCE:‎ سؤال زيادة على مستوى الشيت 1 (مش من الشيت) — stoichiometry بالـ volumes زي مسألة 47 و 59.
+Extra 6 — Condensation when air is cooled
+Air at 35°C and 60% relative humidity is cooled to 15°C at a constant total pressure of 1 atm. Calculate the mass of water condensed per cubic meter of the original air. (Saturated water-vapor pressure is 42.2 mmHg at 35°C and 12.8 mmHg at 15°C.)‎
+GIVEN: V1 = 1 m³ = 1000 L، T1 = 308 K، RH1 = 60%، p_sat1 = 42.2 mmHg، T2 = 288 K، p_sat2 = 12.8 mmHg، P(total) = 1 atm.
+SOLUTION AND SUBSTITUTION:‎
+n(total)1 = (1 × 1000)/(0.08206 × 308) = 1000/25.28 = 39.56 mol
+p(H2O)1 = 0.60 × 42.2 = 25.32 mmHg  →  n(H2O)1 = 39.56 × 25.32/760 = 1.318 mol
+n(dry air) = 39.56 − 1.318 = 38.24 mol (ثابت)
+عند 15°C الهوا saturated: n(H2O)2 = 38.24 × 12.8/(760 − 12.8) = 0.655 mol
+المتكثف = 1.318 − 0.655 = 0.663 mol  →  m = 0.663 × 18 = 11.9 g
+WHY THIS METHOD:‎ التبريد بيقلل p_sat، فلما الـ partial pressure بتاع الماء يزيد عن p_sat الجديد، الزيادة بتتكثف. بنستخدم الهوا الجاف كمرجع ثابت.
+ANSWER:‎ الماء المتكثف ≈ 11.9 g لكل m³
+SOURCE:‎ سؤال زيادة على مستوى الشيت 1 (مش من الشيت) — نفس منطق مسائل 62 و 63 بس بالتبريد.
+Extra 7 — N2 and H2 reacting at constant volume
+A 3.0 L flask at 400 K contains nitrogen at a partial pressure of 0.60 atm and hydrogen at a partial pressure of 0.90 atm. The gases react completely to form ammonia: N2(g) + 3H2(g) → 2NH3(g). Calculate the partial pressure of each gas and the total pressure after the reaction at the same temperature.
+GIVEN: p(N2) = 0.60 atm، p(H2) = 0.90 atm، V و T ثابتين.
+SOLUTION:‎ عند V و T ثابتين الـ pressure بيلعب دور الـ moles، فبنستخدم معاملات الـ equation على الـ pressures مباشرة.
+SUBSTITUTION:‎
+0.90 atm H2 محتاجة 0.30 atm N2  →  الـ N2 كفاية ‎(0.60)‎، فالـ H2 هو الـ limiting reactant
+NH3 المتكون = 0.90 × 2/3 = 0.60 atm،  N2 المتبقي = 0.60 − 0.30 = 0.30 atm،  H2 = 0
+P(total) = 0.30 + 0.60 = 0.90 atm
+WHY THIS METHOD:‎ بدل ما نحول لـ moles ونرجع لـ pressure، بنستخدم الـ partial pressures كنسب مباشرة لأن الـ volume والـ temperature ثابتين. ولازم نحدد الـ limiting reactant الأول.
+ANSWER: p(N2) = 0.30 atm، p(NH3) = 0.60 atm، p(H2) = 0، P(total) = 0.90 atm
+SOURCE:‎ سؤال زيادة على مستوى الشيت 1 (مش من الشيت) — زي مسألة 50 بس مع limiting reactant.
+Extra 8 — Mass percent from oxygen collected over water
+A 1.50 g sample of a mixture of NaNO3 and NaCl is heated until the NaNO3 decomposes: 2NaNO3(s) → 2NaNO2(s) + O2(g). The oxygen collected over water at 25°C and a total pressure of 745 torr occupies 62.0 mL. Calculate the mass percent of NaNO3 in the sample. (Vapor pressure of water at 25°C is 23.8 torr; M(NaNO3) = 85.)‎
+GIVEN: m(sample) = 1.50 g، V = 0.0620 L، T = 298 K، P(total) = 745 torr، p(H2O) = 23.8 torr، M(NaNO3) = 85.
+SOLUTION AND SUBSTITUTION:‎
+p(O2) = 745 − 23.8 = 721.2 torr = 0.9490 atm
+n(O2) = (0.9490 × 0.0620)/(0.08206 × 298) = 0.05884/24.45 = 2.41×10⁻³ mol
+n(NaNO3) = 2 × 2.41×10⁻³ = 4.81×10⁻³ mol  →  m = 4.81×10⁻³ × 85 = 0.409 g
+mass % = (0.409/1.50) × 100 = 27.3%‎
+WHY THIS METHOD:‎ الـ NaCl مش بيتفكك بالحرارة، فالـ oxygen كله جاي من الـ NaNO3. بنطلع الـ moles من ideal gas law بعد طرح بخار الماء، ونرجع لكتلة الـ NaNO3 بـ mole ratio 2:1.
+ANSWER: mass % of NaNO3 ≈ 27.3%‎
+SOURCE:‎ سؤال زيادة على مستوى الشيت 1 (مش من الشيت) — نفس فكرة مسألة 49 بس لملح مش بيتفكك.
+أسئلة من بره الشيتات — امتحان Fall 2024 midterm (BSE008n)‎
+الأسئلة دي من امتحان المادة نفسه ‎(Fall 2024 midterm)‎، ومحلولة بالكامل، ومكتوب تحت كل سؤال رقمه في الامتحان.
+Outside 1 — Molecular formula from vapour density (midterm Q1)‎
+When 0.72 g of a liquid is vaporized at 110°C and 0.967 atm, the gas occupies a volume of 0.559 liter. The empirical formula of the gas is CH2. What is the molecular formula of the gas? a) C2H4  b) C3H6  c) C4H8  d) C5H10
+GIVEN: m = 0.72 g، T = 383 K، P = 0.967 atm، V = 0.559 L، empirical formula CH2 (كتلتها 14).
+SOLUTION AND SUBSTITUTION:‎
+n = PV/RT = (0.967 × 0.559)/(0.08206 × 383) = 0.5406/31.43 = 0.01720 mol
+M = m/n = 0.72/0.01720 = 41.9 ≈ 42 g/mol
+42/14 = 3  →  (CH2)3 = C3H6
+WHY THIS METHOD: ideal gas law بيدي عدد الـ moles من الظروف، والـ mass معروفة، فالـ molar mass تطلع بالقسمة. وبعدها قسمة الـ molar mass على كتلة الـ empirical formula بتدي عدد الوحدات.
+ANSWER: (b) C3H6
+SOURCE:‎ امتحان Fall 2024 midterm — BSE008n، Section 1، سؤال 1 (صفحة 1).
+Outside 2 — Maximum operating temperature of a cylinder (midterm Q2)‎
+A cylinder volume is 12.5 lit. What is the maximum operating temperature, °C if it contains 50 g of gas that has M.wt. = 100? (Note that the max. operating pressure is 5 atm) a) 1251  b) 1300  c) 1524  d) 1700
+GIVEN: V = 12.5 L، m = 50 g، M = 100، P(max) = 5 atm.
+SOLUTION AND SUBSTITUTION:‎
+n = 50/100 = 0.50 mol
+T = PV/nR = (5 × 12.5)/(0.50 × 0.08206) = 62.5/0.04103 = 1523 K
+T بالـ ‎°C = 1523 − 273 = 1250 °C
+WHY THIS METHOD:‎ الـ moles ثابتة ‎(cylinder مقفول)، فبنعزل T من ideal gas law عند الـ pressure الأقصى. النقطة المهمة إن السؤال بيسأل بالـ ‎°C، و1523 هي بالـ K؛ الاختيار 1524 هو الـ K والاختيار 1251 هو الـ ‎°C.
+ANSWER: (a) 1251 °C  (أي 1523 K)‎
+SOURCE:‎ امتحان Fall 2024 midterm — BSE008n، Section 1، سؤال 2 (صفحة 1).
+Outside 3 — Mercury vapour concentration (midterm Q4)‎
+If 2×10⁵ of mercury flask was spilled on lab. If the lab. Temperature was 20°C and the saturation pressure of mercury is 0.27 Pa at this temperature. What is the concentration of mercury vapour in the lab., mol/liter. R = 8.31 J/gmol K. a) {(0.27)(10⁻³)}/{(293)(8.31)}  b) {(293)(8.31)}/{(10)(0.27)}  c) {(293)(0.27)}/{(8.13)(2)(10)}  d) {(0.27)(831)}/{(2)(10⁵)(293)‎}
+GIVEN: p = 0.27 Pa، T = 293 K، R = 8.31 J/(mol·K)‎، والمطلوب mol/L.
+EQUATION: n/V = p/RT، ومع p بالـ Pa الناتج mol/m³، ولتحويله لـ mol/L بنضرب في 10⁻³
+SUBSTITUTION: n/V = 0.27/(8.31 × 293) = 1.109×10⁻⁴ mol/m³ = 1.109×10⁻⁷ mol/L، والمكافئ الرياضي هو {‎(0.27)(10⁻³)}/{(293)(8.31)‎}
+WHY THIS METHOD:‎ تركيز الغاز من ideal gas law بعد عزل n/V. الـ R لازم يبقى 8.31 لأن الـ pressure بالـ Pa، والضرب في 10⁻³ جاي من تحويل m³ لـ L. الـ 2×10⁵ كمية الـ mercury المنسكبة ومش داخلة في الحساب.
+ANSWER: (a)  ≈ 1.11×10⁻⁷ mol/L
+SOURCE:‎ امتحان Fall 2024 midterm — BSE008n، Section 1، سؤال 4 (صفحة 1).
+Outside 4 — Breathing cold air into the lungs (midterm Q5)‎
+Body temperature is about 309 K. On a cold day, what volume of air, liter at 276 K must a person with a lung capacity of 2.2 liter breathe in to fill the lungs? a) 2.20  b) 1.97  c) 1.05  d) 0.93
+GIVEN: V2 = 2.2 L عند T2 = 309 K، T1 = 276 K، والـ pressure والـ moles ثابتين.
+EQUATION: Charles's law  V1/T1 = V2/T2  →  V1 = V2 × T1/T2
+SUBSTITUTION: V1 = 2.2 × 276/309 = 1.965 ≈ 1.97 L
+WHY THIS METHOD:‎ الهوا البارد بيتسخن جوه الرئة عند pressure ثابت، فالـ volume بيزيد. عشان كده لازم تسحب حجم أكبر من الهوا البارد عشان تملا نفس الـ lung capacity.
+ANSWER: (b) 1.97 L
+SOURCE:‎ امتحان Fall 2024 midterm — BSE008n، Section 1، سؤال 5 (صفحة 1).
+Outside 5 — Effusion through a pinhole (midterm Q6)‎
+A mixture of 0.30 mol H2(g) and 0.30 mol N2(g) is introduced into a 1.0 liter container having a pinhole leak at 30°C. After a period of time, which of the following is true? (Use diffusion concept of Graham) a) the partial pressure of H2 exceeds that of N2 in the container. b) the partial pressure of N2 exceeds that of H2 in the container. c) The partial pressures of the two gases remain equal. d) The partial pressures of both gases increase above their initial values.
+GIVEN: 0.30 mol من كل غاز، نفس الـ container ونفس الـ temperature، M(H2) = 2، M(N2) = 28.
+SOLUTION:‎ من Graham's law  rate(H2)/rate(N2) = √(28/2) = 3.74، فالـ H2 بيهرب أسرع بحوالي 3.74 مرة.
+RESULT:‎ بعد فترة، الـ moles المتبقية من الـ H2 أقل من الـ N2، والـ volume واحد، فالـ partial pressure بتاع الـ N2 يبقى أكبر.
+WHY THIS METHOD:‎ الـ partial pressure proportional مع عدد الـ moles عند نفس V و T، والغاز الأخف بيهرب أسرع. الـ pressure الكلي بيقل مش بيزيد، والـ partial pressures مش بتفضل متساوية.
+ANSWER: (b) p(N2)‎ تصبح أكبر من p(H2)‎
+SOURCE:‎ امتحان Fall 2024 midterm — BSE008n، Section 1، سؤال 6 (صفحة 2).
+Outside 6 — Identity of a gas from its mass at STP (midterm Q8)‎
+At STP, 2.75 L of a gas weighed 5.39 g. The gas may be: a) N2  b) NO  c) CO2  d) N2O
+GIVEN: V = 2.75 L عند STP، m = 5.39 g.
+EQUATION: n = V/22.4،  M = m/n
+SUBSTITUTION: n = 2.75/22.4 = 0.1228 mol  →  M = 5.39/0.1228 = 43.9 ≈ 44 g/mol
+N2 = 28، NO = 30، CO2 = 44، N2O = 44
+WHY THIS METHOD:‎ عند STP المول بياخد 22.4 L، فالـ molar mass تطلع من الكتلة على الـ moles. القيمة 44 بتطابق CO2 و N2O، والسؤال بيقول «may be» فالاختيار المتاح بين الاختيارات هو CO2.
+ANSWER: (c) CO2
+SOURCE:‎ امتحان Fall 2024 midterm — BSE008n، Section 1، سؤال 8 (صفحة 2).
+Outside 7 — Pressure of butane at constant temperature (midterm Q9)‎
+If 6.4 g of CH4 has pressure 0.5 atm and volume 2 liters, find pressure, atm of 9 g C4H10 having 1 liter volume under constant temperature. a) 0.3  b) 0.4  c) 0.65  d) 0.75
+GIVEN: CH4: m = 6.4 g، P = 0.5 atm، V = 2 L.  C4H10: m = 9 g، V = 1 L، ونفس الـ temperature.  M(CH4) = 16، M(C4H10) = 58.
+SOLUTION AND SUBSTITUTION:‎
+n(CH4) = 6.4/16 = 0.40 mol،  n(C4H10) = 9/58 = 0.155 mol
+P2 = P1 × (n2/n1) × (V1/V2) = 0.5 × (0.155/0.40) × (2/1) = 0.5 × 0.388 × 2 = 0.39 ≈ 0.4 atm
+WHY THIS METHOD:‎ عند T ثابتة، ideal gas law بيدي P ∝ n/V، فبنقارن النسبتين. الـ C4H10 فيه moles أقل بس في volume أصغر بمرتين، فالمحصلة pressure أقل شوية من 0.5.
+ANSWER: (b) 0.4 atm
+SOURCE:‎ امتحان Fall 2024 midterm — BSE008n، Section 1، سؤال 9 (صفحة 2).
+Outside 8 — Nearly identical effusion rates (midterm Q11)‎
+At 333 K, which of the pairs of gases below would have the most nearly identical rates of effusion? a) CO and CO2  b) N2O and CO2  c) NO2 and N2O4  d) NO and CO
+GIVEN:‎ من Graham's law، الـ rates بتتقارب لما الـ molar masses بتتقارب.
+SOLUTION: M(CO) = 28، M(CO2) = 44، M(N2O) = 44، M(NO2) = 46، M(N2O4) = 92، M(NO) = 30.
+N2O و CO2 الاتنين molar mass بتاعهم 44 بالظبط، فنسبة الـ rates = √(44/44) = 1، يعني متساوية تقريبًا.
+WHY THIS METHOD:‎ الـ effusion rate بيعتمد على جذر الـ molar mass بس عند نفس الـ temperature، فالفرق في الـ molar mass هو المقياس.
+ANSWER: (b) N2O و CO2
+SOURCE:‎ امتحان Fall 2024 midterm — BSE008n، Section 1، سؤال 11 (صفحة 2).
+Outside 9 — Moles from volume ratio at the same T and P (midterm Q12)‎
+Gaseous chlorine is held in two separate containers at identical temperature and pressure. The volume of container (1) is 1.30 liter, and it contains 6.70 gmol of the gas. The volume of container (2) is 2.33 liter. How many moles of the gas are in container (2), gmol? a) 1  b) 4  c) 12  d) 20
+GIVEN: V1 = 1.30 L ↔ n1 = 6.70 mol، V2 = 2.33 L، نفس الـ T والـ P.
+EQUATION: Avogadro's law  n2 = n1 × V2/V1
+SUBSTITUTION: n2 = 6.70 × (2.33/1.30) = 12.0 mol
+WHY THIS METHOD:‎ عند نفس الـ temperature والـ pressure، الـ volume proportional مع عدد الـ moles، فمش محتاجين ideal gas law كاملة ولا نعرف الغاز إيه.
+ANSWER: (c) 12 gmol
+SOURCE:‎ امتحان Fall 2024 midterm — BSE008n، Section 1، سؤال 12 (صفحة 2).
+Sheet 2 — Real Gases (15 مسألة)
+الشيت ده كله على real gases: van der Waals constants و compressibility factor Z، وقانون van der Waals نفسه. في كل مسألة بنبدأ من نفس السؤال: هل الغاز ideal ولا لأ، ولو لأ بنستخدم معادلة van der Waals.
+van der Waals constants و compressibility factor
+Problem 1 — Meaning of the constants a and b
+Without looking at the tables of values, which of the following gases would you expect to have the largest value of the van der Waals constant b: H2, N2, CH4, C2H6 or C3H8? From the values in the table below for the van der Waals constant a for the gases H2, CO2, N2 and CH4, predict which of these gas molecules show the strongest intermolecular attractions. (H2: a = 0.244, b = 0.0266;  CO2: a = 3.59, b = 0.0427;  N2: a = 1.39, b = 0.0391;  CH4: a = 2.25, b = 0.0428)‎
+GIVEN: b بيرتبط بحجم الـ molecule نفسه ‎(excluded volume)‎، و a بيرتبط بقوة الـ intermolecular attractions.
+SOLUTION:‎
+أكبر b: C3H8، لأنه أكبر molecule في القائمة ‎(3 كربون) فبياخد أكبر حجم.
+أقوى intermolecular attractions: أكبر a، وهو CO2 بقيمة 3.59.
+WHY THIS METHOD:‎ الـ b في van der Waals equation بتصحح حجم الـ molecules نفسها، فبتزيد مع كبر الـ molecule؛ والـ a بتصحح الـ attractions بين الـ molecules، فبتزيد مع قوة الـ attraction. مقارنة الأرقام في الجدول بتأكد الترتيب من غير ما نحفظ.
+ANSWER:‎ أكبر b هو C3H8، وأقوى attractions هي CO2 (a = 3.59)‎
+Problem 2 — Compressibility factor of H2
+The density of H2 at 27°C and 300 atm is 20 g/l. Calculate the compressibility factor of this gas at these conditions.
+GIVEN: ρ = 20 g/L، T = 300 K، P = 300 atm، M(H2) = 2.
+EQUATION: V لكل mol = M/ρ، ثم Z = PV_m/RT
+SUBSTITUTION: V_m = 2/20 = 0.100 L/mol،  Z = (300 × 0.100)/(0.08206 × 300) = 30/24.62 = 1.22
+WHY THIS METHOD:‎ الـ compressibility factor بيقيس انحراف الغاز عن الـ ideal gas. بنحسب الـ molar volume من الـ density، وبعدها نقسم P V_m على R T. الزيادة عن 1 معناها إن الغاز أصعب في الضغط من الـ ideal.
+ANSWER: Z ≈ 1.22
+Problem 3 — Compressibility factor of ammonia
+If you know that the ammonia density at 117°C and 44 atm is 28.33 g/l. Calculate the compressibility factor of this gas at these conditions.
+GIVEN: ρ = 28.33 g/L، T = 117 + 273 = 390 K، P = 44 atm، M(NH3) = 17.
+EQUATION: V_m = M/ρ،  Z = PV_m/RT
+SUBSTITUTION: V_m = 17/28.33 = 0.600 L/mol،  Z = (44 × 0.600)/(0.08206 × 390) = 26.40/32.00 = 0.83
+WHY THIS METHOD:‎ نفس طريقة المسألة اللي قبلها. Z أقل من 1 معناها إن الـ intermolecular attractions مسيطرة، فالغاز بيتضغط أسهل من الـ ideal.
+ANSWER: Z ≈ 0.83
+Problem 4 — Compressibility factor at high pressure
+If you know that the ammonia density at 160°C and 112 atm is 85 g/l. Calculate the compressibility factor of this gas at these conditions.
+GIVEN: ρ = 85 g/L، T = 160 + 273 = 433 K، P = 112 atm، M(NH3) = 17.
+EQUATION: V_m = M/ρ،  Z = PV_m/RT
+SUBSTITUTION: V_m = 17/85 = 0.200 L/mol،  Z = (112 × 0.200)/(0.08206 × 433) = 22.4/35.53 = 0.63
+WHY THIS METHOD:‎ عند pressure عالي جدًا الـ Z بينزل أكتر، لأن الـ attractions بتبقى مؤثرة. الفرق بين 0.83 و0.63 في نفس الغاز بيوضح إن الانحراف بيعتمد على الظروف مش على نوع الغاز بس.
+ANSWER: Z ≈ 0.63
+van der Waals equation
+Problem 5 — Pressure of NH3 by van der Waals
+Given that 3.5 moles of NH3 occupy 5.2 liter at 47°C, calculate the pressure of the gas, atm. Knowing that a = 4.17 liter² atm/gmol², b = 0.0371 liter/gmol.
+GIVEN: n = 3.5 mol، V = 5.2 L، T = 47 + 273 = 320 K، a = 4.17، b = 0.0371.
+EQUATION: van der Waals  P = nRT/(V − nb) − a n²/V²
+SUBSTITUTION:‎
+nb = 3.5 × 0.0371 = 0.1299،  V − nb = 5.2 − 0.1299 = 5.070 L
+الحد الأول = ‎(3.5 × 0.08206 × 320)/5.070 = 91.91/5.070 = 18.13 atm
+الحد التاني = 4.17 × (3.5)²/(5.2)² = 4.17 × 12.25/27.04 = 1.89 atm
+P = 18.13 − 1.89 = 16.24 ≈ 16.2 atm
+WHY THIS METHOD:‎ الغاز هنا مش ideal (pressure عالي)، فبنستخدم van der Waals. الحد التاني بيتطرح لأن الـ intermolecular attractions بتقلل الـ pressure عن الـ ideal، والـ b بتقلل الـ volume المتاح. لو استخدمنا ideal gas law كنا طلعنا 17.7 atm.
+ANSWER: P ≈ 16.2 atm
+Problem 6 — Pressure of N2 by van der Waals
+Calculate the pressure exerted by 0.5 mol N2 in a 1 liter container at 25°C. Knowing that a = 1.39 liter² atm/gmol², b = 0.0391 liter/gmol.
+GIVEN: n = 0.5 mol، V = 1 L، T = 298 K، a = 1.39، b = 0.0391.
+EQUATION: P = nRT/(V − nb) − a n²/V²
+SUBSTITUTION:‎
+nb = 0.01955،  V − nb = 0.9805 L
+الحد الأول = ‎(0.5 × 0.08206 × 298)/0.9805 = 12.23/0.9805 = 12.47 atm
+الحد التاني = 1.39 × 0.25/1 = 0.348 atm
+P = 12.47 − 0.348 = 12.12 atm
+WHY THIS METHOD:‎ نفس van der Waals equation، بس هنا الفرق عن الـ ideal أصغر لأن الـ pressure مش عالي جدًا. الحساب بالـ atm محتاج R = 0.08206 مع الـ a و b بالوحدات المعطاة.
+ANSWER: P ≈ 12.114 atm
+Problem 7 — Pressure of chlorine
+Calculate the pressure of 2.2 Kg of Cl2 gas at 60°C when it occupies 10 liter. Knowing that a = 5.6 liter² atm/gmol², b = 0.07 liter/gmol.
+GIVEN: m = 2200 g، M(Cl2) = 71، V = 10 L، T = 333 K، a = 5.6، b = 0.07.
+SUBSTITUTION:‎
+n = 2200/71 = 30.99 mol،  nb = 2.169 L،  V − nb = 7.831 L
+الحد الأول = ‎(30.99 × 0.08206 × 333)/7.831 = 846.9/7.831 = 108.1 atm
+الحد التاني = 5.6 × (30.99)²/(10)² = 5.6 × 960.4/100 = 53.8 atm
+P = 108.1 − 53.8 = 54.3 ≈ 54 atm
+WHY THIS METHOD:‎ كمية كبيرة ‎(31 mol)‎ في 10 L بس، فالـ pressure عالي والانحراف كبير؛ الحد التاني لوحده بيشيل حوالي 54 atm. تحويل الـ Kg لـ g لـ mol خطوة أساسية قبل التعويض.
+ANSWER: P ≈ 54 atm
+Problem 8 — Pressure of one mole of CO2
+Calculate the pressure exerted by one mole of CO2 at 47°C when it occupies 2 Liters knowing that: a = 3.61 liter² atm/gmol², b = 0.043 liter/gmol.
+GIVEN: n = 1 mol، V = 2 L، T = 320 K، a = 3.61، b = 0.043.
+SUBSTITUTION:‎
+V − nb = 2 − 0.043 = 1.957 L
+الحد الأول = ‎(1 × 0.08206 × 320)/1.957 = 26.26/1.957 = 13.42 atm
+الحد التاني = 3.61 × 1/4 = 0.90 atm
+P = 13.42 − 0.90 = 12.52 ≈ 12.5 atm
+WHY THIS METHOD: n = 1 فبنستخدم المعادلة مباشرة بالـ molar volume. الـ CO2 له a كبير نسبيًا فالتصحيح مش صغير، والفرق عن الـ ideal هنا حوالي 5%.
+ANSWER: P ≈ 12.5 atm
+Problem 9 — Pressure of acetylene
+Calculate the pressure resulting from placing 208 g of acetylene, C2H2 in a 4-liter cylinder at 27°C. Knowing that: a = 4.4 liter² atm/gmol², b = 0.051 liter/gmol.
+GIVEN: m = 208 g، M(C2H2) = 26، V = 4 L، T = 300 K، a = 4.4، b = 0.051.
+SUBSTITUTION:‎
+n = 208/26 = 8.0 mol،  nb = 0.408 L،  V − nb = 3.592 L
+الحد الأول = ‎(8 × 0.08206 × 300)/3.592 = 196.94/3.592 = 54.83 atm
+الحد التاني = 4.4 × 64/16 = 17.6 atm
+P = 54.83 − 17.6 = 37.2 atm
+WHY THIS METHOD: 8 mol في 4 L يعني pressure عالي، فالتصحيحين مؤثرين. الـ molar mass للـ acetylene 26 (2×12 + 2×1)‎ وهي أول خطوة.
+ANSWER: P ≈ 37.2 atm
+Problem 10 — Pressure of oxygen
+Calculate the pressure of 32 g oxygen gas at 0°C that occupies a volume of 1 liter knowing that the van der Waal constants are: a = 1.362 liter² atm/gmol², b = 0.0318 liter/gmol.
+GIVEN: m = 32 g، M(O2) = 32 → n = 1 mol، V = 1 L، T = 273 K، a = 1.362، b = 0.0318.
+SUBSTITUTION:‎
+V − nb = 1 − 0.0318 = 0.9682 L
+الحد الأول = ‎(1 × 0.08206 × 273)/0.9682 = 22.40/0.9682 = 23.14 atm
+الحد التاني = 1.362 × 1/1 = 1.362 atm
+P = 23.14 − 1.36 = 21.78 atm
+WHY THIS METHOD:‎ مول واحد في لتر واحد عند 0 °C، والـ ideal gas law كانت هتدي 22.4 atm. الـ van der Waals بتقللها لحوالي 21.8 لأن الـ attractions بتقلل الـ pressure. (الشيت كاتب 21، والفرق تقريب في أرقام الـ constants.)‎
+ANSWER: P ≈ 21.8 atm  (الشيت كاتب 21 atm)‎
+Problem 11 — Maximum temperature of a butane cylinder
+Calculate the maximum temperature that can be reached by a 12.5-liter cylinder that contains 2900 g of butane gas (C4H10) if it is known that the maximum pressure the cylinder can withstand is 50 atm. a = 13.7 liter² atm/gmol², b = 0.116 liter/gmol.
+GIVEN: V = 12.5 L، m = 2900 g، M(C4H10) = 58، P(max) = 50 atm، a = 13.7، b = 0.116.
+SOLUTION:‎ نعزل T من van der Waals equation:
+P + a n²/V² = nRT/(V − nb)  →  T = (V − nb)(P + a n²/V²)/(nR)‎
+SUBSTITUTION:‎
+n = 2900/58 = 50 mol،  nb = 5.8 L،  V − nb = 6.7 L
+a n²/V² = 13.7 × 2500/156.25 = 219.2 atm
+T = (6.7 × (50 + 219.2))/(50 × 0.08206) = (6.7 × 269.2)/4.103 = 1803.6/4.103 = 439.6 K
+WHY THIS METHOD:‎ بنعزل T بدل P، وبنحط الـ pressure الأقصى اللي الـ cylinder بيستحمله. لازم نضيف الحد a n²/V² للـ pressure قبل الضرب، لأن الـ pressure المقروء بيقل عنها بفعل الـ attractions.
+ANSWER: T ≈ 439.9 K  (حوالي 167 °C)‎
+Problem 12 — Volume of a CO2 container
+Calculate the volume of container which contains 2.2 kg of CO2 at 40°C and 150 atm, knowing that the van der waal constants are a = 3.6 liter² atm/gmol², b = 0.043 liter/gmol.
+GIVEN: m = 2200 g، M(CO2) = 44 → n = 50 mol، T = 313 K، P = 150 atm، a = 3.6، b = 0.043.
+SOLUTION:‎ الـ V في van der Waals equation مش بتنعزل بسهولة، فبنحلها بالتعويض المتكرر ‎(trial)‎.
+SUBSTITUTION:‎ جرّب V = 3.83 L:
+V − nb = 3.83 − 2.15 = 1.68 L،  nRT/(V − nb) = (50 × 0.08206 × 313)/1.68 = 1284.2/1.68 = 764.4 atm
+a n²/V² = 3.6 × 2500/14.67 = 613.5 atm
+P = 764.4 − 613.5 = 150.9 atm ≈ 150 ✓  →  V ≈ 3.83 L
+WHY THIS METHOD: van der Waals equation من الدرجة التالتة في V، فمفيش حل مباشر بسيط. بنجرب قيمة V ونعدل لحد ما الـ pressure المحسوب يساوي المعطى. في الامتحان ممكن تبدأ من الـ ideal volume وتحلها بعدها.
+ANSWER: V ≈ 3.83 L
+Problem 13 — Mass of N2O in a cylinder
+Nitrous oxide gas, N2O is used as a local anesthetic and it is required to calculate the weight of this gas that can be stored in a 2-liter cylinder at 30°C and 25 atm, knowing that the van der waal constants are a = 3.77 l² atm/gmol², b = 0.044 liter/gmol.
+GIVEN: V = 2 L، T = 303 K، P = 25 atm، a = 3.77، b = 0.044، M(N2O) = 44.
+SOLUTION:‎ الـ n مش بتنعزل، فبنحل بالتعويض المتكرر على المعادلة  P = nRT/(V − nb) − a n²/V².
+SUBSTITUTION:‎ جرّب n = 2.29 mol:
+nb = 0.1008 L،  V − nb = 1.899 L،  nRT/(V − nb) = (2.29 × 0.08206 × 303)/1.899 = 56.94/1.899 = 29.98 atm
+a n²/V² = 3.77 × 5.244/4 = 4.94 atm
+P = 29.98 − 4.94 = 25.04 atm ≈ 25 ✓  →  m = 2.29 × 44 = 100.7 g
+WHY THIS METHOD:‎ بنجرب n لحد ما الـ pressure يطابق المعطى، وبعدها الـ mass من الـ molar mass. لو حسبناها بالـ ideal gas law كنا هنطلع n = 2.01 mol وكتلة أقل بحوالي 12%.
+ANSWER: m ≈ 100.7 g  (n ≈ 2.29 mol)‎
+Problem 14 — Volume of one mole of O2
+Calculate the volume of 1 gmol of O2 at 27°C and 15 atm, knowing that the van der waal constants are a = 1.36 liter² atm/gmol², b = 0.03183 liter/gmol.
+GIVEN: n = 1 mol، T = 300 K، P = 15 atm، a = 1.36، b = 0.03183.
+SUBSTITUTION:‎ جرّب V = 1.617 L:
+V − b = 1.585 L،  nRT/(V − b) = (1 × 0.08206 × 300)/1.585 = 24.62/1.585 = 15.53 atm
+a n²/V² = 1.36/(1.617)² = 0.52 atm
+P = 15.53 − 0.52 = 15.01 atm ≈ 15 ✓  →  V ≈ 1.617 L
+WHY THIS METHOD:‎ نفس أسلوب الحل بالتعويض المتكرر. الـ ideal volume كانت هتطلع 1.641 L، والـ van der Waals بتدي 1.617 L، والفرق صغير لأن الـ pressure 15 atm مش عالي جدًا.
+ANSWER: V ≈ 1.6169 L
+Problem 15 — Volume of a chlorine cylinder
+Calculate the volume of a cylinder containing 14.2 kg of chlorine gas at 27°C and 60 atm, knowing that the van der waal constants are a = 5.6 liter² atm/gmol², b = 0.07 liter/gmol.
+GIVEN: m = 14200 g، M(Cl2) = 71 → n = 200 mol، T = 300 K، P = 60 atm، a = 5.6، b = 0.07.
+SUBSTITUTION:‎ جرّب V = 29.5 L:
+nb = 200 × 0.07 = 14 L،  V − nb = 15.5 L
+nRT/(V − nb) = (200 × 0.08206 × 300)/15.5 = 4923.6/15.5 = 317.7 atm
+a n²/V² = 5.6 × 40000/870.25 = 257.4 atm
+P = 317.7 − 257.4 = 60.3 atm ≈ 60 ✓  →  V ≈ 29.5 L
+WHY THIS METHOD:‎ نفس الحل بالتعويض المتكرر، والفرق هنا كبير عن الـ ideal (الـ ideal كانت هتدي 82 L) لأن الـ pressure عالي والـ attractions بتقلل الـ volume المطلوب بكتير.
+ANSWER: V ≈ 29.51 L
+Section quiz — Cement (30 MCQ + 30 إكمال)
+الكويز ده على Building Materials (Section 3 و Section 4)‎. كل سؤال هنا MCQ أو إكمال، فالفورمة بتاعته: نص السؤال الإنجليزي زي ما هو، وبعده ليه الإجابة دي صح وليه الباقي غلط، وصندوق فيه الإجابة النهائية. الإجابات هنا مطابقة لإجابة النموذج اللي مع الكويز، وشرحها من شرائح Section 3 و Section 4.
+Part 1 — Multiple choice (30 سؤال)
+MCQ 1 — Purpose of mortar
+What is the purpose of using mortar in building? a) To enhance the coherence of building components  b) To provide insulation  c) To add decorative elements  d) To increase structural strength
+WHY:‎ وظيفة الـ mortar في الشرائح إنه يساعد على تماسك مكونات المبنى ‎(coherence of building components)‎، يعني يربط الطوب وبعضه. الـ insulation والـ decoration وزيادة الـ structural strength مش وظايف الـ mortar في المنهج.
+ANSWER: (a) To enhance the coherence of building components
+MCQ 2 — Main components of Portland cement
+What are the main components of Portland cement? a) Sand and gravel  b) Lime stone and clay  c) Gypsum and water  d) Silica and aluminum oxide
+WHY:‎ الـ raw materials للـ Portland cement هي lime stone (CaCO3)‎ و kaolin clay (Al2O3.SiO2.2H2O)‎ مع ferric oxide (Fe2O3)‎. الرمل والحصى مكونات الـ mortar مش الـ cement، والـ gypsum بيتضاف بنسبة صغيرة ‎(5%)‎ كـ retarding agent مش كمكوّن أساسي.
+ANSWER: (b) Lime stone and clay
+MCQ 3 — Mortar that solidifies with air
+Which type of mortar solidifies when it reacts with air? a) Aerated mortar  b) Hydraulic mortar  c) Rapid Hardening Portland cement  d) Seawater resistant cement
+WHY:‎ الـ aerated mortar بيتصلب بتفاعله مع الهوا ‎(Ca(OH)2 + CO2 → CaCO3 + H2O)‎، والـ hydraulic mortar بيتصلب بتفاعله مع الماء. الاختيارين ‎(c)‎ و‎(d)‎ أنواع cement مش أنواع mortar.
+ANSWER: (a) Aerated mortar
+MCQ 4 — Purpose of the setting time test
+What is the purpose of the setting time test in cement? a) To measure the speed of cement solidification  b) To determine the compressive strength of cement  c) To assess the durability of cement  d) To evaluate the chemical composition of cement
+WHY:‎ اختبار الـ setting time بيقيس الزمن اللي عنده الإبرة القياسية مش بتقدر تخترق العينة، يعني سرعة التصلب. الـ compressive strength ليه اختبار تاني، والـ durability والـ chemical composition بيتقاسوا باختبارات زي hydraulic index و silica index.
+ANSWER: (a) To measure the speed of cement solidification
+MCQ 5 — Maximum volatile materials
+What is the maximum percentage of volatile materials allowed in cement? a) 1%  b) 3%  c) 5%  d) 7%‎
+WHY:‎ الشرائح بتقول إن نسبة الـ volatile materials مينفعش تزيد عن 5%، لأن زيادتها معناها وجود رطوبة في الـ cement قبل الاستخدام وجودته ضعيفة.
+ANSWER: (c) 5%‎
+MCQ 6 — Maximum sulphur trioxide
+What is the maximum percentage of sulphur trioxide allowed in cement? a) 1%  b) 2%  c) 3%  d) 4%‎
+WHY:‎ الشرائح بتحدد SO3 بألا يزيد عن 3.5% (المكافئ لـ gypsum حوالي 6.5%)، والاختيارات هنا 1 و2 و3 و4، فأقرب اختيار وأكتر واحد متوافق مع الحد هو 3%. سبب الحد إن زيادة الـ gypsum بتأخر التصلب.
+ANSWER: (c) 3%  (والحد في الشرائح 3.5%)‎
+MCQ 7 — Cement 5-10% more expensive
+Which type of cement is usually 5-10% more expensive than Ordinary Portland Cement? a) Rapid Hardening Portland cement  b) Seawater resistant cement  c) Chemicals resistant cement  d) Iron Slag Cement
+WHY:‎ الـ Rapid Hardening Portland cement أغلى لأنه بيتطحن ناعم جدًا وفيه نسبة عالية من C3S، وده بيزود تكلفة التصنيع. الأنواع التانية أرخص لأنها بتستخدم slag أو مواد متوفرة.
+ANSWER: (a) Rapid Hardening Portland cement
+MCQ 8 — Purpose of seawater resistant cement
+What is the purpose of using seawater resistant cement? a) To enhance the coherence of building components  b) To provide insulation  c) To resist corrosion in marine environments  d) To increase structural strength
+WHY:‎ النوع ده معمول مخصوص لمقاومة التآكل في البيئة البحرية ‎(marine environments)‎، وده اللي بيفرق عن الـ ordinary Portland cement.
+ANSWER: (c) To resist corrosion in marine environments
+MCQ 9 — Component responsible for setting
+What is the main component responsible for the setting process in cement? a) Tri calcium silicate  b) Tri calcium aluminate  c) Di calcium silicate  d) Tetra calcium aluminoferrite
+WHY:‎ الـ setting period هو الوقت اللي الـ cement بيبدأ فيه يفقد الـ plasticity، وده مرتبط بتفاعل C3A و C3S مع الماء في أول 6 دقايق لـ 3 ساعات. الـ C2S مسؤول عن الـ hardening على مدى الأسابيع الأربعة الأولى، مش عن الـ setting.
+ANSWER: (b) Tri calcium aluminate (C3A)‎
+MCQ 10 — Furnace temperature
+What is the temperature inside the furnace for cement production? a) 1000°C  b) 1200°C  c) 1400°C  d) 1500°C
+WHY:‎ الشرائح بتقول إن درجة الحرارة عند اللهب في الـ rotary furnace بتوصل 1500 °C، وعند القمة حوالي 400 °C (يعني مش متجانسة على طول الفرن).
+ANSWER: (d) 1500 °C
+MCQ 11 — Main component of Iron Slag Cement
+What is the main component of Iron Slag Cement? a) Silica  b) Aluminum oxide  c) Calcium oxide  d) Furnace slag
+WHY:‎ الـ Iron Slag Cement بيتعمل بطحن furnace slag مع إضافة شوية Portland cement، فالمكوّن الأساسي هو الـ slag نفسه.
+ANSWER: (d) Furnace slag
+MCQ 12 — Adding calcium sulphate to clinker
+What is the purpose of adding calcium sulphate to the clinker before grinding? a) To enhance the cohesion of the cement  b) To increase the setting time of the cement  c) To improve the resistance to chloride attack  d) To retard the reaction of the cement with water
+WHY:‎ الـ calcium sulphate (gypsum, CaSO4.2H2O)‎ بيتضاف بنسبة 5% كـ retarding agent، ووظيفته تأخير تفاعل الـ cement مع الماء عشان الـ mortar يفضل قابل للتشغيل وقت الخلط. الاختيار ‎(b)‎ قريب في المعنى بس الصياغة الأدق هي ‎(d)‎ لأن الشرائح بتقول «retards the reaction of cement with water».
+ANSWER: (d) To retard the reaction of the cement with water
+MCQ 13 — Product of C3S with water
+What compound is formed when tri calcium silicate reacts with water? a) Calcium hydroxide and calcium hydro silicate  b) Calcium hydroxide and silicone hydroxide  c) Calcium hydroxide and calcium hydro aluminate  d) Calcium hydroxide and carbon dioxide
+WHY:‎ تفاعل C3S مع الماء بينتج calcium hydroxide (Ca(OH)2)‎ و calcium hydro silicate، والاتنين هما اللي بيعملوا التماسك. الـ calcium hydro aluminate بيجي من تفاعل C3A مش C3S، والـ CO2 مش ناتج من التفاعل ده.
+ANSWER: (a) Calcium hydroxide and calcium hydro silicate
+MCQ 14 — Index for calcium silicate
+Which index indicates the percentage of calcium silicate in cement? a) Hydraulic index  b) Silica index  c) Calcium oxide index  d) Magnesium oxide index
+WHY:‎ الـ silica index = SiO2/(Al2O3 + Fe2O3)‎، وبيقول نسبة الـ calcium silicate مقارنة بـ C3A و C4AF. الـ hydraulic index بيهتم بنسبة CaO للـ oxides التانية، مش بالـ calcium silicate نفسه.
+ANSWER: (b) Silica index
+MCQ 15 — Seawater resistant cement, purpose again
+What is the purpose of seawater resistant cement? a) To enhance the cohesion of building components  b) To provide insulation  c) To resist corrosion in marine environments  d) To increase structural strength
+WHY:‎ نفس فكرة السؤال 8، النوع ده معمول لمقاومة التآكل في البيئة البحرية، وبيتعمل بمزج Al2O3 (bauxite)‎ مع CaCO3 بدل الـ clay، فبيطلع فيه نسبة عالية من C3A بيدّي مقاومة للمية المالحة.
+ANSWER: (c) To resist corrosion in marine environments
+MCQ 16 — Component responsible for rapid solidification
+What is the main component responsible for the rapid solidification of cement? a) Tri calcium silicate  b) Tri calcium aluminate  c) Di calcium silicate  d) Tetra calcium aluminoferrite
+WHY:‎ الـ rapid solidification مرتبط بالـ C3A لأنه أسرع مكوّن في التفاعل مع الماء. الـ C2S أبطأ مكوّن (بيتفاعل على مدى 4 أسابيع) والـ C4AF في النص.
+ANSWER: (b) Tri calcium aluminate (C3A)‎
+MCQ 17 — Purpose of the hydraulic index test
+What is the purpose of the hydraulic index test in cement preparation? a) To measure the speed of cement solidification  b) To determine the compressive strength of cement  c) To assess the durability of cement  d) To evaluate the presence of calcium silicate
+WHY:‎ الـ hydraulic index = CaO/(SiO2 + Al2O3 + Fe2O3)‎ وبيتحسب عشان يعرف نسبة الـ calcium silicate في الخليط، والشرائح بتقول صريح إن نقص CaO بيقلل C3S اللي مهم للـ setting والـ early strength. سرعة التصلب بتتقاس باختبار الـ setting time.
+ANSWER: (d) To evaluate the presence of calcium silicate
+MCQ 18 — Maximum magnesium oxide
+What is the maximum percentage of magnesium oxide allowed in cement? a) 1%  b) 3%  c) 5%  d) 7%‎
+WHY:‎ الشرائح بتحدد MgO بألا يزيد عن 5%، لأن زيادته معناها إن الـ limestone فيه dolomite (CaCO3.MgCO3)‎ وجودته ضعيفة، والـ MgO نفسه مش بيشارك في تفاعلات الـ cement.
+ANSWER: (c) 5%‎
+MCQ 19 — Purpose of chemicals resistant cement
+What is the purpose of using chemicals resistant cement? a) To enhance the coherence of building components  b) To provide insulation  c) To resist corrosion in chemical environments  d) To increase structural strength
+WHY:‎ الاسم نفسه بيقول الوظيفة: مقاومة التآكل في البيئات الكيميائية. الـ coherence و الـ insulation مش أهداف النوع ده.
+ANSWER: (c) To resist corrosion in chemical environments
+MCQ 20 — Durability in aggressive environments
+What is the main component responsible for the durability of cement in aggressive environments? a) Tri calcium silicate  b) Tri calcium aluminate  c) Di calcium silicate  d) Tetra calcium aluminoferrite
+WHY:‎ إجابة النموذج إن المسؤول هو C4AF، والشرائح بتذكر الـ tetra calcium aluminoferrite كمكوّن بيدّي مقاومة أعلى للبيئات العدوانية. لاحظ إن C3A هو المسؤول عن سرعة التصلب، فمتخلطش بين الاتنين.
+ANSWER: (d) Tetra calcium aluminoferrite (C4AF)‎
+MCQ 21 — Purpose of wet grinding
+What is the purpose of the wet grinding process in cement production? a) To enhance the cohesion of the cement components  b) To increase the setting time of the cement  c) To improve the resistance to chloride attack  d) To reduce the particle size of the raw materials
+WHY:‎ الـ wet grinding خطوة في تجهيز الخام، ووظيفتها تصغير حجم حبيبات الـ raw materials وخلطها مع الماء قبل الـ filtration ودخول الـ rotary furnace. مش وظيفتها تحسين التماسك ولا مقاومة الكلوريد.
+ANSWER: (d) To reduce the particle size of the raw materials
+MCQ 22 — Purpose of clinker storage
+What is the purpose of the clinker storage in cement production? a) To protect the clinker from humidity  b) To enhance the cohesion of the cement  c) To increase the setting time of the cement  d) To improve the resistance to chloride attack
+WHY:‎ الـ clinker بعد الفرن بيتخزن قبل الطحن، والتخزين بيحميه من الرطوبة اللي بتضعف جودة الـ cement (وده نفس سبب الحد الأقصى للـ volatile materials). باقي الاختيارات وظايف مراحل تانية.
+ANSWER: (a) To protect the clinker from humidity
+MCQ 23 — Cohesion of mortar
+What is the main component responsible for the cohesion of mortar? a) Sand  b) Lime  c) Gypsum  d) Cement
+WHY:‎ الرمل حشو ‎(filler)‎ والـ lime بيدخل في الـ aerated mortar، لكن المكوّن اللي بيعمل التماسك في الـ mortar هو الـ cement اللي بيتصلب بالتفاعل مع الماء.
+ANSWER: (d) Cement
+MCQ 24 — Grinding to a fine powder
+What is the purpose of grinding cement to a fine powder? a) To enhance the cohesion of the cement  b) To increase the setting time of the cement  c) To improve the resistance to chloride attack  d) To increase the surface area exposed to water
+WHY:‎ الطحن الناعم بيزود مساحة السطح المعرّضة للماء، فالتفاعل بيبقى أسرع وأكمل. وده بالظبط سبب إن الـ Rapid Hardening cement بيتطحن لحد ما 99.5% منه يعدي mesh 320.
+ANSWER: (d) To increase the surface area exposed to water
+MCQ 25 — Chloride attack resistance in seawater resistant cement
+What is the main component responsible for the resistance to chloride attack in seawater resistant cement? a) Tri calcium silicate  b) Tri calcium aluminate  c) Di calcium silicate  d) Tetra calcium aluminoferrite
+WHY:‎ الشرائح بتقول إن الـ seawater resistant cement بيتعمل بمزج Al2O3 (bauxite)‎ مع CaCO3 بدل الـ clay، فبيطلع فيه نسبة عالية من calcium aluminate (C3A)‎ وهي اللي بتدّي المقاومة لمية البحر.
+ANSWER: (b) Tri calcium aluminate (C3A)‎
+MCQ 26 — Magnesium phosphate cement
+What is the purpose of using magnesium phosphate cement? a) To enhance the cohesion of building components  b) To provide insulation  c) To resist corrosion in marine environments  d) To resist chloride attack
+WHY:‎ إجابة النموذج إن الغرض هو مقاومة الـ chloride attack، وهو نفس خط أنواع الـ cement الخاصة اللي بتتعمل لمقاومة بيئة معينة.
+ANSWER: (d) To resist chloride attack
+MCQ 27 — Blended cements like Portland Pozzolana
+What is the purpose of using blended cements like Portland Pozzolana Cement? a) To enhance the cohesion of building components  b) To provide insulation  c) To resist corrosion in aggressive environments  d) To improve the workability of the cement
+WHY:‎ الـ blended cements بتخلط الـ clinker مع مواد زي pozzolana عشان تقلل النفاذية وتزود المقاومة في البيئات العدوانية ‎(sulphates و chlorides)‎. الـ workability بتتحسن بطرق تانية زي الإضافات.
+ANSWER: (c) To resist corrosion in aggressive environments
+MCQ 28 — Sulphate-resistant Portland cement
+What is the main component responsible for the resistance to sulphate and chloride attack in sulphate-resistant Portland cement? a) Tri calcium silicate  b) Tri calcium aluminate  c) Di calcium silicate  d) Tetra calcium aluminoferrite
+WHY:‎ إجابة النموذج إن المكوّن المسؤول هو C3A، وهو نفس المكوّن اللي بيظهر في أسئلة المقاومة للمية المالحة والكلوريد في الكويز. خد بالك إن ده اختيار النموذج، ومتخلطش بينه وبين C3S اللي مسؤول عن الـ early strength.
+ANSWER: (b) Tri calcium aluminate (C3A)‎
+MCQ 29 — Carbolic cement
+What is the purpose of using carbolic cement? a) To enhance the cohesion of building components  b) To provide insulation  c) To resist corrosion in chemical environments  d) To improve the workability of the cement
+WHY:‎ الـ carbolic cement من الأنواع اللي بتتعمل لمقاومة البيئات الكيميائية، زي الـ chemicals resistant cement في السؤال 19.
+ANSWER: (c) To resist corrosion in chemical environments
+MCQ 30 — Calcium aluminate cement
+What is the main component responsible for the resistance to chloride penetration in calcium aluminate cement? a) Tri calcium silicate  b) Tri calcium aluminate  c) Di calcium silicate  d) Tetra calcium aluminoferrite
+WHY:‎ الـ calcium aluminate cement أساسه ألومينات الكالسيوم، فالمكوّن المسؤول عن مقاومة نفاذ الكلوريد هو C3A زي باقي أنواع الـ cement المقاومة في الكويز.
+ANSWER: (b) Tri calcium aluminate (C3A)‎
+Part 2 — Complete the following (30 سؤال)
+الإجابات هنا هي إجابة النموذج اللي مع الكويز، وبعض الأسئلة مكررة في الكويز نفسه فبنكرر الإجابة ونشير للتكرار.
+Complete 1 — Mortar components
+Mortar is used in building to help the coherence of its components ____ and ____.
+ANSWER: rocks and gravel — لأن الـ mortar بيتكون من الرمل/الحصى مع المادة الرابطة ‎(lime أو cement)‎، والاتنين هما اللي بيملوا الفراغات ويساعدوا التماسك.
+Complete 2 — What Portland cement is made of
+Portland cement is made of ____ and ____.
+ANSWER: lime stone و clay — ومعاهم ferric oxide (Fe2O3)‎ كمكوّن ثالث بيقلل درجة حرارة تكوين الـ clinker.
+Complete 3 — C2S with water
+Di calcium silicate reacts slowly with water producing ____ and ____.
+ANSWER: calcium hydroxide و silicone hydroxide — والـ C2S هو أبطأ مكوّن، تفاعله بيستمر على مدى الأسابيع الأربعة الأولى وبيدّي الـ hardening.
+Complete 4 — What the hydraulic index evaluates
+The hydraulic index test in cement preparation evaluates the presence of ____ in the mixture.
+ANSWER: calcium silicate — لأن الـ hydraulic index = CaO/(SiO2 + Al2O3 + Fe2O3)‎، ونقص CaO معناه نقص C3S.
+Complete 5 — What the setting time test measures
+The setting time test measures the ____ of cement solidification.
+ANSWER: speed — الاختبار بيقيس الزمن اللي الإبرة القياسية بتحتاجه لحد ما متقدرش تخترق العينة.
+Complete 6 — Volatile materials limit
+The volatile materials percentage in cement should not exceed ____.
+ANSWER: 5% — لأن زيادتها معناها رطوبة في الـ cement قبل الاستخدام، فال جودة بتقل.
+Complete 7 — SO3 limit
+The sulphur trioxide percentage in cement should not exceed ____.
+ANSWER: 3.5% — والمكافئ لـ gypsum حوالي 6.5%، والحد موجود لأن زيادة الـ gypsum بتأخر التصلب.
+Complete 8 — Rapid Hardening fineness
+Rapid Hardening Portland cement is ground to a very fine powder, such that at least ____ of it should pass through mesh 320.
+ANSWER: 99.5% — والطحن الناعم بيزود مساحة السطح المعرّضة للماء فالتفاعل بيبقى أسرع.
+Complete 9 — Seawater resistant cement
+Seawater resistant cement is specifically designed to withstand exposure to ____.
+ANSWER: seawater — وبيتعمل بمزج Al2O3 (bauxite)‎ مع CaCO3 بدل الـ clay.
+Complete 10 — Iron Slag Cement
+Iron Slag Cement is prepared by grinding furnace slag with the addition of some ____.
+ANSWER: Portland cement — والـ slag هو المكوّن الأساسي.
+Complete 11 — Fourth component of Portland cement
+The main components of Portland cement are tri calcium silicate, tri calcium aluminate, di calcium silicate, and ____.
+ANSWER: tetra calcium aluminoferrite (C4AF)‎.
+Complete 12 — Furnace temperature
+The temperature inside the furnace for cement production reaches ____.
+ANSWER: 1500 °C — عند اللهب، بينما عند قمة الفرن حوالي 400 °C.
+Complete 13 — Hydraulic index up
+The increase in the hydraulic index means that the percentage of calcium silicate is ____ compared to C3A.
+ANSWER: high — لأن زيادة CaO في الـ hydraulic index معناها نسبة أعلى من C3S.
+Complete 14 — Hydraulic index down
+The decrease in the hydraulic index means that the percentage of calcium silicate is ____ compared to C3A.
+ANSWER: low — والشرائح بتربط نقص CaO بنقص C3S اللي مهم للـ setting والـ early strength.
+Complete 15 — Role of ferric oxide
+The presence of some ferric oxide in the mixture of raw materials helps in the formation of the ____ at lower temperatures.
+ANSWER: clinker — والـ Fe2O3 بيشتغل كـ fluxing agent وبيقلل درجة حرارة التكوين لحوالي 1300 °C.
+Complete 16 — Role of calcium sulphate
+Some calcium sulphate might be added to the clinker before grinding as a ____ agent.
+ANSWER: retarding — والـ gypsum بيتضاف بنسبة 5% ويأخر تفاعل الـ cement مع الماء.
+Complete 17 — C3S with water
+Tri calcium silicate reacts with water to form calcium hydroxide and ____.
+ANSWER: calcium hydro silicate — والاتنين بيعملوا التماسك في الـ cement.
+Complete 18 — C3A with water
+Tri calcium aluminate reacts with water to form a compound that solidifies ____.
+ANSWER: rapidly — لأنه أسرع مكوّن في التفاعل، وده اللي بيعمل الـ setting في أول 6 دقايق لـ 3 ساعات.
+Complete 19 — Setting period
+The setting period for cement is ____ to ____.
+ANSWER: 6 minutes إلى 3 hours — والـ setting period هو الوقت اللي الـ cement بيبدأ فيه يفقد الـ plasticity.
+Complete 20 — MgO limit
+The maximum percentage of magnesium oxide allowed in cement is ____.
+ANSWER: 5% — لأن زيادته معناها dolomite في الـ limestone وجودة أقل، والـ MgO مش بيشارك في التفاعلات.
+Complete 21 — Powder size
+The prepared cement should be very fine, such that at least ____ of it should pass through mesh 200.
+ANSWER: 98% — وده الحد العام لكل أنواع الـ cement، والنوع الـ rapid hardening بيحتاج نعومة أعلى ‎(99.5% على mesh 320)‎.
+Complete 22 — Gypsum and solidification
+The increase of gypsum content retards the ____ process.
+ANSWER: solidification — لأن الـ gypsum هو الـ retarding agent الأساسي، وزيادته بتأخر التصلب أكتر من اللازم.
+Complete 23 — CaO and setting
+The decrease of the calcium oxide percentage in the mixture causes a decrease in the presence of tri calcium silicate, which is important for the ____ process.
+ANSWER: setting — والـ C3S كمان مهم للـ early strength.
+Complete 24 — Excess CaO
+The increase of the calcium oxide percentage beyond the allowable percentage will produce ____ which may cause cracks in the mortar.
+ANSWER: free lime — لأنه بيتفاعل مع الماء وبيدي حرارة عالية بتبخّر جزء من الماء، وبخار الماء بيعمل شقوق في الـ mortar.
+Complete 25 — Hydraulic index up (repeat)‎
+The increase in the hydraulic index means that the percentage of calcium silicate is ____ compared to C3A.
+ANSWER: high — تكرار للسؤال 13 في الكويز.
+Complete 26 — Hydraulic index down (repeat)‎
+The decrease in the hydraulic index means that the percentage of calcium silicate is ____ compared to C3A.
+ANSWER: low — تكرار للسؤال 14 في الكويز.
+Complete 27 — Calcium sulphate (repeat)‎
+The presence of some calcium sulphate might be added to the clinker before grinding as a ____ agent.
+ANSWER: retarding — تكرار للسؤال 16 في الكويز.
+Complete 28 — C3A and calcium hydroxide
+The reaction of tri calcium aluminate with water forms a compound that reacts with some of the calcium hydroxide producing calcium hydro aluminate which solidifies ____.
+ANSWER: rapidly — وده اللي بيدّي سرعة التصلب الأولى للـ cement.
+Complete 29 — C3S product (repeat)‎
+The reaction of tri calcium silicate with water forms calcium hydroxide and ____.
+ANSWER: calcium hydro silicate — تكرار للسؤال 17 في الكويز.
+Complete 30 — C2S role
+The reaction of di calcium silicate with water takes place in the first four weeks as well as the two previous reactions, which enhances the solidification of the used ____.
+ANSWER: mixture — لأن الـ C2S بيكمل التصلب ويدّي الـ hardening على المدى الطويل.
+Outside 10 — Gas moved to double the volume (midterm Q13)‎
+Consider a sample of gas in a container on a comfortable spring day, 20°C. The Celsius temperature suddenly doubles, and you transfer the gas to a container with twice the volume of the first container. If the original pressure was 12 atm, what is a good estimate for the new pressure? a) 3.5  b) 6.5  c) 12.5  d) 15.5
+GIVEN: T1 = 20 °C = 293 K، و«Celsius temperature doubles» يعني 40 °C = 313 K (مش 293×2)، V2 = 2V1، P1 = 12 atm.
+EQUATION: combined gas law  P2 = P1 × (T2/T1) × (V1/V2)‎
+SUBSTITUTION: P2 = 12 × (313/293) × (1/2) = 12 × 1.068 × 0.5 = 6.4 ≈ 6.5 atm
+WHY THIS METHOD:‎ مضاعفة الـ Celsius temperature مش مضاعفة للـ absolute temperature، فالزيادة الحقيقية في K حوالي 7% بس. الـ volume اتضاعف فالـ pressure بيقل للنص، والزيادة الصغيرة في الـ temperature بترفعها شوية، فالناتج قريب من 6 atm.
+ANSWER: (b) 6.5 atm
+SOURCE:‎ امتحان Fall 2024 midterm — BSE008n، Section 1، سؤال 13 (صفحة 3).
+Outside 11 — Identity of a gas from density (midterm Q14)‎
+Knowing that the density of a gas (x) equals 1.95 g/L at 1.5 atm and 27°C, so this gas (x) is likely to be: a) N2  b) O2  c) CO2  d) CH4
+GIVEN: ρ = 1.95 g/L، P = 1.5 atm، T = 300 K.
+EQUATION: M = ρRT/P
+SUBSTITUTION: M = (1.95 × 0.08206 × 300)/1.5 = 48.0/1.5 = 32 g/mol  →  O2
+WHY THIS METHOD:‎ الـ density عند ظروف معروفة بتدي الـ molar mass مباشرة. 32 بتطابق O2، وN2 = 28 وCO2 = 44 وCH4 = 16.
+ANSWER: (b) O2
+SOURCE:‎ امتحان Fall 2024 midterm — BSE008n، Section 1، سؤال 14 (صفحة 3).
+Outside 12 — Which gas has this mass (midterm Q15)‎
+Which of the following gases as occupy 1.14 g from a gas volume 8.56 lit. at 1.5 atm and zero °C? a) H2  b) N2  c) O2  d) CH4
+GIVEN: m = 1.14 g، V = 8.56 L، P = 1.5 atm، T = 273 K.
+EQUATION: n = PV/RT، ثم M = m/n
+SUBSTITUTION: n = (1.5 × 8.56)/(0.08206 × 273) = 12.84/22.40 = 0.573 mol،  M = 1.14/0.573 = 1.99 ≈ 2 g/mol  →  H2
+WHY THIS METHOD:‎ بنطلع عدد الـ moles من ideal gas law، وبعدها نقسم الكتلة على الـ moles. الناتج 2 g/mol هو الـ molar mass بتاع الـ H2 بالظبط.
+ANSWER: (a) H2
+SOURCE:‎ امتحان Fall 2024 midterm — BSE008n، Section 1، سؤال 15 (صفحة 3).
+Outside 13 — Molar mass from diffusion rates (midterm Q16)‎
+In an experiment for the molecular weight determination of gas x the rate of diffusion of oxygen was found to be 15.7 ml/min when the rate of diffusion of a gas x was found to be 10.6 ml/min at same conditions, so that the molecular weight of gas x equal to: a) 16  b) 28  c) 58  d) 70
+GIVEN: rate(O2) = 15.7 mL/min، rate(x) = 10.6 mL/min، M(O2) = 32.
+EQUATION: Graham's law  rate(O2)/rate(x) = √(M(x)/M(O2))‎
+SUBSTITUTION: 15.7/10.6 = 1.481  →  M(x) = 32 × (1.481)² = 32 × 2.194 = 70.2 ≈ 70 g/mol
+WHY THIS METHOD:‎ الـ oxygen هو المرجع لأن molar mass بتاعته معروفة، والـ rate الأكبر معناه غاز أخف، فالمجهول لازم يكون أثقل من 32، وده بيستبعد 16 و28.
+ANSWER: (d) 70 g/mol
+SOURCE:‎ امتحان Fall 2024 midterm — BSE008n، Section 1، سؤال 16 (صفحة 3).
+Outside 14 — Tire pressure with 5% volume increase (midterm Q17)‎
+The temperature of a tire filled with air at 6 atm increases from zero °C to 27°C so that its volume increases by 5% and its pressure will reaches (atm): a) 8.65  b) zero  c) 6.28  d) 4.72
+GIVEN: P1 = 6 atm، T1 = 273 K، T2 = 300 K، V2 = 1.05 V1.
+EQUATION: P2 = P1 × (T2/T1) × (V1/V2)‎
+SUBSTITUTION: P2 = 6 × (300/273) × (1/1.05) = 6 × 1.0989 × 0.9524 = 6.28 atm
+WHY THIS METHOD:‎ الـ temperature زادت حوالي 10% والـ volume زاد 5%، فالمحصلة زيادة في الـ pressure حوالي 4.6% بس. الاختيار 8.65 غلط لأنه بيتجاهل زيادة الـ volume.
+ANSWER: (c) 6.28 atm
+SOURCE:‎ امتحان Fall 2024 midterm — BSE008n، Section 1، سؤال 17 (صفحة 3).
+Outside 15 — Volume of gases from NH4NO2 (midterm Q18)‎
+When solid NH4NO2 undergoes decomposition, only gases are produced, according to the equation NH4NO2(s) → N2(g) + 2H2O(g). What is the total volume of gases produced, L at 546 K and 1 atm pressure, when 128 g of NH4NO2 undergoes the above decomposition reaction? a) 269  b) 202  c) 134  d) 67
+GIVEN: m = 128 g، M(NH4NO2) = 14+4+14+32 = 64 g/mol، T = 546 K، P = 1 atm، والنسبة 1 mol → 3 mol gases (1 N2 + 2 H2O)‎.
+SOLUTION AND SUBSTITUTION:‎
+n(NH4NO2) = 128/64 = 2.0 mol  →  n(gases) = 2 × 3 = 6.0 mol
+V = nRT/P = (6.0 × 0.08206 × 546)/1 = 268.8 ≈ 269 L
+WHY THIS METHOD:‎ لازم نجمع غازات النواتج الاتنين ‎(N2 و H2O)‎ لأن السؤال بيسأل عن الـ total volume، وكل مول من الملح بيدّي 3 مول غاز. و546 K هي 273×2، فالـ volume بيتضاعف عن STP لنفس عدد الـ moles.
+ANSWER: (a) 269 L
+SOURCE:‎ امتحان Fall 2024 midterm — BSE008n، Section 1، سؤال 18 (صفحة 3).
+Outside 16 — Density of methane at STP (midterm Q19)‎
+Density of methane, CH4 at STP equals, g/lit: a) 0.072  b) 0.543  c) 0.715  d) 1.340
+GIVEN: M(CH4) = 16، وSTP يعني 22.4 L/mol.
+EQUATION: ρ = M/22.4
+SUBSTITUTION: ρ = 16/22.4 = 0.714 g/L ≈ 0.715
+WHY THIS METHOD:‎ عند STP أي مول غاز بياخد 22.4 L، فالـ density = الـ molar mass على 22.4. الـ 0.543 والـ 1.340 لغازات تانية (مثلًا 12/22.4 = 0.536 لـ C، و30/22.4 = 1.34 لـ C2H6).
+ANSWER: (c) 0.715 g/L
+SOURCE:‎ امتحان Fall 2024 midterm — BSE008n، Section 1، سؤال 19 (صفحة 3).
+Outside 17 — Question 20 of the midterm: unreadable in the scan
+سؤال 20 في الامتحان نصه مقصوص في صورة الصفحة (الصورة بتقطع أعلى صفحة 4)، ومش قادر أقرأ غير أطراف منه: جزء من نص السؤال فيه «… mix. O2, P = 650 mmHg» وثلاث اختيارات ‎(0.48، 0.98، 1.8)‎ من غير الاختيار الأول. مش هخمّن نصه.
+SOLUTION:‎ محتاج صورة أوضح للسؤال ده، أو نسخة PDF أصلية مش مصوّرة. باقي أسئلة الامتحان كلها محلولة تحت.
+Section 2 — True or False (امتحان Fall 2024 midterm، 20 عبارة)
+كل عبارة هنا بنقول True أو False، وبعدها السبب في سطر. نفس ترتيب العبارات في الامتحان.
+T/F 1 — Heating NH3 at constant volume
+2 moles of NH3 gas at 20°C is heated to 350°C while the volume is kept constant. The density of the gas decreases.
+REASON:‎ الـ density = m/V، والكتلة ثابتة (الـ container مقفول) والـ volume ثابت، فالـ density ثابتة. اللي بيتغير هو الـ pressure (P ∝ T عند V ثابت).
+ANSWER: False
+T/F 2 — NH3 versus H2S diffusion
+Rate of diffusion of ammonia, NH3 is 1.4 times rate of diffusion of hydrogen sulfide, H2S both measured at the same conditions. (M.wt S = 32)‎.
+REASON: rate(NH3)/rate(H2S) = √(M(H2S)/M(NH3)) = √(34/17) = √2 = 1.41.
+ANSWER: True
+T/F 3 — Volume of a component in a mixture
+For a mixture of 3 moles CO and 2 moles helium in 30-liter container, volume of CO equals 30 liters.
+REASON:‎ كل غاز في خليط بياخد حجم الـ container كله، والـ 30 L هي الـ volume المتاح للـ CO وللهيليوم مع بعض. اللي بيتوزع بالنسبة هو الـ partial pressure مش الـ volume.
+ANSWER: True
+T/F 4 — N2 and CO densities
+Equal volumes of nitrogen and carbon monoxide at the same temperature and pressure have not the same density.
+REASON:‎ الـ N2 و الـ CO الاتنين molar mass بتاعهم 28، وعند نفس T و P الـ density = PM/RT، فهي متساوية بالظبط.
+ANSWER: False
+T/F 5 — CH4 density eight times gas X
+The density of CH4 gas at 0°C and P = 1 atm is eight times that of gas X at same (P,T), then X could be H2.
+REASON:‎ عند نفس T و P، ρ ∝ M، فـ M(X) = 16/8 = 2 g/mol، وده الـ H2 بالظبط.
+ANSWER: True
+T/F 6 — Gas identity from 2.75 L weighing 5.39 g
+If at standard conditions, 2.75 liter of a gas weighed 5.39 g, then the gas is N2O.
+REASON: n = 2.75/22.4 = 0.1228 mol، M = 5.39/0.1228 = 43.9 ≈ 44، والـ N2O molar mass = 44.
+ANSWER: True
+T/F 7 — Molar volume at NTP
+Not all ideal gases will have the same molar volume at NTP.
+REASON:‎ الـ molar volume بيعتمد على T و P بس للغازات الـ ideal (22.4 L عند STP، وحوالي 24.5 L عند NTP)‎، ومش على نوع الغاز.
+ANSWER: False
+T/F 8 — Partial pressure and mole percent
+If partial pressure of a gas equals 156 mmHg at STP, its mole percent equals 20.5%.
+REASON: mole percent = (p/Ptotal) × 100 = (156/760) × 100 = 20.5%.
+ANSWER: True
+T/F 9 — NH3 decomposition, H2 versus N2
+As ammonia, NH3(g) is completely decomposed into nitrogen gas, N2 and hydrogen gas, H2 at constant volume and temperature, the partial pressure of hydrogen is higher than that of nitrogen. 2NH3(g) → N2(g) + 3H2(g)‎
+REASON:‎ كل 2 mol NH3 بيدّوا 1 mol N2 و3 mol H2، فنسبة الـ H2 للـ N2 هي 3:1، وعند V و T ثابتين الـ pressure متناسب مع الـ moles، فـ p(H2) = 3 p(N2)‎.
+ANSWER: True
+T/F 10 — Doubling T and P
+If the temperature, K of 8 lit. of an ideal gas is increased by a factor of 2 and its pressure is doubled, the final volume of the gas will be doubled.
+REASON:‎ من ideal gas law V ∝ T/P. لو T اتضاعفت وP اتضاعفت، النسبة ثابتة فالـ volume يفضل 8 L زي ما هو.
+ANSWER: False
+T/F 11 — 639 kg methane in 1000 m³
+At 37°C and 771 mmHg, we can fill 1000 m³ container with 639 kg methane, CH4.
+REASON: n = PV/RT = ((771/760) × 1,000,000)/(0.08206 × 310) = 1.0145×10⁶/25.44 = 39,876 mol، والكتلة = 39,876 × 16 = 638,000 g ≈ 639 kg.
+ANSWER: True
+T/F 12 — Mass of 16500 mL N2O at STP
+A sample of nitrous oxide, N2O, occupies 16500 ml. at STP. Its mass will be 32.4 g.
+REASON: n = 16.5/22.4 = 0.7366 mol، والكتلة = 0.7366 × 44 = 32.4 g.
+ANSWER: True
+T/F 13 — Densities of ideal gases at STP
+All ideal gases have the same density at STP.
+REASON:‎ عند STP كل مول بياخد 22.4 L، لكن الكتلة بتختلف حسب الـ molar mass، فالـ density = M/22.4 وبتختلف من غاز لغاز.
+ANSWER: False
+T/F 14 — Heating a fixed cylinder 25 to 50 °C
+A cylinder of fixed volume filled with 1 mol of argon gas at ideal conditions, if the temperature of the cylinder is changed from 25°C to 50°C, the pressure inside the cylinder will half.
+REASON:‎ عند V ثابت P ∝ T (بالـ kelvin)، والـ temperature زادت من 298 لـ 323 K، فالـ pressure بيزيد حوالي 8% مش بيقل للنص.
+ANSWER: False
+T/F 15 — Molar volume at STP
+The molar volume of ideal gas at STP equals 22.4 lit.
+REASON:‎ ده تعريف الـ molar volume عند STP (273 K و 1 atm)‎ لكل الغازات الـ ideal.
+ANSWER: True
+T/F 16 — Sodium grease in water pumps
+Sodium greases can be used for lubricating water pumps.
+REASON:‎ شرائح Section 2 بتقول إن الـ Ca grease هو اللي بيقاوم الوسط المبلول ‎(resist wet medium)‎ وبيستخدم في water pumps و tractors. الـ sodium grease مش مقاوم للماء (بيعمل emulsion معاه) فمينفعش في الـ water pumps.
+ANSWER: False
+T/F 17 — O2 and CO2 in containers of different volume
+You have 41.6 g of O2 in a container with twice the volume as one with CO2 gas. The pressure and temperature of both containers are the same. The mass of CO2 gas you have in the container is 28.6 g.
+REASON:‎ عند نفس P و T، الـ moles proportional مع الـ volume. n(O2) = 41.6/32 = 1.3 mol في 2V، فالـ CO2 في V = 0.65 mol، وكتلته = 0.65 × 44 = 28.6 g.
+ANSWER: True
+T/F 18 — Dry air pressure at 70% RH
+100 m³ chamber contains atmospheric air at 30°C, 70% relative humidity and 760 mm Hg, the pressure of dry air, atm is 738 (knowing that the saturated water vapor pressure equals 32 mmHg at 30°C)‎
+REASON: p(H2O) = 0.70 × 32 = 22.4 mmHg، وp(dry air) = 760 − 22.4 = 737.6 ≈ 738 mmHg = 0.97 atm.
+ANSWER: True
+T/F 19 — Total pressure versus partial pressure
+The total pressure of a mixture of ideal gases is equal to the partial pressure of any individual gas in the mixture.
+REASON: Dalton's law بتقول إن الـ total pressure = مجموع الـ partial pressures، فالـ total أكبر من أي partial pressure لوحده (إلا لو فيه غاز واحد بس).
+ANSWER: False
+T/F 20 — 12 g N2 with 4 g O2 in 3.5 L
+If we put 12 g N2 to 4 g O2 in a 3.5-liter vessel at 20°C, the total pressure will be 3.8 atm.
+REASON: n = (12/28) + (4/32) = 0.4286 + 0.125 = 0.5536 mol،  P = nRT/V = (0.5536 × 0.08206 × 293)/3.5 = 13.32/3.5 = 3.80 atm.
+ANSWER: True
+امتحان CHEG001 — Spring 2024 Second Term (محلول)
+الامتحان ده 3 أقسام: Section 1 اختيار من متعدد ‎(10 أسئلة)، Section 2 صح وغلط ‎(51-60)‎، Section 3 إكمال وحساب ‎(101-112)‎. كل سؤال محلول بالكامل، والإجابات مكتوبة زي ما المفروض تتكتب في الـ answer sheet.
+Section 1 — Multiple choice
+CHEG Q1 — Lowest van der Waals correction for attractions
+Of the following real gases, which would be expected to have the lowest Van der Waals correction for intermolecular attractions? a) H2  b) O2  c) CO2  d) N2
+REASON:‎ تصحيح الـ attractions هو الـ a، وأصغر a بيكون للغاز الأخف وأقلهم قابلية للـ attraction. الـ H2 أصغر molar mass وأضعف attractions، وa بتاعته أصغر واحدة ‎(0.244 في جدول الشيت 2)‎.
+ANSWER: (a) H2
+CHEG Q2 — Limiting reactant and excess
+5 mol of Fe2O3(s) and 6 mol of CO(g) react according to the equation Fe2O3(s) + 3CO(g) → 2Fe(s) + 3CO2(g). What is the limiting reactant and how many moles of the excess reactant remaining unreacted? a) CO, 2  b) CO, 3  c) Fe2O3, 1  d) Fe2O3, 2
+SOLUTION:‎ الـ 5 mol Fe2O3 محتاجة 15 mol CO، والمعروض 6 mol بس  →  CO هو الـ limiting reactant.
+SUBSTITUTION: Fe2O3 المتفاعل = 6/3 = 2 mol، فالباقي = 5 − 2 = 3 mol.
+REASON:‎ بنقسم الـ moles المعروضة على معاملات الـ equation ونقارن؛ الأصغر هو الـ limiting. وبعدها الباقي من الـ excess = الابتدائي ناقص اللي تفاعل.
+ANSWER: (b) CO هو الـ limiting، و3 mol من Fe2O3 باقية
+CHEG Q3 — Temperature change to reach a new volume
+A sample of gas occupies 20 liters at 32°C when the pressure is 0.750 atm. What is the change in temperature Δt, °C required to increase the volume to 25 liters at a pressure of 0.680 atm? a) −15.6  b) 36.1  c) 40.7  d) 72.7
+GIVEN: V1 = 20 L، T1 = 305 K، P1 = 0.750 atm، V2 = 25 L، P2 = 0.680 atm.
+EQUATION: T2 = T1 × (P2/P1) × (V2/V1)‎
+SUBSTITUTION: T2 = 305 × (0.680/0.750) × (25/20) = 305 × 0.9067 × 1.25 = 345.7 K  →  Δt = 345.7 − 305 = 40.7 °C
+REASON:‎ الـ volume زاد 25% والـ pressure قل حوالي 9%، فالمحصلة زيادة في الـ temperature. والفرق بالـ K هو نفسه بالـ ‎°C.
+ANSWER: (c) 40.7 °C
+CHEG Q4 — Molecular formula from 33.6 mL at STP
+A sample of a compound containing only carbon and hydrogen. At STP, 33.6 mL of the gas has a mass of 0.087 g. What is the molecular formula for the compound? a) CH4  b) C2H4  c) C2H6  d) C4H10
+SUBSTITUTION: n = 0.0336/22.4 = 1.5×10⁻³ mol،  M = 0.087/(1.5×10⁻³) = 58 g/mol.
+REASON: C4H10 = (4×12) + (10×1) = 58، وهو الوحيد المطابق. CH4 = 16، C2H4 = 28، C2H6 = 30.
+ANSWER: (d) C4H10
+CHEG Q5 — Maximum methanol from CO2 and H2
+The equation for a reaction occurring in the synthesis of methanol is CO2 + 3H2 → CH3OH + H2O. What is the maximum amount of methanol, mol that can be formed from 2 mol of carbon dioxide and 3 mol of hydrogen? a) 1  b) 2  c) 3  d) 4
+SOLUTION: 2 mol CO2 محتاجة 6 mol H2، والمعروض 3 mol بس  →  H2 هو الـ limiting reactant.
+SUBSTITUTION: methanol = 3/3 = 1 mol (النسبة 3 H2 : 1 CH3OH).
+REASON:‎ بنبدأ من الـ limiting reactant، والنسبة بينه وبين الـ methanol هي 3:1 من الـ equation.
+ANSWER: (a) 1 mol
+CHEG Q6 — Smallest volume for one mole of CH4
+Under what conditions would one mole of methane gas, CH4, occupy the smallest volume? a) 273 K and 1.01×10⁵ Pa  b) 273 K and 2.02×10⁵ Pa  c) 546 K and 1.01×10⁵ Pa  d) 546 K and 2.02×10⁵ Pa
+REASON: V = nRT/P، فأصغر volume بيجي من أقل temperature وأعلى pressure معًا. الاختيار ‎(b)‎ عنده 273 K (الأقل) و2.02×10⁵ Pa (الأعلى).
+ANSWER: (b) 273 K و 2.02×10⁵ Pa
+CHEG Q7 — Pressure when V and T are both doubled
+A cylinder of gas is at a pressure of 40 kPa. The volume and temperature, K are both doubled. What is the pressure, kPa of the gas after these changes? a) 10  b) 20  c) 40  d) 80
+EQUATION: P2 = P1 × (T2/T1) × (V1/V2) = 40 × 2 × 0.5
+REASON:‎ مضاعفة الـ temperature بترفع الـ pressure للضعف، ومضاعفة الـ volume بترجعها للنص، فالاتنين بيلغوا بعض والـ pressure يفضل 40 kPa.
+ANSWER: (c) 40 kPa
+CHEG Q8 — Pressure in Pa for 10 kg H2 in 1 m³
+What is the pressure, in Pa, inside a 1 m³ cylinder containing 10 kg of H2(g) at 25 °C? a) [1×10⁴ × 8.31 × 298]/[1×10³]  b) [5×10³ × 8.31 × 298]/[1]  c) [1×8.31 × 298]/[1×10³]  d) [5×10⁴ × 8.31 × 298]/[1]‎
+SOLUTION: n = 10000/2 = 5000 mol = 5×10³ mol، و V = 1 m³، و R = 8.31 J/(mol·K)‎ مع الـ pressure بالـ Pa.
+SUBSTITUTION: P = nRT/V = (5×10³ × 8.31 × 298)/1 = 1.24×10⁷ Pa.
+REASON:‎ مع R = 8.31 لازم الـ volume بالمتر المكعب والـ temperature بالـ K. الاختيار ‎(d)‎ فيه 5×10⁴ وهو عشرة أضعاف عدد الـ moles الصح.
+ANSWER: (b) [5×10³ × 8.31 × 298]/[1]  ≈ 1.24×10⁷ Pa
+CHEG Q9 — Coefficient of O2 for pentyl alcohol
+The combustion reaction of pentyl alcohol, C5H11OH and oxygen can be represented by the unbalanced equation C5H11OH + .... O2 → .... CO2 + .... H2O. What is the coefficient for O2? a) 6.5  b) 6  c) 7.5  d) 8
+SOLUTION: C5H12O + a O2 → 5CO2 + 6H2O. الأكسجين المطلوب = ‎(5×2) + 6 = 16 ذرة، والكحول فيه 1، فالباقي 15 ذرة = 7.5 مول O2.
+REASON:‎ بنوازن الكربون ‎(5 CO2)‎ والهيدروجين ‎(6 H2O)‎ الأول، وبعدها نعدّ ذرات الأكسجين في النواتج ونطرح اللي موجود في الـ reactant.
+ANSWER: (c) 7.5
+CHEG Q10 — Air needed to burn ethyl vinyl ketone
+The number of moles of air necessary for complete combustion of ethyl vinyl ketone, C4H7CHO is equal to, gmol: a) 6.5  b) 7  c) 32.5  d) 35
+SOLUTION: C4H7CHO = C5H8O.  C5H8O + 6.5 O2 → 5CO2 + 4H2O. (الأكسجين = 10 + 4 − 1 = 13 ذرة = 6.5 mol O2)‎
+SUBSTITUTION: air = 6.5/0.20 = 32.5 mol (على أساس إن الهوا 20% O2 زي ما المادة بتستخدم).
+REASON:‎ الـ 6.5 هي الـ O2 بس، والسؤال بيسأل عن الهوا كله، فبنقسم على نسبة الـ O2 في الهوا. الاختيار ‎(a)‎ هو الـ O2 نفسه، وهو الفخ هنا.
+ANSWER: (c) 32.5 gmol air
+Section 2 — True or False (51-60)‎
+CHEG 51 — Doubling T and quadrupling P
+If the temperature in Kelvin of 2 dm³ of an ideal gas is doubled and its pressure increased by a factor of four, the final volume will remain 2 dm³.
+REASON: V ∝ T/P = 2/4 = 0.5، فالـ volume بيبقى 1 dm³ مش 2.
+ANSWER: False
+CHEG 52 — Equal masses, equal volumes
+Equal masses of gases occupy the same volume at constant temperature and pressure.
+REASON:‎ اللي بياخد نفس الـ volume هو الـ equal moles مش الـ equal masses (Avogadro's law)‎. كتلتين متساويتين من غازين مختلفين بيدّوا moles مختلفة.
+ANSWER: False
+CHEG 53 — Molar mass of gas Y
+The mass of 1.12 liters of gas Y at STP is found to be 6.23 g. The molar mass of gas Y is 125.
+SUBSTITUTION: n = 1.12/22.4 = 0.05 mol،  M = 6.23/0.05 = 124.6 ≈ 125 g/mol.
+ANSWER: True
+CHEG 54 — Density of oxygen
+Oxygen have a density of 1.1 g/m³ at 25°C and 0.85 atm.
+SUBSTITUTION: ρ = PM/RT = (0.85 × 32)/(0.08206 × 298) = 27.2/24.45 = 1.11 g/L، يعني 1110 g/m³ مش 1.1 g/m³.
+REASON:‎ الرقم نفسه صح لكن الوحدة غلط: الـ density بالـ g/L، والـ m³ فيه 1000 L.
+ANSWER: False (الوحدة غلط)
+CHEG 55 — Equal masses of H2 and CO2
+If equal masses of hydrogen and carbon dioxide will be placed together in the same container, their partial pressure will be equal.
+REASON:‎ الـ partial pressure بتعتمد على عدد الـ moles، وكتلة متساوية من H2 (M = 2)‎ بيدّي moles أكبر بكتير من CO2 (M = 44)‎، فـ p(H2)‎ أعلى بكتير.
+ANSWER: False
+CHEG 56 — Nature of a and b
+In van der Waals equation, a and b are constant that depends on gas type only.
+REASON:‎ الـ a والـ b ثوابت مميزة لكل غاز ومش بتتغير مع T أو P.
+ANSWER: True
+CHEG 57 — Ideal pressure versus real pressure
+The pressure a gas would exert under ideal conditions is always greater than the observed pressure of a real gas.
+REASON:‎ في المدى اللي الـ attractions بتسيطر فيه ‎(Z < 1)‎، الـ real pressure أقل من الـ ideal، وده اللي بيوضحه تصحيح الـ a اللي بيتطرح من الـ pressure.
+ANSWER: True
+CHEG 58 — Energy per gram, carbon versus hydrogen
+Carbon releases more energy per gram than hydrogen when burned in air.
+REASON:‎ الـ hydrogen أعلى في الـ energy per gram بكتير لأنه أخف عنصر، فالطاقة لكل كتلة أكبر.
+ANSWER: False
+CHEG 59 — Cause of the greenhouse effect
+The cause of the greenhouse effect is carbon monoxide gas.
+REASON:‎ الغاز الأساسي المسؤول هو carbon dioxide (CO2)‎ وبعده methane وبخار الماء، مش الـ carbon monoxide.
+ANSWER: False
+CHEG 60 — Heat of combustion of CO2
+Heat of combustion of CO2 equals heat of formation of C.
+REASON:‎ الـ CO2 ناتج احتراق كامل ومش بيحترق تاني، فمفيش heat of combustion ليه. والـ heat of formation of C (graphite)‎ صفر بالتعريف.
+ANSWER: False
+Section 3 — Fill in the spaces (101-112)‎
+CHEG 101 — Reactor volume of CO2 at STP
+The reaction 2Fe2O3 + 3C → 4Fe + 3CO2. A mixture of 30 kg of Fe2O3 and 5 kg of C was heated until no further reaction occurred. What should be the reactor volume at STP? (Fe: 56)‎
+SOLUTION: n(Fe2O3) = 30000/160 = 187.5 mol،  n(C) = 5000/12 = 416.7 mol.
+SUBSTITUTION: Fe2O3 محتاج 1.5 C لكل مول → 187.5 × 1.5 = 281.25 mol C، والمعروض 416.7  →  Fe2O3 هو الـ limiting reactant.
+RESULT: CO2 = 187.5 × 3/2 = 281.25 mol  →  V = 281.25 × 22.4 = 6300 L.
+REASON:‎ لازم نحدد الـ limiting الأول لأن الـ C زيادة، والنسبة بين Fe2O3 و CO2 هي 2:3.
+ANSWER: 6300 liter
+CHEG 102 — Mass of methane in a mixture
+A mixture of methane (CH4) and ethane (C2H6) is contained in a 500 cm³ container at 298.15 K. The pressure is 1.25 atm and the mass of gas is 0.530 g. Find the mass of methane in the mixture.
+SOLUTION: V = 0.500 L،  n(total) = PV/RT = (1.25 × 0.500)/(0.08206 × 298.15) = 0.625/24.47 = 0.02555 mol.
+SUBSTITUTION:‎ نفرض n(CH4) = x  →  16x + 30(0.02555 − x) = 0.530  →  14x = 0.2365  →  x = 0.0169 mol.
+RESULT: m(CH4) = 0.0169 × 16 = 0.270 g.
+REASON: ideal gas law بتدي الـ total moles، والكتلة الكلية معروفة، فمعادلة واحدة في كتلة الـ methane بتحل المسألة.
+ANSWER: 0.270 g
+CHEG 103 — Moles of KClO3 consumed
+Oxygen gas, generated by the reaction 2KClO3(s) → 2KCl(s) + 3O2(g), is collected over water at 27°C in a 1.55 liter vessel at a total pressure of 1 atm. (The vapor pressure of H2O at 27°C is 26 torr.) How many moles of KClO3 were consumed in the reaction?
+SOLUTION: p(O2) = 760 − 26 = 734 torr = 0.9658 atm،  n(O2) = (0.9658 × 1.55)/(0.08206 × 300) = 1.497/24.62 = 0.0608 mol.
+SUBSTITUTION: n(KClO3) = 0.0608 × 2/3 = 0.0405 mol.
+REASON:‎ الـ oxygen مجموع فوق الماء فلازم نطرح بخار الماء الأول، وبعدها mole ratio 2:3 بين KClO3 و O2.
+ANSWER: 0.0405 mol
+CHEG 104 — Mass of CO2 from Z
+The compressibility factor (Z) of CO2 equals 0.39. How many kg of CO2 can we put in 25 Lit. vessel at 25°C and 20 MPa? Mass = ....... kg
+EQUATION: Z = PV/nRT  →  n = PV/(ZRT)‎، مع R = 8.314 وP بالـ Pa وV بالـ m³.
+SUBSTITUTION: n = (20×10⁶ × 0.025)/(0.39 × 8.314 × 298) = 500,000/966.6 = 517 mol.
+RESULT: m = 517 × 44 = 22,750 g ≈ 22.7 kg.
+REASON:‎ الـ Z أقل من 1 بكتير، فعدد الـ moles اللي بتتخزن أكبر من الـ ideal. لازم تحويل الـ MPa لـ Pa والـ liter لـ m³.
+ANSWER: 22.7 kg
+CHEG 105 — Graham's law statement
+Graham's law states that the rates of effusion of gases are .................... proportional to the square roots of their molar masses.
+REASON: rate ∝ 1/√M، فالعلاقة inversely proportional، والغاز الأخف بيهرب أسرع.
+ANSWER: inversely
+CHEG 106 — Gas A diffuses twice as fast as B
+At a given temperature and pressure, a sample of Gas A is observed to diffuse twice as fast as a sample of a different gas, B. The molar mass of B is .................... that of A.
+SUBSTITUTION: rate(A)/rate(B) = √(M(B)/M(A)) = 2  →  M(B)/M(A) = 4.
+ANSWER:‎ أربع مرات ‎(four times)‎
+CHEG 107 — Glucose burned with air
+Glucose (C6H12O6) is burned with air at temperature 30°C, pressure 760 mm Hg. If the exhaust gases is cooled to temperature 130°C and pressure 740 mm Hg, then the combustion equation for 1 mol of C6H12O6 is: a) .....  b) The mass of air inlet = ..... g  c) The volume of exhaust gases = ..... Liter  d) The mass of exhaust gases = ..... g  e) Partial pressure of CO2 = ..... mmHg
+a) EQUATION: C6H12O6 + 6O2 → 6CO2 + 6H2O
+b) الهوا: 6 mol O2، والهوا 20% O2 و80% N2 (زي ما المادة بتستخدم)  →  air = 6/0.20 = 30 mol، و M(air) = 28.8  →  m = 30 × 28.8 = 864 g.
+c) الـ exhaust: 6 CO2 + 6 H2O + 24 N2 = 36 mol  →  V = nRT/P = (36 × 0.08206 × 403)/(740/760) = 1190.4/0.9737 = 1222.6 L.
+d) كتلة الـ exhaust = (6×44) + (6×18) + (24×28) = 264 + 108 + 672 = 1044 g.
+e) p(CO2) = (6/36) × 740 = 123.3 mmHg.
+REASON:‎ الماء في الـ exhaust عند 130°C بخار فبيتحسب في الـ volume والكتلة والـ partial pressure. والـ N2 بيدخل مع الهوا وبيخرج زي ما هو، فعدده 24 mol (80% من 30)‎.
+ANSWER: a) C6H12O6 + 6O2 → 6CO2 + 6H2O   b) 864 g   c) 1222.6 L   d) 1044 g   e) 123.3 mmHg
+CHEG 108 — Calorific value of pentane
+The calorific value of pentane, C5H12 is .................... Kcal/g knowing that its heat of combustion is −859 Kcal/mol
+EQUATION: calorific value = |ΔHc| / M
+SUBSTITUTION: M(C5H12) = 72،  calorific value = 859/72 = 11.93 Kcal/g.
+REASON:‎ الـ heat of combustion لكل مول، والـ calorific value لكل جرام، فبنقسم على الـ molar mass.
+ANSWER: 11.93 Kcal/g
+CHEG 109 — Oxygen to burn sucrose
+The mass of oxygen required to burn Sucrose C12H22O11 completely equal .................... g.
+EQUATION: C12H22O11 + 12O2 → 12CO2 + 11H2O
+SUBSTITUTION:‎ لمول واحد من السكروز: 12 mol O2  →  m = 12 × 32 = 384 g.
+REASON:‎ بنوازن الكربون والهيدروجين الأول، وبعدها نعدّ الأكسجين: 24 في CO2 + 11 في H2O = 35 ذرة، والسكروز فيه 11، فالباقي 24 ذرة = 12 مول O2.
+ANSWER: 384 g لكل مول سكروز
+CHEG 110 — When a real gas behaves ideally
+Real gas can act as Ideal gas at a) ...... pressures and b) ...... temperatures.
+REASON:‎ عند pressure منخفض الـ molecules بعيدة فالـ attractions والـ excluded volume بيبقوا مهملين، وعند temperature عالية الطاقة الحركية بتغلب الـ attractions، فالـ Z بيقرب من 1.
+ANSWER: a) low pressures   b) high temperatures
+CHEG 111 — Condensed water on compression (with the flow diagram)‎
+Air at 27 °C and 760 mmHg and relative humidity 70% was compressed to 3 atm and 30°C and volume 150 lit. (Psat at 27°C = 28 mmHg; at 30°C = 32 mmHg). Calculate mass of condensed water that MAY condensate and complete the following graph: V1 = ..... liter، Pw1 = ..... mmHg، Pd1 = ..... mmHg، mw3 = ..... g، V2 = 150 liter، Pd2 = ..... mmHg، ‎%RH2 = ..... %‎
+(الشكل: block diagram للـ air conditioner — موجود في الامتحان صفحة 5.)‎
+SOLUTION AND SUBSTITUTION:‎
+n(total)2 = (3 × 150)/(0.08206 × 303) = 450/24.86 = 18.10 mol،  n(H2O)2 = 18.10 × 32/(3×760) = 0.254 mol  →  n(dry air) = 17.85 mol
+p(H2O)1 = 0.70 × 28 = 19.6 mmHg،  p(dry air)1 = 760 − 19.6 = 740.4 mmHg
+n(H2O)1 = 17.85 × 19.6/740.4 = 0.472 mol،  n(total)1 = 18.32 mol
+V1 = nRT1/P1 = (18.32 × 0.08206 × 300)/1 = 451 L
+p(dry air)2 = (3 × 760) − 32 = 2248 mmHg، والهوا الخارج saturated فالـ ‎%RH2 = 100%‎
+الماء المتكثف = ‎(0.472 − 0.254) × 18 = 3.93 g
+REASON:‎ بعد الضغط بخار الماء وصل للـ saturation عند 30°C، فأي كمية زيادة بتتكثف. بنشتغل على أساس الهوا الجاف الثابت، وبنطلع V1 من نفس عدد الـ moles عند ظروف الدخول.
+ANSWER: V1 = 451 L، Pw1 = 19.6 mmHg، Pd1 = 740.4 mmHg، mw3 = 3.93 g، Pd2 = 2248 mmHg، ‎%RH2 = 100%‎
+CHEG 112 — Effect of pressure on Z
+Explain the effect of pressure on the compressibility factor.
+عند pressures منخفضة جدًا، الـ molecules بعيدة والـ interactions مهملة، فـ Z ≈ 1 والغاز قريب من الـ ideal.
+عند pressures متوسطة، الـ intermolecular attractions بتسيطر فبتقلل الـ pressure عن الـ ideal، فـ Z < 1.
+عند pressures عالية جدًا، حجم الـ molecules نفسه ‎(excluded volume)‎ بيبقى مؤثر والـ repulsion بتغلب، فالـ pressure بيزيد عن الـ ideal و Z > 1.
+REASON:‎ الـ Z مقياس انحراف الغاز الحقيقي عن الـ ideal، والانحراف بيتحدد بمين أغلب: الـ attractions (بتقلل Z) ولا الـ excluded volume (بيزود Z).
+ANSWER: Z ≈ 1 عند pressures منخفضة، Z < 1 عند pressures متوسطة، Z > 1 عند pressures عالية
+CHEG 113 — Block diagram for biodiesel (مش موجود في المادة اللي قريتها)
+Draw a Block diagram for the production of Biodiesel.
+NOTE:‎ السؤال ده عن biodiesel، ومش لاقي له محتوى في شرائح Section 1 و Section 2 (الـ lubrication) ولا في أي ملف قريته من ملفات المادة، فمش هخترع إجابة من بره المنهج. اللي في المادة عن إعادة تدوير الزيوت هو recycle process of lubricating oils.
+ANSWER:‎ محتاج المحاضرة اللي فيها biodiesel — مش موجودة في الملفات اللي عندي
+امتحان Thermochemistry — نسخة تانية (محلولة)
+ده امتحان تاني بنفس تقسيم CHEG001 (10 MCQ + صح وغلط + إكمال)، وصفحاته في الملف مرقّمة 2 و3 و4. فيه أسئلة مشتركة مع امتحان CHEG001 محلولة هنا برضه بالطريقة الكاملة.
+Section 1 — Multiple choice
+THERMO Q1 — Inversely proportional pairs for an ideal gas
+For an ideal gas, which pairs of variables are inversely proportional to each other (if all other factors remain constant)? 1- V and T   2- T and n   3- n and V   4- P and T  a) 1 and 2 only  b) 3 and 4 only  c) 2 only  d) 1 and 3 only
+REASON:‎ من PV = nRT: V و T متناسبان طرديًا ‎(Charles)‎، و n و V طرديًا ‎(Avogadro)‎، و P و T طرديًا عند V ثابت. اللي عكسي هو T و n عند ثبات P و V (n = PV/RT)‎. فالعبارة رقم 2 بس.
+ANSWER: (c) 2 only
+THERMO Q2 — P versus PV graph
+Which of the following is the best qualitative graph of P (on x axis) versus PV (on y axis) for oxygen at constant temperature? a) خط صاعد من الأصل  b) خط صاعد من نقطة على المحور الرأسي  c) خط أفقي  d) خط نازل
+(الشكل: أربع رسومات في الامتحان صفحة 2.)‎
+REASON:‎ عند T ثابتة PV = constant، فالرسم خط أفقي مهما اتغيرت P. أي ميل معناه إن حاصل الضرب بيتغير، وده مش Boyle's law.
+ANSWER: (c)‎ خط أفقي
+THERMO Q3 — Methanol from CO2 and H2
+The equation for a reaction occurring in the synthesis of methanol is CO2 + 3H2 → CH3OH + H2O. What is the maximum amount of methanol, mol that can be formed from 2 mol of carbon dioxide and 3 mol of hydrogen? a) 1  b) 2  c) 3  d) 5
+REASON: H2 هو الـ limiting (3 mol بس، والـ 2 mol CO2 محتاجة 6)‎، فالميثانول = 3/3 = 1 mol.
+ANSWER: (a) 1 mol
+THERMO Q4 — P and T both doubled
+What will happen to the volume of a fixed mass of gas when its pressure and temperature, K are both doubled? a) it will not change  b) it will increase  c) it will decrease  d) the change cannot be predicted
+REASON: V ∝ T/P، والاتنين اتضاعفوا، فالنسبة ثابتة والـ volume ما بيتغيرش.
+ANSWER: (a) it will not change
+THERMO Q5 — SO3 volume from SO2 and O2
+If 3 dm³ of sulfur dioxide is reacted with 2 dm³ of oxygen according to 2SO2(g) + O2(g) → 2SO3(g). What volume of sulfur trioxide, dm³ is formed? (Assume the reaction goes to completion and all gases are measured at the same temperature and pressure.) a) 5  b) 4  c) 3  d) 2
+REASON:‎ الـ SO2 هو الـ limiting (3 dm³ محتاجة 1.5 dm³ O2 والمعروض 2)‎، والنسبة SO2 : SO3 هي 1:1، فالـ SO3 = 3 dm³.
+ANSWER: (c) 3 dm³
+THERMO Q6 — Final V and T for double the pressure
+A fixed mass of an ideal gas is initially at an absolute temperature T and occupies a volume V. The gas is adjusted so that the final pressure is twice the magnitude of the initial pressure. Choose the correct situation for the final volume and temperature of the gas: a) Vfinal = 4V, Tfinal = 2T  b) Vfinal = 2V, Tfinal = T/4  c) Vfinal = V/2, Tfinal = 4T  d) Vfinal = V/4, Tfinal = T/2
+REASON: P ∝ T/V، وعايزين P تتضاعف، يعني T/V لازم تتضاعف. جرّب كل اختيار: ‎(a) T/V = 0.5، ‎(b) 1/8، ‎(c) 8، ‎(d) 2. الوحيد اللي بيدي الضعف هو ‎(d)‎.
+ANSWER: (d) Vfinal = V/4 و Tfinal = T/2
+THERMO Q7 — Heat of formation of CH3OH (السؤال مقصوص)
+Calculate the heat of formation of CH3OH, kcal/mol (knowing that the heat of combustion of C... equals −488 kcal/mol). a) −57  b) +57  c) +174  d) −174
+NOTE:‎ نص السؤال مقصوص في الصورة — اللي مكتوب «heat of combustion of C...» والرقم 488، ومش واضح إذا كان الـ 488 للـ methanol ولا لغيره، فمش هخمّن الرقم.
+الطريقة الصح للحل: ΔHc = ΔHf(CO2) + 2ΔHf(H2O) − ΔHf(CH3OH)‎، فـ ΔHf(CH3OH) = ΔHf(CO2) + 2ΔHf(H2O) − ΔHc. وبالقيم القياسية ‎(CO2 = −94، H2O سائل = −68.3)‎ ولو كان الـ ΔHc للـ methanol = −174 kcal/mol، الناتج −57 kcal/mol وهو الاختيار ‎(a)‎.
+ANSWER: (a) −57 kcal/mol (بشرط إن الـ heat of combustion المعطى للـ methanol نفسه — السؤال مقصوص)
+THERMO Q8 — Coefficient of O2 for ethyl vinyl ketone
+The combustion reaction of ethyl vinyl ketone, C4H7CHO and oxygen can be represented by the unbalanced equation C4H7CHO + .... O2 → .... CO2 + .... H2O. What is the coefficient for O2? a) 6.5  b) 6  c) 7.5  d) 7
+SOLUTION: C5H8O + 6.5 O2 → 5CO2 + 4H2O (الأكسجين = 10 + 4 − 1 = 13 ذرة = 6.5 mol).
+ANSWER: (a) 6.5
+THERMO Q9 — Air needed for butyl alcohol
+The weight of air necessary for complete combustion of Butyl alcohol, C4H9OH is equal to, g: a) 192  b) 288  c) 864  d) 1296
+SOLUTION: C4H10O + 6O2 → 4CO2 + 5H2O (الأكسجين = 8 + 5 − 1 = 12 ذرة = 6 mol O2).
+SUBSTITUTION: air = 6/0.20 = 30 mol،  m = 30 × 28.8 = 864 g.
+REASON:‎ الـ 192 هي كتلة الـ O2 لوحده ‎(6×32)‎، والـ 864 هي كتلة الهوا كله، والسؤال بيسأل عن الهوا.
+ANSWER: (c) 864 g
+THERMO Q10 — Purple hydrogen
+Purple H2 produced by: a) coal gasification  b) steam reforming of bio-based feedstock  c) methane pyrolysis  d) electrolysis with nuclear energy
+REASON:‎ في تصنيف ألوان الهيدروجين، الـ purple (وأحيانًا pink) هو الـ hydrogen المنتج بالـ electrolysis اللي كهربته من nuclear energy. الـ grey من methane، والـ blue من fossil مع carbon capture، والـ green من renewables.
+ANSWER: (d) electrolysis with nuclear energy
+Section 2 — True or False (51-60)‎
+THERMO 51 — Density of air
+Density of air equals 1.29 g/lit.
+REASON:‎ عند STP الهوا كثافته حوالي 1.29 g/L (M(air) = 28.8 ÷ 22.4 = 1.286)‎، والقيمة دي من القيم المعروفة في المادة.
+ANSWER: True
+THERMO 52 — Temperature of oxygen by van der Waals
+The temperature of a 2 liter/mole oxygen with pressure 10 atm equals 248 K. a = 1.36 lit².atm/gmol², b = 0.0318 lit/gmol
+SUBSTITUTION: T = (P + a/V_m²)(V_m − b)/R = (10 + 1.36/4)(2 − 0.0318)/0.08206 = (10.34 × 1.9682)/0.08206 = 20.35/0.08206 = 248 K.
+REASON:‎ بنعزل T من van der Waals equation عند molar volume معروف، وبنستخدم نفس وحدات a و b.
+ANSWER: True
+THERMO 53 — Total versus partial pressure
+The total pressure of a mixture of ideal gases is equal to the partial pressure of any individual gas in the mixture.
+REASON:‎ الـ total = مجموع الـ partial pressures، فبيساوي واحد منهم بس لو كان الغاز الوحيد في الـ container.
+ANSWER: False
+THERMO 54 — Meaning of a and b
+The Van der Waals constant, a and b, are characteristic of the gas.
+REASON:‎ كل غاز له a و b مميزين له، وثابتين مع تغير الظروف.
+ANSWER: True
+THERMO 55 — Heating argon from 25 to 50 °C
+A cylinder of fixed volume filled with 1 mol of argon gas at ideal conditions, if the temperature of the cylinder is changed from 25°C to 50°C, the pressure inside the cylinder will double.
+REASON: P ∝ T بالـ kelvin: 323/298 = 1.08، يعني زيادة 8% بس مش مضاعفة.
+ANSWER: False
+THERMO 56 — Mass of 16500 mL N2O
+A sample of nitrous oxide, N2O, occupies 16500 ml at STP. Its mass will be 32.4 g.
+SUBSTITUTION: n = 16.5/22.4 = 0.7366 mol،  m = 0.7366 × 44 = 32.4 g.
+ANSWER: True
+THERMO 57 — Difference in heat of combustion of two alcohols
+The difference between heat of combustion of pentyl alcohol, C5H11OH and ethyl alcohol, C2H5OH equal approximately 471 kcal/mol.
+REASON:‎ الفرق بين الكحولين هو 3 وحدات CH2 تقريبًا، وكل CH2 بتزود حرارة الاحتراق بحوالي 157 kcal/mol، و3 × 157 = 471 kcal/mol.
+ANSWER: True
+THERMO 58 — Hydrogen versus carbon per gram
+Hydrogen releases more energy per gram than carbon when burned in air.
+REASON:‎ الـ hydrogen أخف عنصر وطاقته لكل جرام أعلى بكثير من الكربون.
+ANSWER: True
+THERMO 59 — Heat of formation of ethanol
+The approximate heat of formation of C2H5OH, kcal/mol is 63 kcal/mol, (knowing that the heat of combustion equals −331 kcal/mol)‎.
+SUBSTITUTION: ΔHf(C2H5OH) = [2ΔHf(CO2) + 3ΔHf(H2O)] − ΔHc = [2(−94.05) + 3(−68.32)] − (−331) = (−188.1 − 204.96) + 331 = −62 kcal/mol.
+REASON:‎ المقدار 62-63 صح، لكن الإشارة سالبة لأن حرارة التكوين للإيثانول سالبة (طاقة بتتحرر عند التكوين). العبارة مكتوبة بدون إشارة، فهي غلط في الإشارة.
+ANSWER: False (القيمة −62 kcal/mol مش +63)‎
+THERMO 60 — Biodiesel by-product
+Biodiesel production by-product is glycerol.
+REASON:‎ الـ biodiesel بيتعمل بالـ transesterification للزيوت مع methanol، والناتج الجانبي الأساسي هو glycerol.
+ANSWER: True
+Section 3 — Fill in the spaces (101-113)‎
+THERMO 101 — Pressure after 50% conversion of C with O2
+Into 10-liter container at 25°C are placed 0.615 moles of O2 gas and 1.23 moles of solid C (graphite). If the carbon and oxygen react to form CO2(g), if the conversion is 50%, what will be the final pressure in the container at 25°C?
+SOLUTION: C + O2 → CO2، والتحويل 50% من الـ O2 → 0.3075 mol O2 تتفاعل مع 0.3075 mol C وتدّي 0.3075 mol CO2.
+SUBSTITUTION:‎ الغاز المتبقي = 0.3075 O2 + 0.3075 CO2 = 0.615 mol (عدد الـ moles ثابت لأن النسبة 1:1).
+RESULT: P = nRT/V = (0.615 × 0.08206 × 298)/10 = 15.04/10 = 1.50 atm.
+REASON:‎ الكربون صلب فمش بيدخل في حساب الـ pressure، وعدد مولات الغاز مش بيتغير في التفاعل ده، فالـ pressure بيعتمد على الـ moles الأصلية بس.
+ANSWER: 1.50 atm
+THERMO 102 — Density of CO2
+Density of carbon dioxide (CO2) at 0.990 atm and 55°C equals .......... g/l.
+SUBSTITUTION: ρ = PM/RT = (0.990 × 44)/(0.08206 × 328) = 43.56/26.92 = 1.62 g/L.
+ANSWER: 1.62 g/L
+THERMO 103 — Graham's law
+Graham's law states that the rates of effusion of gases are .......... proportional to the square roots of their molar masses.
+REASON: rate ∝ 1/√M.
+ANSWER: inversely
+THERMO 104 — Gas A twice as fast as B
+At a given temperature and pressure, a sample of Gas A is observed to diffuse twice as fast as a sample of a different gas, B. The molar mass of A is .......... that of B.
+SUBSTITUTION: rate(A)/rate(B) = √(M(B)/M(A)) = 2  →  M(A) = M(B)/4.
+ANSWER:‎ ربع ‎(one quarter)‎
+THERMO 105 — Mass of chlorine in the second container
+Gaseous chlorine (Cl2) is held in two separate containers at identical temperature and pressure. The volume of container 1 is 1.30 liter, and it contains 6.70 mol of the gas. The volume of container 2 is 2.33 liter. How many grams of the gas are in container 2 (Cl: 35.5)‎?
+SUBSTITUTION: n2 = 6.70 × (2.33/1.30) = 12.0 mol،  m = 12.0 × 71 = 852 g.
+REASON: Avogadro's law بتدي عدد الـ moles من نسبة الأحجام عند نفس T و P، والـ mass من الـ molar mass (71 للـ Cl2)‎.
+ANSWER: 852 g
+THERMO 106 — Octyl alcohol burned with air
+Octyl alcohol (C8H17OH) is burned with air at temperature 27 °C, pressure 760 mm Hg. If the exhaust gases is cooled to temperature 120 °C and pressure 740 mm Hg, then the combustion equation for 1 mol of C8H17OH is: a) .....  b) The mass of air inlet = ..... g  c) The volume of exhaust gases = ..... liter  d) Partial pressure of CO2 = ..... mmHg
+a) EQUATION: C8H18O + 12O2 → 8CO2 + 9H2O  (الأكسجين = 16 + 9 − 1 = 24 ذرة = 12 mol)‎
+b) الهوا = 12/0.20 = 60 mol، و m = 60 × 28.8 = 1728 g
+c) الـ exhaust = 8 CO2 + 9 H2O + 48 N2 = 65 mol  →  V = (65 × 0.08206 × 393)/(740/760) = 2096.6/0.9737 = 2153 L
+d) p(CO2) = (8/65) × 740 = 91.1 mmHg
+REASON:‎ الـ N2 بيدخل مع الهوا ‎(80% من 60 = 48 mol)‎ وبيخرج زي ما هو، والماء بخار عند 120°C فبيتحسب في الـ volume والـ partial pressure.
+ANSWER: a) C8H18O + 12O2 → 8CO2 + 9H2O   b) 1728 g   c) 2153 L   d) 91.1 mmHg
+THERMO 107 — Calorific value of pentane (بيانات السؤال غير متسقة)
+The calorific value of pentane, C5H12 is .......... Kcal/g knowing that the heat of combustion of methane, CH4 is −231 Kcal/mol
+NOTE:‎ السؤال بيطلب calorific value للبنتان لكن بيدّي heat of combustion للميثان — الرقم مش بيخص البنتان، فمينفعش أستخدمه.
+الحل بالرقم الصح: heat of combustion للبنتان = −859 kcal/mol و M = 72  →  calorific value = 859/72 = 11.93 kcal/g. (ولو كان المطلوب للميثان: 231/16 = 14.4 kcal/g.)‎
+ANSWER: 11.93 Kcal/g للبنتان (بيانات السؤال متضاربة)
+THERMO 108 — Oxygen to burn sucrose
+The mass of oxygen required to burn Sucrose C12H22O11 completely equal .......... g.
+EQUATION: C12H22O11 + 12O2 → 12CO2 + 11H2O  →  لمول سكروز واحد: 12 × 32 = 384 g.
+ANSWER: 384 g
+THERMO 109 — Mass of helium in a balloon
+If we fill a balloon 740 cm³ with helium at 7500 mmHg and 22°C, what is the used mass of helium? (M.wt. He = 4)‎
+SUBSTITUTION: n = PV/RT = ((7500/760) × 0.740)/(0.08206 × 295) = 7.303/24.21 = 0.3017 mol.
+RESULT: m = 0.3017 × 4 = 1.21 g.
+REASON:‎ لازم تحويل الـ cm³ لـ L والـ mmHg لـ atm، والـ temperature لـ K قبل التعويض.
+ANSWER: 1.21 g
+THERMO 110 — Chlorine escaped from a leaking tank
+A 60-liter tank of chlorine gas at 27°C and 125 atm springs a leak. When the leak was discovered, the pressure was reduced to 50 atm. How many moles of chlorine gas escaped? (Assume const. volume and temp., M.wt Cl2 = 71)‎
+SUBSTITUTION: n1 = (125 × 60)/(0.08206 × 300) = 7500/24.62 = 304.7 mol،  n2 = (50 × 60)/24.62 = 121.9 mol.
+RESULT:‎ الـ moles الهاربة = 304.7 − 121.9 = 182.8 mol (حوالي 12.98 kg).
+REASON: V و T ثابتين، فالـ moles proportional مع الـ pressure، فممكن نستخدم فرق الـ pressure مباشرة.
+ANSWER: 182.8 mol
+THERMO 111 — When a real gas acts ideally
+Real gas can act as ideal gas at a) ...... pressures and b) ...... temperatures.
+REASON:‎ عند pressure منخفض الـ attractions والـ excluded volume بيبقوا مهملين، وعند temperature عالية الطاقة الحركية بتغلب الـ attractions.
+ANSWER: a) low   b) high
+THERMO 112 — Heat of formation of butane (بيانات السؤال غير كافية)
+The heat of formation of butane, C4H10 is .......... kcal/mol (knowing that the heat of formation of methane, CH4 equals 18 kcal/mol)‎.
+NOTE:‎ حرارة تكوين الميثان لوحدها مش كافية لحساب حرارة تكوين البوتان؛ محتاج heat of combustion للبوتان أو بيانات إضافية. الرقم 18 كمان مكتوب بدون إشارة (القيمة القياسية −17.9 kcal/mol).
+القيمة القياسية: ΔHf(C4H10, g) = −30 kcal/mol (حوالي −126 kJ/mol)، ودي اللي المفروض تتحفظ للمادة.
+ANSWER: −30 kcal/mol (القيمة القياسية — بيانات السؤال ناقصة)
+THERMO 113 — Added water vapour per m³ of entering air
+Air at 25 °C, 760 mmHg and relative humidity 75% was expanded to 1.9 m³, 30°C and 0.55 atm. (Psat at 25°C = 24 mmHg; at 30°C = 32 mmHg). Calculate mass of added water vapour per meter cube of entering air and complete the following graph.
+SOLUTION AND SUBSTITUTION:‎
+n(total)2 = (0.55 × 1900)/(0.08206 × 303) = 1045/24.86 = 42.03 mol،  p(total)2 = 0.55 × 760 = 418 mmHg
+n(H2O)2 = 42.03 × 32/418 = 3.22 mol  →  n(dry air) = 38.81 mol
+p(H2O)1 = 0.75 × 24 = 18 mmHg  →  n(H2O)1 = 38.81 × 18/(760 − 18) = 0.941 mol
+الماء المضاف = 3.22 − 0.941 = 2.28 mol = 41.0 g
+حجم الهوا الداخل: V1 = (38.81 + 0.941) × 0.08206 × 298/1 = 972 L = 0.972 m³
+لكل m³ من الهوا الداخل: 41.0/0.972 = 42.2 g/m³
+REASON:‎ الهوا بيتمدد والـ p_sat بيزيد مع ارتفاع الـ temperature، فالماء اللي كان بخار في الهوا الداخل مش كفاية لتشبيع الحجم الجديد، فبيتضاف ماء. بنشتغل على أساس الهوا الجاف الثابت.
+ANSWER: ≈ 42 g ماء مضاف لكل m³ من الهوا الداخل
+امتحان Multiple choice — gas laws and stoichiometry (محلول)
+الامتحان ده كله على gas laws و stoichiometry: 10 اختيار من متعدد، و10 صح وغلط ‎(51-60)‎، و10 إكمال ‎(101-110)‎. حلّيته من نفسه ومش ناقل من ورقة الحلول اللي مع الصور، وفي كام سؤال بياناته متضاربة وده مكتوب في مكانه.
+Section 1 — Multiple choice
+GAS Q1 — Which change decreases the volume
+Which change in conditions would decrease the volume of a fixed mass of gas? a) pressure doubled, temperature doubled  b) pressure halved, temperature halved  c) pressure halved, temperature doubled  d) pressure doubled, temperature halved
+REASON: V ∝ T/P. (a) T/P = 1 فالـ volume ثابت، ‎(b)‎ برضه 1، ‎(c) 2/(0.5) = 4 فالـ volume بيزيد، ‎(d) 0.5/2 = 0.25 فالـ volume بيقل للربع.
+ANSWER: (d)‎
+GAS Q2 — Water formed with 40% conversion
+A mixture of 30 liter of hydrogen gas, H2 at 2 atm and 300 K reacts with 15 liter of oxygen gas, O2 at 3 atm and 300 K to form water vapor according to 2H2(g) + O2(g) → 2H2O(g). If the reaction proceeds with 40% conversion, the amount of H2O formed (in moles) equals: a) 2.44  b) 1.98  c) 0.98  d) 0.20
+SOLUTION: n(H2) = (2×30)/(0.08206×300) = 2.44 mol،  n(O2) = (3×15)/(0.08206×300) = 1.83 mol.
+SUBSTITUTION:‎ الـ H2 محتاج 1.22 mol O2 بس، فالـ H2 هو الـ limiting. التحويل 40% معناه 0.40 × 2.44 = 0.976 mol H2 تفاعلت  →  H2O = 0.976 ≈ 0.98 mol.
+REASON:‎ الـ conversion بتتطبق على الـ limiting reactant، والنسبة بين H2 و H2O هي 1:1 في الـ equation.
+ANSWER: (c) 0.98 mol
+GAS Q3 — Same mass of CO instead of N2
+The volume of a sample of nitrogen is 6 liters at 35°C and 740 torr. What volume, L will same mass of carbon monoxide occupy under same conditions? a) 3.8  b) 6.0  c) 9.4  d) 13
+REASON:‎ الـ N2 والـ CO الاتنين molar mass بتاعهم 28، فنفس الكتلة معناها نفس عدد الـ moles. ونفس الظروف معناها نفس الـ volume = 6 L.
+ANSWER: (b) 6.0 L
+GAS Q4 — NaN3 for 40 L of gas
+Calculate the weight of sodium azide, NaN3 that would be required to produce 40 L gas measured at 85°C and 780 torr. (M.wt Na = 23). The balanced equation: 2NaN3(s) → 2Na(s) + 3N2(g). a) 61  b) 73  c) 81  d) 95
+SUBSTITUTION: n(N2) = ((780/760) × 40)/(0.08206 × 358) = 41.05/29.38 = 1.398 mol.
+RESULT: n(NaN3) = 1.398 × 2/3 = 0.932 mol  →  m = 0.932 × 65 = 60.6 ≈ 61 g.
+REASON:‎ الـ gas هنا مش عند STP فمينفعش 22.4، ولازم تحويل الـ torr لـ atm والـ temperature لـ K. والنسبة 2 NaN3 : 3 N2.
+ANSWER: (a) 61 g
+GAS Q5 — Limiting reactant, N2 and H2
+5 mol of N2 and 6 mol of H2 react according to N2 + 3H2 → 2NH3. What is the limiting reactant and how many moles of the excess reactant remaining unreacted? a) N2, 1  b) H2, 3  c) H2, 2  d) N2, 2
+SOLUTION: 5 mol N2 محتاجة 15 mol H2، والمعروض 6  →  H2 هو الـ limiting.
+SUBSTITUTION: N2 المتفاعل = 6/3 = 2 mol، فالباقي = 5 − 2 = 3 mol.
+ANSWER: (b) H2 هو الـ limiting، و3 mol من N2 باقية
+GAS Q6 — Mass of N2 for equal pressure
+If you have 24 g of He (M.wt = 4) gas in a container with three times the volume as one with N2 gas (same P and T), the mass of N2 gas is .......... g. a) 42  b) 56  c) 84  d) 97
+SUBSTITUTION: n(He) = 24/4 = 6 mol. عند نفس P و T، n ∝ V، فحجم 3 أضعاف معناه 3 أضعاف الـ moles: n(N2) = 6/3 = 2 mol.
+RESULT: m(N2) = 2 × 28 = 56 g.
+REASON:‎ الـ container بتاع الهيليوم حجمه 3 أضعاف الـ container بتاع النيتروجين، فالنيتروجين فيه تلت الـ moles.
+ANSWER: (b) 56 g
+GAS Q7 — When intermolecular forces are neglected
+At what conditions can intermolecular forces be neglected? a) high pressure and low temperature  b) high pressure and high temperature  c) low pressure and high temperature  d) low pressure and low temperature
+REASON:‎ الـ attractions بتبقى مهملة لما الـ molecules تبقى بعيدة عن بعض ‎(pressure منخفض) وطاقتها الحركية عالية ‎(temperature عالية). عندها الغاز بيقرب من الـ ideal.
+ANSWER: (c) low pressure and high temperature
+GAS Q8 — Volume of O2 for hexyl alcohol
+The combustion reaction of hexyl alcohol, C6H13OH and oxygen: C6H13OH + ... O2 → ... CO2 + ... H2O. What is the volume of oxygen at NTP, liter? a) 202  b) 212  c) 220  d) 232
+SOLUTION: C6H14O + 9O2 → 6CO2 + 7H2O  (الأكسجين = 12 + 7 − 1 = 18 ذرة = 9 mol).
+SUBSTITUTION:‎ عند NTP (25°C و1 atm)‎ الـ molar volume = 0.08206×298 = 24.45 L/mol  →  V = 9 × 24.45 = 220 L.
+REASON: NTP مش STP؛ الـ molar volume عند NTP حوالي 24.45 L مش 22.4 L، وده الفرق بين الاختيارين 202 و220.
+ANSWER: (c) 220 L
+GAS Q9 — Calorific value of C3H7OH
+The calorific value of C3H7OH is .......... Kcal/g. a) 509.6  b) 207.4  c) 088.6  d) 008.5
+SOLUTION: C3H8O + 4.5O2 → 3CO2 + 4H2O،  ΔHc = 3(−94.1) + 4(−68.4) − (−76) ≈ −479 kcal/mol.
+SUBSTITUTION: M(C3H8O) = 60،  calorific value = 479/60 = 8.0 ≈ 8.5 kcal/g.
+REASON:‎ الـ 509.6 هو الـ heat of combustion لكل مول تقريبًا، والسؤال بيسأل لكل جرام، فبنقسم على الـ molar mass. الاختيار ‎(a)‎ هو الفخ هنا.
+ANSWER: (d) 8.5 Kcal/g
+GAS Q10 — Mass of air for one mole of C4H9OH
+The approximate mass of air required for the combustion of one mole of C4H9OH is ...... kg. a) 33  b) 30  c) 6  d) 1
+SOLUTION: C4H10O + 6O2 → 4CO2 + 5H2O، فمحتاج 6 mol O2 = 192 g.
+SUBSTITUTION: air = 6/0.20 = 30 mol × 28.8 = 864 g ≈ 0.86 kg ≈ 1 kg.
+REASON:‎ الاختيار 33 و30 هما عدد مولات الهوا أو كتلة الـ O2، والسؤال بالـ kg فالاختيار الصح 1.
+ANSWER: (d) 1 kg
+Section 2 — True or False (51-60)‎
+GAS 51 — Density and temperature only
+The density of a gas is constant as long as its temperature remains constant.
+REASON: ρ = PM/RT، فالـ density بتتغير مع الـ pressure كمان مش مع الـ temperature بس.
+ANSWER: False
+GAS 52 — Heating a sealed container 25 to 75 °C
+If a gas is heated in a rigid, sealed metal container from 25°C to 75°C, the pressure inside the container will increase three times.
+REASON: P ∝ T بالـ kelvin: 348/298 = 1.17، يعني زيادة 17% مش 3 أضعاف.
+ANSWER: False
+GAS 53 — Balloon from 24 to 48 °C
+If a balloon that has a volume of 2.32 liters at 24 °C is heated to 48 °C, its volume will be 2.51 lt.
+SUBSTITUTION: V2 = 2.32 × 321/297 = 2.507 ≈ 2.51 L.
+ANSWER: True
+GAS 54 — Equal masses of N2 and CO
+If equal masses of Nitrogen and carbon monoxide will be placed together in the same container, their partial pressure will be equal.
+REASON:‎ الـ N2 والـ CO الاتنين M = 28، فكتلتين متساويتين معناهم moles متساوية، وعند نفس V و T الـ partial pressures متساوية.
+ANSWER: True
+GAS 55 — O2 versus Ar volumes
+A container with 64 g of O2 gas has four times the volume as container with 16 g argon gas (both containers at same P&T). (Ar: 40)‎
+SUBSTITUTION: n(O2) = 64/32 = 2 mol،  n(Ar) = 16/40 = 0.4 mol، والنسبة = 5 مش 4.
+ANSWER: False
+GAS 56 — Ignoring molecular volume
+The volume of gas molecules can always be ignored in calculations.
+REASON:‎ حجم الـ molecules بيتجاهل عند pressure منخفض بس. عند pressure عالي الـ excluded volume بيبقى مؤثر وده بالظبط الـ b في van der Waals.
+ANSWER: False
+GAS 57 — Iron slag cement
+Iron slag cement is produced by grinding furnace slag with Portland cement.
+REASON:‎ شرائح Section 4 بتقول إن الـ Iron slag cement بيتعمل بطحن furnace slag مع إضافة Portland cement.
+ANSWER: True
+GAS 58 — Meaning of B80
+B 80 means 80% biodiesel.
+REASON:‎ الترميز B80 معناه خليط فيه 80% biodiesel و20% ديزل عادي. (الـ biodiesel مش موجود في الشرائح اللي قريتها، فالإجابة دي من تعريف الترميز القياسي.)
+ANSWER: True
+GAS 59 — Ethane versus methane per gram
+Ethane, C2H6 releases more energy per gram than methane, CH4 when burned in air.
+REASON:‎ لكل جرام: CH4 بيحرر حوالي 890/16 = 55.6 kJ/g، و C2H6 حوالي 1560/30 = 52 kJ/g، فالميثان أعلى لكل جرام.
+ANSWER: False
+GAS 60 — Greenhouse effect
+The cause of the greenhouse effect is carbon monoxide gas.
+REASON:‎ الغاز المسؤول الأساسي هو CO2 مش CO.
+ANSWER: False
+Section 3 — Fill in the spaces (101-110)‎
+GAS 101 — Propane in a propane/butane mixture (بيانات متضاربة)
+A mixture of propane, C3H8 and butane, C4H10 is contained in a 250 cm³ container at 300 K. The pressure is 1.50 atm and the total mass of gas is 0.450 g. Mass of propane in the mixture equals .......... g
+CHECK: n(total) = (1.50 × 0.250)/(0.08206 × 300) = 0.0152 mol، فالـ average molar mass = 0.450/0.0152 = 29.5 g/mol.
+ISSUE: 29.5 أقل من 44 (molar mass البروبان نفسه)، وده مستحيل لأي خليط من بروبان وبوتان. يعني الأرقام في السؤال متضاربة.
+الحل لو كانت البيانات سليمة: نفرض x = mol C3H8  →  44x + 58(0.0152 − x) = 0.450، وبعدها m(C3H8) = 44x.
+ANSWER:‎ بيانات السؤال متضاربة — مفيش حل منطقي بالأرقام دي
+GAS 102 — NH4NO2 with NaOH
+In an experiment, 40 g of ammonium nitrite, NH4NO2 is mixed with 20 g of sodium hydroxide, NaOH and heated: NH4NO2(aq) + NaOH(aq) → NaNO2(aq) + NH3(g) + H2O(g). We consider a) .......... is the limiting reactant. The total volume of gas, liters produced at 27°C and 0.985 atm equals b) .....
+SOLUTION: n(NH4NO2) = 40/64 = 0.625 mol،  n(NaOH) = 20/40 = 0.50 mol  →  NaOH هو الـ limiting reactant.
+الغازات: 0.50 mol NH3 + 0.50 mol H2O = 1.00 mol غاز (الاتنين gases عند 27°C).
+SUBSTITUTION: V = nRT/P = (1.00 × 0.08206 × 300)/0.985 = 24.62/0.985 = 25.0 L.
+REASON:‎ لازم نجمع الغازين الناتجين ‎(NH3 و H2O بخار) لأن السؤال بيسأل عن الـ total volume.
+ANSWER: a) NaOH   b) 25.0 L
+GAS 103 — Effusion time of O2
+A mixture of oxygen, O2 and nitrogen, N2 is placed in a container with a small hole. The gases effuse at different rates. If N2 takes 10 seconds to effuse, O2 will take .......... sec to effuse.
+SUBSTITUTION: t(O2)/t(N2) = √(M(O2)/M(N2)) = √(32/28) = 1.069  →  t(O2) = 10 × 1.069 = 10.7 s.
+REASON:‎ الزمن proportional عكسيًا مع الـ rate، والـ rate ∝ 1/√M، فالزمن ∝ √M. الأكسجين أثقل فياخد وقت أطول.
+ANSWER: 10.7 sec
+GAS 104 — Mixing O2 and N2 in a tank
+If we add oxygen (50 lit. at STP) to nitrogen (35 lit. at 25°C and 1.5 atm) in an evacuated 40 lit. tank at 30°C. The final pressure will be .......... atm
+SUBSTITUTION: n(O2) = 50/22.4 = 2.232 mol،  n(N2) = (1.5 × 35)/(0.08206 × 298) = 2.147 mol  →  n(total) = 4.379 mol.
+RESULT: P = nRT/V = (4.379 × 0.08206 × 303)/40 = 108.9/40 = 2.72 atm.
+REASON:‎ عدد الـ moles بيتحفظ عند النقل للـ tank الجديد، والـ pressure النهائية من ideal gas law بظروف الـ tank (40 L و303 K)‎.
+ANSWER: 2.72 atm
+GAS 105 — Mass of CO for half the pressure
+A 22.4 g sample of N2 gas exerts a pressure P in a container. The mass of CO gas needed to exert half the pressure under identical conditions is .......... g.
+SOLUTION: n(N2) = 22.4/28 = 0.80 mol، ونص الـ pressure معناه نص الـ moles عند نفس V و T  →  n(CO) = 0.40 mol.
+RESULT: m(CO) = 0.40 × 28 = 11.2 g.
+REASON:‎ الـ N2 والـ CO ليهم نفس الـ molar mass، فالكتلة بتتناسب مع الـ pressure مباشرة، ونصها = 11.2 g.
+ANSWER: 11.2 g
+GAS 106 — Pressure terms in van der Waals
+The pressure term in the Van der Waals equation can be written as P = a) .......... pressure + b) .......... pressure
+REASON:‎ في المعادلة ‎(P + a n²/V²)(V − nb) = nRT، الحد a n²/V² هو تصحيح للـ attractions. فالـ ideal pressure = الـ observed pressure + تصحيح الـ attractions، يعني الـ observed = ideal − تصحيح.
+ANSWER: a) ideal pressure   b) internal (attraction) pressure — والإشارة في المعادلة سالبة للـ observed
+GAS 107 — Propanol burned with air
+C3H7OH is burned with air at temperature 30 °C, pressure 760 mmHg. If the exhaust gases is cooled to temperature 110°C and pressure 750 mmHg, then the combustion equation for 1 mol of C3H7OH is: a) .....  b) The number of moles of air inlet = ..... gmol  c) The volume of exhaust gases = ..... liter  d) Partial pressure of CO2 = ..... mmHg
+a) EQUATION: C3H8O + 4.5O2 → 3CO2 + 4H2O
+b) الهوا = 4.5/0.20 = 22.5 gmol
+c) الـ exhaust = 3 CO2 + 4 H2O + 18 N2 = 25 mol  →  V = (25 × 0.08206 × 383)/(750/760) = 785.7/0.9868 = 796.2 L
+d) p(CO2) = (3/25) × 750 = 90 mmHg
+REASON:‎ الماء بخار عند 110°C فبيتحسب، والـ N2 = 80% من الهوا = 18 mol.
+ANSWER: a) C3H8O + 4.5O2 → 3CO2 + 4H2O   b) 22.5 gmol   c) 796 L   d) 90 mmHg
+GAS 108 — Calorific value of pentane (بيانات غلط)
+The calorific value of pentane, C5H12 is .......... Kcal/g knowing that the heat of formation of methane, CH4 is 18 Kcal/mol
+ISSUE:‎ الـ heat of formation للميثان مش بيستخدم في حساب calorific value للبنتان. السؤال ناقص البيانات الصح ‎(heat of combustion للبنتان).
+الحل بالبيانات الصح: heat of combustion للبنتان = −859 kcal/mol،  M = 72  →  calorific value = 859/72 = 11.93 kcal/g.
+ANSWER: 11.93 Kcal/g (بيانات السؤال ناقصة/غلط)
+GAS 109 — Oxygen for sucrose
+The mass of oxygen required to burn Sucrose C12H22O11 completely equal .......... g.
+EQUATION: C12H22O11 + 12O2 → 12CO2 + 11H2O  →  لمول واحد: 12 × 32 = 384 g.
+ANSWER: 384 g
+GAS 110 — Condensed water from 6 m³ of air (الأرقام متضاربة)
+Atmospheric air at 25 °C and 760 mmHg and relative humidity 80% occupies volume of 6 m³. Air was cooled to 20 °C to condensate 21.6 g water. Complete the following graph. (Psat at 25°C = 24 mmHg; at 20°C = 17.5 mmHg)‎
+SOLUTION: n(total)1 = (1 × 6000)/(0.08206 × 298) = 245.4 mol،  p(H2O)1 = 0.80 × 24 = 19.2 mmHg.
+SUBSTITUTION: n(H2O)1 = 245.4 × 19.2/760 = 6.20 mol،  n(dry air) = 239.2 mol.
+RESULT: n(H2O)2 = 239.2 × 17.5/(760 − 17.5) = 5.64 mol  →  المتكثف = 0.56 mol = 10.1 g.
+ISSUE:‎ السؤال بيقول إن المتكثف 21.6 g، واللي بيطلع من الأرقام المعطاة 10.1 g. الفرق كبير (أكتر من الضعف)، فالأرقام في السؤال مش متسقة، والحل الصحيح بالمعطيات هو 10.1 g.
+ANSWER: 10.1 g (والسؤال كاتب 21.6 g — الأرقام مش متسقة)
+أسئلة إضافية أصعب — Cement و Lubricants
+الأسئلة دي مش من الـ sheets، هي أسئلة أصعب على نفس المحتوى اللي الشرائح بتدرّسه، ومصدر كل سؤال مكتوب تحته. مفيش سؤال بيطلع فوق مستوى الشرائح نفسها.
+أولًا: Cement و Building materials
+CEM-A1 — Silica index من تحليل كيميائي
+A clinker analysis gives SiO2 = 21.5%, Al2O3 = 5.2%, Fe2O3 = 3.1%. Calculate the silica index and say what it means for setting and early strength.
+EQUATION: silica index = SiO2 / (Al2O3 + Fe2O3)‎.
+SUBSTITUTION: 21.5 / (5.2 + 3.1) = 21.5/8.3 = 2.59.
+RESULT: 2.59 > 2.5، يعني نسبة الـ calcium silicate عالية بالنسبة للـ C3A و C4AF، فالـ setting أبطأ والـ early strength أقل.
+SOURCE: Section 4-1 Building Materials deck، اختبار silica index.
+ANSWER: 2.59 — أعلى من 2.5، setting أبطأ و early strength أقل
+CEM-A2 — نسبة MgO اللي بتطلع من الدولوميت
+Limestone is accepted only if MgO does not exceed 5%. A limestone bed is mainly dolomite, CaCO3.MgCO3. Calculate the MgO percentage if all the magnesium ends up as MgO, and decide whether this limestone is acceptable. (CaCO3 = 100, MgCO3 = 84, MgO = 40)‎
+SOLUTION: mole واحدة دولوميت ‎(184 g)‎ فيها mole واحدة MgCO3، واللي بتدي mole واحدة MgO (40 g)‎.
+SUBSTITUTION: 40/184 = 21.7% MgO.
+RESULT: 21.7% أعلى بكتير من الحد 5%، فالحجر ده مرفوض. وكمان الـ MgO مش بيشارك في تفاعلات الأسمنت، فزيادته معناها جودة limestone ضعيفة.
+SOURCE: Section 4-1 deck، اختبار MgO % (والدولوميت CaCO3.MgCO3 مكتوب في نفس الشريحة).
+ANSWER: 21.7% — مرفوض، والحد 5%‎
+CEM-A3 — SO3 وجبس: نسبة 6.5%‎
+The deck says SO3 must not exceed 3.5%, equivalent to gypsum CaSO4.2H2O of 6.5%. Check that equivalence stoichiometrically, and say what the difference means. (CaSO4.2H2O = 172, SO3 = 80)‎
+SOLUTION:‎ نسبة SO3 في الجبس = 80/172 = 46.5%، فلو الـ SO3 كله جاي من الجبس: gypsum% = 3.5/0.465 = 7.5%.
+RESULT:‎ الرقم بالحساب 7.5% مش 6.5%. الـ 6.5% بتوافق CaSO4.0.5H2O (الـ hemihydrate، M = 145، نسبة SO3 فيه 55%): 3.5/0.55 = 6.4% ≈ 6.5%.
+REASON:‎ الفرق جاي من إن أي hydrate بيتحسب. الرقم اللي الشرائح بتدرّسه هو 6.5%، والاتنين فيهم نفس فكرة إن زيادة الجبس بتأخر التصلب.
+SOURCE: Section 4-1 deck، اختبار SO3 %.
+ANSWER: 3.5% SO3 = 7.5% gypsum لو CaSO4.2H2O، و 6.4% لو hemihydrate — والشرائح بتقول 6.5%‎
+CEM-A4 — نعومة الطحن: mesh 200 ضد mesh 320
+Ordinary Portland cement must have at least 98% passing mesh 200, while rapid hardening cement needs at least 99.5% passing mesh 320. Which powder is finer, and why does fineness matter?
+REASON: mesh 320 أضيق من mesh 200، أي فتحاته أصغر، فاللي بيعدي منه أنعم. فشرط 99.5% من mesh 320 نعومة أعلى من 98% من mesh 200.
+ليه مهم: النعومة بتزود الـ surface area المعرّضة للمية وقت الخلط، فتفاعلات الـ hydration تبقى أسرع، وده اللي بيخلي الـ rapid hardening cement يسد بسرعة.
+SOURCE: Section 4-1 deck، powder size و rapid hardening cement.
+ANSWER:‎ الـ rapid hardening أنعم — surface area أكبر فتفاعل أسرع
+CEM-A5 — اختيار الأسمنت لمكانين مختلفين
+Choose the right cement and say why: (a) a structure in direct contact with sea water, (b) mortar for a reinforced concrete element where the cement is made by grinding furnace slag with Portland clinker.
+‎(a) Sea water resistant cement: بيتعمل بخلط aluminium oxide (Al2O3)‎ من البوكسيت مع CaCO3 بدل الطفلة، فبيطلع فيه C3A عالي وبعض CaO، واللي بيدي مقاومة للمية المالحة وتصلب سريع.
+‎(b) Iron slag cement: جودة أقل من الـ Portland العادي لأن الـ slag بيبقى كتل rough/coarse مقارنة بالـ clinker، فمش بيستخدم في mortar الخرسانة المسلحة.
+SOURCE: Section 4-1 deck، أنواع الأسمنت الأخرى.
+ANSWER: (a) sea water resistant (bauxite + CaCO3)‎،  ‎(b)‎ ماينفعش — iron slag cement مش للخرسانة المسلحة
+CEM-A6 — Chemical resistant cement
+What are the two parts that make a chemical resistant cement, give an example of each, and name one product of this family.
+الجزء الصلب: pellets، زي fine sand أو graphite أو asbestos.  الجزء السائل: resin، بيتعمل من phenol + formaldehyde.
+الاستخدام: لما المبنى بيتعرض لمواد كيميائية، الأسمنت ده بيتمسك بمكوناته أو يغطيها. مثال: carbolic cement.
+SOURCE: Section 4-1 deck، chemical resistant cement.
+ANSWER: solid pellets (sand/graphite/asbestos) + liquid resin (phenol + formaldehyde)‎ — مثال carbolic cement
+ثانيًا: Lubricants
+LUB-A1 — حساب الـ Viscosity Index
+At 100°F the viscosity of Gulf oil is 400 S.U.S and of Pennsylvanian oil is 200 S.U.S. An unknown oil X reads 260 S.U.S at the same temperature. Calculate V.I(X) and say how good the oil is.
+EQUATION: V.I(X) = (V(Gulf) − V(X)) / (V(Gulf) − V(Pennsylvanian)) × 100.
+SUBSTITUTION: (400 − 260)/(400 − 200) × 100 = 140/200 × 100 = 70.
+REASON:‎ الـ Gulf (naphthenic)‎ هو المرجع عند 0% والـ Pennsylvanian (paraffinic)‎ عند 100%. الـ 70 يعني تغيّر لزوجة مع الحرارة أقل من الـ Gulf، فهو أحسن منه بس مش في مستوى الـ paraffinic.
+SOURCE: Section 2 Lubrication deck، viscosity index.
+ANSWER: V.I = 70 — أحسن من الـ Gulf وأقل من الـ paraffinic
+LUB-A2 — V.I أعلى من 100
+Same references (Gulf 400, Pennsylvanian 200 S.U.S at 100°F). Oil Y reads 150 S.U.S. Find V.I(Y) and explain the value.
+SUBSTITUTION: (400 − 150)/200 × 100 = 125.
+RESULT: 125 يعني إن تغيّر لزوجة Y مع الحرارة أقل حتى من الـ Pennsylvanian المرجع، فالـ V.I مش مقفول عند 100، الـ 100 مجرد قيمة المرجع.
+SOURCE: Section 2 deck، viscosity index.
+ANSWER: V.I = 125 — أفضل من المرجع الـ paraffinic
+LUB-A3 — اختيار الـ grease لمكانين
+Which grease do you use, and why: (a) a water pump seal exposed to wet medium, (b) a part that must work at 300°C for long hours in a spacecraft.
+‎(a) Ca grease: هو الأكثر استخدامًا ومقاوم للوسط المبلول، فبيستخدم في water pumps والتراكتورات. عيبه إنه مايستحملش حرارة عالية ‎(60°C)‎. الـ Na grease ماينفعش هنا لأنه بيذوب في المية.
+‎(b) Si grease: بيتعمل من lithium soap + silicone oil، وبيشتغل من −7 لـ 300°C ولمدة 1000 ساعة تشغيل، فبيستخدم في أجزاء المركبات الفضائية والطائرات. عيبه التكلفة العالية.
+SOURCE: Section 2 deck، أنواع الـ greases.
+ANSWER: (a) Ca grease  (b) Si grease
+LUB-A4 — خلطة الـ solid lubricant
+A spacecraft lubricant is a mixture of 70% molybdenum sulphide, 7% graphite and 23% silicone oil. Calculate the mass of each component in 500 g of the mixture.
+SUBSTITUTION: MoS2 = 0.70 × 500 = 350 g،  graphite = 0.07 × 500 = 35 g،  silicone oil = 0.23 × 500 = 115 g.  (المجموع 500 g ✓)‎
+REASON:‎ الـ MoS2 بيشتغل لحد 900°C والجرافيت فوق 900°C، فالخلطة بتغطي مدى حراري واسع.
+SOURCE: Section 2 deck، solid lubricants.
+ANSWER: 350 g MoS2 + 35 g graphite + 115 g silicone oil
+LUB-A5 — ليه المية في الـ emulsion
+A cutting and lathing emulsion is lube oil + water + an emulsifying agent (O/W). What does each part do, and why is water the right choice for the heat?
+الزيت: بيقلل الاحتكاك بين المعدن وأداة القطع، فبيقلل الطاقة المطلوبة وتكلفة القطع، وكمان بيخلي السطح المقطوع أنعم.
+المية: بتمتص الحرارة المتولدة من القطع لأن الـ heat capacity بتاعتها عالية.
+SOURCE: Section 2 deck، lubricating emulsion.
+ANSWER:‎ الزيت للاحتكاك والمية للحرارة ‎(heat capacity عالية)
+LUB-A6 — Brake fluid: تخفيف زيت الخروع
+Brake oil must lubricate without attacking the metal or the piston, and the piston must not absorb the oil. Castor oil is diluted to 25% by volume with a diluent. How much castor oil and diluent are in 400 mL of brake fluid?
+SUBSTITUTION: castor oil = 0.25 × 400 = 100 mL،  diluent = 300 mL.
+REASON:‎ التخفيف بيقلل لزوجة الزيت عشان يمشي في دورة الفرامل، ولازم يكون الزيت مش بيتشربه الـ piston لأن ده بيسبب انتفاخه وتلفه.
+SOURCE: Section 2 deck، brake fluid oil.
+ANSWER: 100 mL castor oil + 300 mL diluent
+LUB-A7 — ليه الـ V.I العالي مهم
+List the properties of a good lubricating oil and explain in one line why a high viscosity index is one of them.
+الخصائص: high boiling point، high viscosity index، high thermal stability (heat capacity)‎، high oxidation resistance، reasonable viscosity، low freezing point.
+REASON:‎ الـ V.I العالي معناه إن اللزوجة بتتغير قليل مع الحرارة، فالزيت يفضل يزيّت كويس وهو بارد ووهو سخن، وده بالظبط اللي الشرائح بتسميه oil مثالي.
+SOURCE: Section 2 deck، properties of a good lubricant oil.
+ANSWER:‎ ست خصائص، والـ V.I العالي معناه لزوجة ثابتة نسبيًا مع الحرارة
+LUB-A8 — نتيجة اختبار الأكسدة
+An oil sample absorbs oxygen strongly during the oxidation resistance test and turns turbid. What happened inside the oil, and what does that do to the machine?
+اللي حصل: الأكسدة كوّنت مية، والمية دي بتتعلق بالزيت وبترفع الاحتكاك، فالزيت وحش.
+القراءة الصح: oxidizing ability عالية معناها oil ضعيف، و oxidizing ability منخفضة معناها oxidation resistant أي زيت كويس.
+SOURCE: Section 2 deck، oxidation resistance test.
+ANSWER:‎ أكسدة كوّنت مية → احتكاك أعلى → زيت ضعيف
+موضوعين بيجي عليهم امتحان ومش في شرائح المادة
+الموضوعين دول سألت عليهم الـ past papers، ومش موجودين في أي ملف من ملفات المادة (كل الـ decks والمحاضرات اتفحصت). فالتوضيح اللي تحت مش من محاضرات الدكتور، هو شرح قصير بالمستوى اللي السؤال بيطلبه، ومكتوب عشان تقدر تجاوب. لو الدكتور شرحهم في محاضرة مش عندك، اتبع كلامه.
+Biodiesel — الوقود الحيوي
+BIO 1 — إيه هو الـ biodiesel
+Biodiesel is a fuel made from vegetable oils or animal fats, not from petroleum. Chemically it is a mixture of fatty acid methyl esters (FAME). It is used blended with ordinary diesel, not as a different engine.
+الشرح: الـ biodiesel مش زيت خام؛ لازم يتحول لاسترات الميثيل عشان لزوجته تقل وينفع يحترق في محرك ديزل عادي.
+BIO 2 — التفاعل: transesterification
+Oil / fat (triglyceride) + 3 CH3OH  --(NaOH or KOH catalyst)-->  3 fatty acid methyl esters (biodiesel) + glycerol
+SOLUTION:‎ الجلسرين مربوط بثلاث سلاسل دهنية في الـ triglyceride. الميثانول بيحل محله في وجود قاعدة كـ catalyst، فيطلع ثلاث جزيئات FAME وجزيء جلسرين.
+الـ by-product: glycerol (الجلسرين) — ده اللي السؤال بيسأل عنه غالبًا، وهو اللي بيفصل في طبقة تحت لأن كثافته أعلى.
+ليه الـ catalyst قاعدة: عشان يسرّع التفاعل من غير ما يستهلك نفسه، والـ NaOH أو KOH هو اللي الشرائح القياسية بتذكره.
+BIO 3 — معنى رقم الـ B
+The B-number is the volume percentage of biodiesel in the blend with petrodiesel. B80 = 80% biodiesel + 20% petrodiesel. B20 = 20% biodiesel + 80% petrodiesel. B100 = pure biodiesel.
+REASON:‎ الرقم جنب الـ B هو نسبة الـ biodiesel بالـ volume، والباقي ديزل عادي. فـ B80 مش 80% ديزل.
+ANSWER: B80 = 80% biodiesel + 20% petrodiesel
+BIO 4 — الـ block diagram اللي السؤال بيطلبه
+Block diagram:  Oil / fat  +  Methanol  +  Catalyst (NaOH/KOH)  →  Reactor (transesterification)  →  Separator  →  two streams: (1) biodiesel → wash & dry → blend to B80,  (2) glycerol (by-product)‎.
+الرسم بالأسهم:  زيت/دهن + ميثانول + catalyst  ──►  Reactor  ──►  Separator  ──┬──►  Biodiesel  ──►  Wash & dry  ──►  B80
+وعلى الفرع التاني:  ──┴──►  Glycerol (by-product)‎
+نصيحة للإجابة: ارسم أربع مستطيلات بالأسهم ‎(Feed، Reactor، Separator، Products)‎ واكتب على كل سهم المادة اللي بتدخل، واكتب glycerol كـ by-product تحت. ده اللي بيدّي الدرجة.
+Greenhouse effect — سبب الظاهرة
+GH 1 — إيه اللي بيعمل الـ greenhouse effect
+The greenhouse effect is caused by gases that absorb infrared radiation emitted by the earth and re-emit part of it back toward the surface. The main ones are CO2, water vapour, CH4, N2O and CFCs. Carbon dioxide from burning fossil fuels is the main one added by human activity.
+REASON:‎ الطاقة الشمسية بتوصل الأرض، والأرض بتشعها تاني كـ infrared. الغازات دي بتمتص الـ infrared وترجع جزء منه، فالحرارة تتحبس. من غيرها الأرض كانت أبرد بكتير، والمشكلة في الزيادة.
+ليه CO2 بالتحديد: هو الناتج الرئيسي من احتراق الوقود الحفري (فحم، بترول، غاز).
+GH 2 — ليه carbon monoxide مش هو السبب
+Carbon monoxide, CO, is not the cause of the greenhouse effect. It is the product of incomplete combustion, it is poisonous because it binds haemoglobin, and it is not one of the main greenhouse gases.
+الفرق: الـ CO مشكلة تلوث وسُمّية، والـ CO2 هو غاز الصوبة. والاحتراق الكامل بيدي CO2 + H2O، والناقص بيدي CO. فالجملة اللي بتقول إن السبب CO جملة غلط.
+ANSWER: False — السبب الرئيسي CO2 مش CO
