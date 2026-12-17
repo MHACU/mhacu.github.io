@@ -1203,7 +1203,7 @@
       '<span class="fin-badge b-' + esc(it.kind) + '">' + esc(badge) + "</span>";
     if (it.kind === "videos") {
       html += '<div class="fin-video">' + (it.video
-        ? '<video controls playsinline preload="none"' + (it.thumb ? ' poster="./' + esc(it.thumb) + '"' : '') +
+        ? '<video controls playsinline preload="none" poster="./thumbs/' + esc(it.id) + '.jpg"' +
           '><source src="' + esc(mediaSrc(it.video)) + '" type="video/mp4">Your browser cannot play this video.</video>'
         : '<a class="filmlink" href="https://drive.google.com/file/d/' + esc(it.id) + '/view" target="_blank" rel="noopener">' +
           '<span class="fl-play" aria-hidden="true">\u25b6</span><span class="fl-t">Open the film</span>' +
