@@ -25,9 +25,13 @@ a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}im
 .tabs a[aria-current=true]{color:var(--accent);border-color:var(--accent)}
 .brand{flex:0 0 auto;cursor:pointer}
 .brand:hover .signature-mark{opacity:.85}
-@media(max-width:560px){.brand-label span{display:none}}
-@media(max-width:430px){.bar{padding:10px 10px;gap:4px}.brand{gap:0}.brand-label{display:none}.tabs a{padding:0 6px;font-size:15px}.tabs{gap:0}}
-@media(max-width:360px){.tabs a{padding:0 5px;font-size:14px}}
+@media(max-width:640px){.brand-label span{display:none}
+  .bar{padding:10px 10px;gap:4px}.brand{gap:0}
+  .tabs{gap:0}
+  .tabs a{flex-direction:column;justify-content:center;gap:1px;padding:0 7px;font-size:11px;line-height:1.15;min-height:48px}
+  .tabs .ti{font-size:15px;margin-inline-end:0;line-height:1}}
+@media(max-width:780px){.brand-label{display:none}}
+@media(max-width:360px){.tabs a{padding:0 4px;font-size:10px}.tabs .ti{font-size:14px}}
 
 .wrap{max-width:1040px;margin:0 auto;padding:20px 16px 48px}
 .home-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
