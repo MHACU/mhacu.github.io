@@ -8244,7 +8244,7 @@
        "name": "",
        "files": [
         {
-         "id": "1esn2kiYgPrfLl-Lajn-BALStDQjQO2Lz",
+         "id": "1o1R8nCzwGFhXt9H1haFurTucSGnQWxXR",
          "name": "Drawing - 01 - Tangency - every fillet and tangent arc (Lecture 02 + Sheet 02) 🎬.mp4",
          "ext": "mp4",
          "kind": "video",
@@ -8252,15 +8252,15 @@
          "mime": "video/mp4",
          "date": "2026-12-16",
          "date_label": "16 Dec 2026",
-         "web": "https://drive.google.com/file/d/1esn2kiYgPrfLl-Lajn-BALStDQjQO2Lz/preview",
-         "size": 4572116,
+         "web": "https://drive.google.com/file/d/1o1R8nCzwGFhXt9H1haFurTucSGnQWxXR/preview",
+         "size": 7263078,
          "group": "",
-         "download": "https://drive.google.com/uc?export=download&id=1esn2kiYgPrfLl-Lajn-BALStDQjQO2Lz",
-         "preview": "https://drive.google.com/file/d/1esn2kiYgPrfLl-Lajn-BALStDQjQO2Lz/preview",
+         "download": "https://drive.google.com/uc?export=download&id=1o1R8nCzwGFhXt9H1haFurTucSGnQWxXR",
+         "preview": "https://drive.google.com/file/d/1o1R8nCzwGFhXt9H1haFurTucSGnQWxXR/preview",
          "thumb": "thumbs/1esn2kiYgPrfLl-Lajn-BALStDQjQO2Lz.jpg"
         },
         {
-         "id": "1pg2FrpHdxW3bZcBE40VtbRg5XL9bf2cA",
+         "id": "1X0hMRpEhTc7E24eKAAehGUjGNBw1uB9B",
          "name": "Drawing - 02 - Isometric - axes box and ellipse 🎬.mp4",
          "ext": "mp4",
          "kind": "video",
@@ -8268,12 +8268,27 @@
          "mime": "video/mp4",
          "date": "2026-12-16",
          "date_label": "16 Dec 2026",
-         "web": "https://drive.google.com/file/d/1pg2FrpHdxW3bZcBE40VtbRg5XL9bf2cA/preview",
-         "size": 2768651,
+         "web": "https://drive.google.com/file/d/1X0hMRpEhTc7E24eKAAehGUjGNBw1uB9B/preview",
+         "size": 4312390,
          "group": "",
-         "download": "https://drive.google.com/uc?export=download&id=1pg2FrpHdxW3bZcBE40VtbRg5XL9bf2cA",
-         "preview": "https://drive.google.com/file/d/1pg2FrpHdxW3bZcBE40VtbRg5XL9bf2cA/preview",
+         "download": "https://drive.google.com/uc?export=download&id=1X0hMRpEhTc7E24eKAAehGUjGNBw1uB9B",
+         "preview": "https://drive.google.com/file/d/1X0hMRpEhTc7E24eKAAehGUjGNBw1uB9B/preview",
          "thumb": null
+        },
+        {
+         "id": "1a4xrVeV7VmtQ4cTmMMimUpvYUem9NW0c",
+         "name": "Drawing - 03 - Three views - front plan side 🎬.mp4",
+         "ext": "mp4",
+         "kind": "video",
+         "label": "MP4",
+         "mime": "video/mp4",
+         "date": "2026-12-17",
+         "date_label": "17 Dec 2026",
+         "web": "https://drive.google.com/file/d/1a4xrVeV7VmtQ4cTmMMimUpvYUem9NW0c/preview",
+         "size": 4484634,
+         "group": "",
+         "download": "https://drive.google.com/uc?export=download&id=1a4xrVeV7VmtQ4cTmMMimUpvYUem9NW0c",
+         "preview": "https://drive.google.com/file/d/1a4xrVeV7VmtQ4cTmMMimUpvYUem9NW0c/preview"
         },
         {
          "id": "1DxKwHJOREKAAbeWtiBz8LapLNs1wzi4u",
@@ -8454,7 +8469,7 @@
        ]
       }
      ],
-     "count": 13
+     "count": 14
     }
    ],
    "extras": [],
