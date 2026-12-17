@@ -254,6 +254,16 @@
   function emojiSpan(f) {
     return '<span class="femoji" aria-hidden="true">' + esc(nameEmoji(f)) + '</span>';
   }
+  function fmtSize(b) {
+    if (!b) return "";
+    var mb = b / 1048576;
+    return mb >= 1 ? (Math.round(mb * 10) / 10) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
+  }
+  function headingName(f) {
+    var n = shownName(f);
+    var cut = n.replace(/\.[A-Za-z0-9]{2,5}$/, "").trim();
+    return cut || n;
+  }
   function shownHtml(f) {
     return emojiSpan(f) + esc(shownName(f));
   }
@@ -548,10 +558,9 @@
     var html = crumbs(trail) + backLink(back, backLabel);
     html += '<p class="eyebrow"><span class="dot"></span>' + esc(s.num + " · " + s.name) + "</p>";
     var isVideo = !!(f.video || f.kind === "video");
-    html += '<h1 class="viewer-title">' + shownHtml(f) + "</h1>";
-    html += '<p class="viewer-meta">' + esc(sec.title) +
-      (f.group ? " \u203a " + esc(f.group) : "") + " \u00b7 " + esc(f.label) +
-      (f.date_label ? " \u00b7 " + esc(prettyDate(f.date || "")) : "") + "</p>";
+    html += '<h1 class="viewer-title">' + emojiSpan(f) + esc(headingName(f)) + "</h1>";
+    var metaBits = [f.label, fmtSize(f.size), f.date_label ? prettyDate(f.date || "") : ""].filter(Boolean);
+    html += '<p class="viewer-meta">' + esc(metaBits.join(" \u00b7 ")) + "</p>";
     if (f.note) html += '<p class="file-note">' + esc(f.note) + '</p>';
 
     html += '<div class="actions">' +
