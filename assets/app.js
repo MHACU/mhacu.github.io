@@ -1171,32 +1171,29 @@
     var html = crumbs([{ label: "Home", href: "#/" }, { label: "Exam timetable" }]) + backLink("#/", "subjects");
     html += '<p class="eyebrow"><span class="dot"></span>Fall 2026</p>';
     html += "<h1>Exam timetable</h1>";
-    html += '<p class="lede">' + esc(TT.intro || "") + "</p>";
+    html += '<p class="lede">Published 16 December: six of the seven exams, 26 December to 17 January. English sits on 23 December.</p>';
 
     if (ex) {
       html += '<div class="exam-hero"><span class="lbl">Next exam \u00b7 ' + esc(countdownPhrase()) + '</span>' +
         '<div class="who">' + esc(ex.course) + " \u00b7 " + esc(ex.code) + "</div>" +
         '<div class="when">' + esc(ex.day_label) + " \u00b7 " + esc(ex.time_label) + "</div>" +
-        (ex.halls ? '<div class="note">Halls: ' + esc(ex.halls) + (ex.students ? " \u00b7 " + ex.students + " students" : "") + "</div>" : "") +
+        (ex.halls ? '<details class="ex-halls hero"><summary>Halls \u00b7 ' + (ex.students ? ex.students + " students" : "rooms") + '</summary><p>' + esc(ex.halls) + "</p></details>" : "") +
         (ex.note ? '<div class="note">' + esc(ex.note) + "</div>" : "") +
-        '<div class="row"><span class="chip ' + (ex.status === "confirmed" ? "done" : "warm") + '">' +
-        (ex.status === "confirmed" ? "Confirmed" : "Not confirmed") + "</span>" +
-        (ex.id === "eng" ? '<span class="chip his">His sitting</span>' : "") + "</div></div>";
+        (ex.id === "eng" ? '<div class="row"><span class="chip his">His sitting</span></div>' : "") + "</div>";
     }
-    html += '<div class="sechead"><h2>Full schedule</h2><span class="n">\u00b7 07</span></div>';
+    html += '<div class="sechead"><h2>Full schedule</h2></div>';
     html += '<div class="sched">';
     list.forEach(function (e) {
       var isNext = ex && e.id === ex.id;
       html += '<div class="ex' + (isNext ? " next" : "") + (e.date ? "" : " pend") + '">' +
         '<span class="c">' + esc(e.course) + "</span>" +
-        '<span class="st">' + statusChip(e) + "</span>" +
         '<span class="m"><span>' + esc(e.code) + "</span>" +
         (e.date
           ? '<span class="dotsep">\u00b7</span><b>' + esc(e.day_label) + "</b>" +
             '<span class="dotsep">\u00b7</span><span>' + esc(e.time_label) + "</span>"
           : '<span class="dotsep">\u00b7</span><span>date not announced</span>') +
         "</span>" +
-        (e.halls ? '<span class="halls">Halls: ' + esc(e.halls) + (e.students ? " \u00b7 " + e.students + " students" : "") + "</span>" : "") +
+        (e.halls ? '<details class="ex-halls"><summary>Halls \u00b7 ' + (e.students ? e.students + " students" : "rooms") + '</summary><p>' + esc(e.halls) + "</p></details>" : "") +
         (e.note ? '<span class="hnote">' + esc(e.note) + "</span>" : "") +
         "</div>";
     });
