@@ -551,13 +551,10 @@
         btn.setAttribute("aria-expanded", "false");
         return;
       }
-      stage.innerHTML = '<video controls playsinline preload="metadata" poster="./assets/poster.jpg">' +
+      stage.innerHTML = '<video controls playsinline preload="none" poster="./assets/poster.jpg">' +
         '<source src="./intro.mp4?v=8" type="video/mp4">Your browser cannot play this video.</video>';
       stage.hidden = false;
       btn.setAttribute("aria-expanded", "true");
-      var v2 = stage.querySelector("video");
-      var p = v2.play();
-      if (p && p.catch) p.catch(function () {});
     });
   }
 
@@ -797,9 +794,10 @@
         (f.thumb ? ' poster="./' + esc(f.thumb) + '"' : '') + '>' +
         '<source src="' + esc(mediaSrc(f.video)) + '" type="video/mp4">Your browser cannot play this video.</video></div>';
     } else if (f.kind === "video") {
-      shot = '<div class="embed"><iframe src="https://drive.google.com/file/d/' + esc(f.id) +
-        '/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="' +
-        esc(f.name) + '"></iframe></div>';
+      shot = '<a class="filmlink" href="https://drive.google.com/file/d/' + esc(f.id) + '/view" target="_blank" rel="noopener">' +
+        '<span class="fl-play" aria-hidden="true">\u25b6</span>' +
+        '<span class="fl-t">Open the film</span>' +
+        '<span class="fl-d">It plays in Drive, on its own page, when you press it.</span></a>';
     } else if (f.pages) {
       var imgs = "";
       for (var pi = 1; pi <= f.pages; pi++) {
@@ -1207,9 +1205,10 @@
       html += '<div class="fin-video">' + (it.video
         ? '<video controls playsinline preload="none"' + (it.thumb ? ' poster="./' + esc(it.thumb) + '"' : '') +
           '><source src="' + esc(mediaSrc(it.video)) + '" type="video/mp4">Your browser cannot play this video.</video>'
-        : '<div class="embed"><iframe src="https://drive.google.com/file/d/' + esc(it.id) +
-          '/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="' + esc(it.name) + '"></iframe></div>') +
-        '<span class="fin-cap">' + (it.video ? "Played from this site" : "Played from Drive \u00b7 this recording is not copied onto the site") + "</span></div>";
+        : '<a class="filmlink" href="https://drive.google.com/file/d/' + esc(it.id) + '/view" target="_blank" rel="noopener">' +
+          '<span class="fl-play" aria-hidden="true">\u25b6</span><span class="fl-t">Open the film</span>' +
+          '<span class="fl-d">It plays in Drive when you press it.</span></a>') +
+        (it.video ? '<span class="fin-cap">Plays on this site when you press play</span>' : "") + "</div>";
     }
     return html + "</li>";
   }
