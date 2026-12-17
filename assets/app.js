@@ -1519,7 +1519,13 @@
         : parts[0] === "x" && SUBJ[parts[1]] ? "section" : "empty";
       document.documentElement.setAttribute("data-page", pageName);
     }
-    setTab(parts[0] === 'timetable' ? 'timetable' : parts[0] === 'gpa' ? 'gpa' : parts[0] === 'finals' ? 'finals' : parts[0] === 'games' ? 'games' : 'home');
+    var tabName = parts[0] === 'timetable' ? 'timetable' : parts[0] === 'finals' ? 'finals' : 'home';
+    if (parts[0] === 'f') {
+      var fromPath = String(state.from || "").replace(/^#/, "").split("?")[0];
+      if (fromPath === "/finals") tabName = "finals";
+      else if (fromPath === "/timetable") tabName = "timetable";
+    }
+    setTab(tabName);
     if (!parts.length) viewHome();
     else if (parts[0] === 'timetable' && parts.length === 1) viewTimetable();
     else if (parts[0] === 'gpa' && parts.length === 1) viewGpa();
