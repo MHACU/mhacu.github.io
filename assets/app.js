@@ -1214,6 +1214,38 @@
     return html + "</li>";
   }
 
+  function dv(id) { return "https://drive.google.com/file/d/" + id + "/view"; }
+  /* the models we built, each with the paper he sits, the blank sheet and the key on the same row */
+  var FIN_MODELS = {
+    phys: [
+      { name: "Physics \u00b7 Model 1", paper: "1Ku59emIalzVS84xuZQkVb3b1zalQwmLc", sheet: "18z5Mp-BUuyDN3Wudunhe7NLN6-LhfwHD", key: "1ImDz33H2K073WKySl7GoZxo2evAUmJIC", sol: "1eIOYb0yffscZkOlFAV2dzD0A1eo-y-Kg" },
+      { name: "Physics \u00b7 Model 2", paper: "1-a1pRhvb2KDmP5KRqvmGsIxbo2y8pZsy", sheet: "1fpD9qD98WvaenQnrPZODSclZXCDeYJBE", key: "1n6jeN_MlsHhQngwTQQ4f39b9ggHXrwfs", sol: "1LB4KVAljBiWvpBRCoDWHo0N9aPVCUOkp" },
+      { name: "Physics \u00b7 Model 3", paper: "1FnfcJwO7CPch937Z-3xOnsbIdpn2wfXB", sheet: "1PqgrtxuIkZavfSy9hNCUVYOlnGFfNIN0", key: "16AqqPPRNPR4BhRVCt14MZVrXXZPQDpO_", sol: "1OCgGESdCtFOXtqg9i6-0PpA3fRH2Cbjh" },
+      { name: "Physics \u00b7 Model 4", paper: "1y9Y1HpDE9LUTXJctTcOKBvy8SrLcm8J9", sheet: "1OwYXMjE3VzRSRPGxi4syJr3xBmvimumA", key: "1rsVNo20sic8_w8QQPviDSW7OokmniKdn", sol: "1NQGUH8FHLOgdvdF6lVjx0A0bW5eq3IOf" }
+    ],
+    eng: [
+      { name: "English \u00b7 Model 1", paper: "1pFqyY3r6nDdUbwau0WoVLjqyXiw3WTAz", sheet: "1F6AHyApNRD_b9itXpFsqQPqhqiz_Y4OR", key: "12RpDMgUo1EWEiZ8x6u5OYgAac26PyWJK", sol: "13MVXM9HAYJbw78NZeJAkYAqWROBzkeK7" },
+      { name: "English \u00b7 Model 2", paper: "1I2oAAHTFttNE6Xgla6kqjRwOl623HsEM", sheet: "145EDR_dBGhPhoz4kN8pLuRtnDMKviwIu", key: "1IiZHqICmyphitKQSBmCbHBoEKMW42TPD", sol: "13MVXM9HAYJbw78NZeJAkYAqWROBzkeK7" },
+      { name: "English \u00b7 Model 3", paper: "1cSpALzTaKGy_OZrINZofO9C7RAd6TSgB", sheet: "1iarEpNEkb1voCWaHxusDdz6n5V4Tlu-y", key: "1Di44Y9w-1JQ5u9ivHifIqzU2H0lI2SwB", sol: "13MVXM9HAYJbw78NZeJAkYAqWROBzkeK7" }
+    ]
+  };
+  function finModelRow(m) {
+    var h = '<li class="fin-pair"><div class="fin-row"><span class="fin-t">' + esc(m.name) + "</span>" +
+      '<span class="fin-badge b-models">Model</span></div>';
+    h += '<div class="fin-docs">' +
+      '<a class="fin-doc" href="' + esc(dv(m.paper)) + '" target="_blank" rel="noopener">Paper \u00b7 \u0627\u0644\u0627\u0645\u062a\u062d\u0627\u0646</a>' +
+      (m.sheet ? '<a class="fin-doc" href="' + esc(dv(m.sheet)) + '" target="_blank" rel="noopener">Answer sheet</a>' : "");
+    h += "</div>";
+    if (m.key) {
+      h += '<div class="fin-sol"><span class="soltag">Solution \u00b7 \u0627\u0644\u062d\u0644</span>' +
+        '<a href="' + esc(dv(m.key)) + '" target="_blank" rel="noopener">Answer key</a></div>';
+    }
+    if (m.sol) {
+      h += '<div class="fin-sol deep"><span class="fin-deep">Deeper route</span>' +
+        '<a href="' + esc(dv(m.sol)) + '" target="_blank" rel="noopener">Full worked solutions</a></div>';
+    }
+    return h + "</li>";
+  }
   var FIN_DRIVE = {
     phys: { href: "https://drive.google.com/drive/folders/1yBKrqC5ObD1OKkkDkhwyFNukWGxDnY4n",
             note: "Answer sheets, keys and the worked solutions for Models 1, 2 and 3 are in this Drive folder." },
@@ -1267,18 +1299,23 @@
       var sols = s.items.filter(function (it) { return it.kind === "solutions"; });
       var vids = s.items.filter(function (it) { return it.kind === "videos"; });
       var past = s.items.filter(function (it) { return it.kind === "papers"; });
-      var used = {}, rows = "";
-      models.forEach(function (m) { rows += finPair(m, finMatch(m, sols, used)); });
+      var used = {}, rows = "", fixed = FIN_MODELS[s.id] || [];
+      if (fixed.length) {
+        rows = fixed.map(finModelRow).join("");
+      } else {
+        models.forEach(function (m) { rows += finPair(m, finMatch(m, sols, used)); });
+      }
       var leftover = sols.filter(function (sl, i) { return !used[i]; });
+      var spare = fixed.length ? models.concat([]) : [];
       var drive = FIN_DRIVE[s.id];
       hi += '<section class="fin-subj"><div class="fin-head"><b>' + esc(s.name) + '</b><span class="fin-code">' + esc(s.code) + "</span></div>";
       if (drive) {
         hi += '<a class="fin-drive" href="' + esc(drive.href) + '" target="_blank" rel="noopener">' +
           '<b>Solutions for the models</b><span>' + esc(drive.note) + '</span><span class="go">Open the folder \u2192</span></a>';
       }
-      if (!models.length) {
+      if (!models.length && !fixed.length) {
         hi += '<p class="fin-note">No model paper for this course is in the Drive yet. The past papers below are what exists.</p>';
-      } else {
+      } else if (rows) {
         hi += '<ul class="fin-list">' + rows + "</ul>";
       }
       if (leftover.length) {
@@ -1291,10 +1328,11 @@
         hi += '<p class="fin-sub">The answers on film \u00b7 \u0627\u0644\u062d\u0644</p><ul class="fin-list">' + vids.map(finCard).join("") + "</ul>";
       }
       hi += "</section>";
-      if (past.length) {
-        archN += past.length;
+      var archItems = past.concat(spare);
+      if (archItems.length) {
+        archN += archItems.length;
         arch += '<section class="fin-subj"><div class="fin-head"><b>' + esc(s.name) + '</b><span class="fin-code">' + esc(s.code) + "</span></div>" +
-          '<ul class="fin-list">' + past.map(finCard).join("") + "</ul></section>";
+          '<ul class="fin-list">' + archItems.map(finCard).join("") + "</ul></section>";
       }
     });
     if (!hi) hi = '<p class="fin-empty">Nothing in the high-yield set for this subject yet.</p>';
