@@ -280,43 +280,52 @@
       '<span class="fsub">' + (f.note ? esc(f.note) + ' \u00b7 ' : '') + esc(f.date ? prettyDate(f.date) : 'Date not listed') + '</span></span>' + badge(f) + '</a>';
   }
 
-  /* ---------- the five shelves every course uses ---------- */
+  /* ---------- the three sections every course uses ---------- */
   var SHELF_SUBJECTS = { eng: true };   /* English is the worked example; add the rest once it is signed off */
   var SHELVES = [
-    { id: "v-lectures", num: "01", title: "Lectures and videos", blurb: "The teaching films, one folder per unit." },
-    { id: "v-papers", num: "02", title: "Papers and models", blurb: "What you attempt: papers, models, question banks." },
-    { id: "v-solutions", num: "03", title: "Solutions", blurb: "The answers, kept apart from the papers on purpose." },
-    { id: "v-summaries", num: "04", title: "Summaries and formula sheets", blurb: "Notes, revision sheets, formula and keywords." },
-    { id: "v-books", num: "05", title: "Textbook and references", blurb: "The book itself and further reading." }
+    { id: "v-summaries", num: "01", title: "\u0645\u0644\u062e\u0635\u0627\u062a \u0648\u0642\u0648\u0627\u0646\u064a\u0646", sub: "Summaries and formula sheets", blurb: "Notes, revision sheets, formula sheets and keyword lists. Start here." },
+    { id: "v-papers", num: "02", title: "\u0627\u0645\u062a\u062d\u0627\u0646\u0627\u062a \u0648\u0634\u064a\u062a\u0627\u062a \u0648\u062d\u0644\u0648\u0644", sub: "Papers, sheets and solutions", blurb: "What you attempt. Each solution sits directly under its paper, labelled." },
+    { id: "v-videos", num: "03", title: "\u0641\u064a\u062f\u064a\u0648\u0647\u0627\u062a \u0648\u0645\u0648\u0627\u062f \u0645\u0633\u0627\u0639\u062f\u0629", sub: "Films and help material", blurb: "The teaching films and the word videos, unit by unit." }
   ];
+  var BOOKS_OUT = /textbook|references?\b|back matter|front matter|alice in wonderland/;
+  function isVideoFile(f, group) {
+    return f.kind === "video" || f.video || /\.(mp4|mov|m4v)$/i.test(String(f.name || "")) || /video/i.test(String(group || ""));
+  }
+  function isSolution(f, group) {
+    var all = (String(f.name || "") + " " + String(group || "")).toLowerCase();
+    return /solution|solved|answer key|answers\b|\u062d\u0644\u0648\u0644|\u0627\u0644\u062d\u0644/.test(all);
+  }
   function shelfOf(f, sec, group) {
     var n = String(f.name || "").toLowerCase();
     var g = String(group || "").toLowerCase();
     var t = String((sec && sec.title) || "").toLowerCase();
     var all = n + " " + g + " " + t;
-    if (f.kind === "video" || f.video || /\.(mp4|mov|m4v)$/.test(n) || /video/.test(g)) return "v-lectures";
-    if (/lesson package|grammar image|vocabulary image|recording|transcript/.test(all)) return "v-summaries";
-    if (/unsolved/.test(g)) return "v-papers";
-    if (/solved|solution/.test(g)) return "v-solutions";
-    var answers = /solution|solved|answer key|answers|model answer|\u062d\u0644\u0648\u0644|\u0627\u0644\u062d\u0644/.test(all);
-    var paperish = /paper|mock|model|question bank|questions|sheet|exercise|booster|practice|exam|final|midterm|\u0627\u0645\u062a\u062d\u0627\u0646/.test(all);
-    if (answers && !paperish) return "v-solutions";
-    if (/summary|summaries|notes|revision|formula|keywords|mind map|course map|\u0645\u0644\u062e\u0635/.test(all)) return "v-summaries";
-    if (/textbook|reference|back matter|front matter|\bbook\b|reading|alice|\u0643\u062a\u0627\u0628/.test(all)) return "v-books";
-    if (paperish || /assignment|presentation|task|project/.test(all)) return "v-papers";
+    if (isVideoFile(f, group)) return "v-videos";
+    if (BOOKS_OUT.test(n + " " + g)) return null;   /* full book and long references stay out of the fast path */
+    if (isSolution(f, group)) return "v-papers";
+    if (/summary|summaries|notes|revision|formula|keywords|mind map|course map|lesson package|grammar image|vocabulary image|recording|transcript|foundation|\u0645\u0644\u062e\u0635/.test(all)) return "v-summaries";
+    if (/question|practice|paper|mock|model|exam|sheet|booster|assignment|project|presentation|task|\u0627\u0645\u062a\u062d\u0627\u0646/.test(all)) return "v-papers";
+    if (/video|film/.test(t)) return "v-videos";
     return "v-summaries";
+  }
+  function solKey(name) {
+    return String(name || "").toLowerCase()
+      .replace(/\.(pdf|docx?|pptx?|xlsx?|png|jpe?g|html|mp4|m4v)$/, "")
+      .replace(/\b(solved|unsolved|solution|solutions|answers|answer|key|model|worked|with|full)\b/g, " ")
+      .replace(/[\u062d\u0644\u0648\u0644\u0627\u0644\u062d\u0644]/g, " ")
+      .replace(/[^a-z0-9\u0600-\u06FF]+/g, " ").replace(/\s+/g, " ").trim();
   }
   function shelvesFor(s) {
     var map = Object.create(null);
     SHELVES.forEach(function (sh) {
-      map[sh.id] = { id: sh.id, num: sh.num, title: sh.title, blurb: sh.blurb, shelf: true, groups: [], count: 0, seen: Object.create(null) };
+      map[sh.id] = { id: sh.id, num: sh.num, title: sh.title, sub: sh.sub, blurb: sh.blurb, shelf: true, groups: [], count: 0, seen: Object.create(null) };
     });
     function put(f, sec, groupName, fallbackName) {
       var sh = map[shelfOf(f, sec, groupName)];
       if (!sh) return;
       var key = groupName || fallbackName;
       if (!sh.seen[key]) { sh.seen[key] = { name: groupName || "", files: [] }; sh.groups.push(sh.seen[key]); }
-      sh.seen[key].files.push(f);
+      sh.seen[key].files.push({ f: f, sol: isSolution(f, groupName) });
       sh.count++;
     }
     s.sections.forEach(function (sec) {
@@ -327,20 +336,58 @@
     (s.files_at_root || []).forEach(function (f) { put(f, { title: "Subject files" }, "", "Subject files"); });
     return SHELVES.map(function (sh) { return map[sh.id]; });
   }
+  function booksOut(s) {
+    var out = [];
+    s.sections.forEach(function (sec) {
+      var all = 0, kept = 0;
+      sec.groups.forEach(function (g) { g.files.forEach(function (f) { all++; if (shelfOf(f, sec, g.name)) kept++; }); });
+      if (all && !kept) out.push(sec);
+    });
+    return out;
+  }
   function shelfRow(s, sh) {
     var inner = '<span class="num">' + esc(sh.num) + "</span>" +
-      '<span class="main"><span class="t">' + esc(sh.title) + "</span>" +
+      '<span class="main"><span class="t">' + esc(sh.title) + ' <span class="tsub">' + esc(sh.sub) + "</span></span>" +
       '<span class="d">' + esc(sh.blurb) + "</span></span>" +
       '<span class="cnt">' + sh.count + " file" + (sh.count === 1 ? "" : "s") + "</span>" + ICON.arrow;
     return '<a class="r" href="#/s/' + s.id + "/" + sh.id + '">' + inner + "</a>";
   }
+  function pairRows(s, sec, sh) {
+    var html = "", sols = [];
+    sh.groups.forEach(function (g) {
+      var papers = g.files.filter(function (e) { return !e.sol; });
+      g.files.forEach(function (e) { if (e.sol) sols.push(e); });
+      if (!papers.length) return;
+      if (g.name) html += '<h2 class="grouphead">' + esc(g.name) + "</h2>";
+      html += '<div class="rows">';
+      papers.forEach(function (e) {
+        var k = solKey(e.f.name), match = null;
+        for (var i = 0; i < sols.length; i++) {
+          if (k && solKey(sols[i].f.name) === k) { match = sols[i]; sols.splice(i, 1); break; }
+        }
+        html += fileRow({ f: e.f, s: s, sec: sec }, false);
+        if (match) {
+          html += '<div class="solrow"><span class="soltag">' + esc(SOLLABEL) + "</span>" +
+            fileRow({ f: match.f, s: s, sec: sec }, false) + "</div>";
+        }
+      });
+      html += "</div>";
+    });
+    if (sols.length) {
+      html += '<h2 class="grouphead">Solutions</h2><div class="rows">';
+      sols.forEach(function (e) { html += fileRow({ f: e.f, s: s, sec: sec }, false); });
+      html += "</div>";
+    }
+    return html;
+  }
+  var SOLLABEL = "Solution \u00b7 \u0627\u0644\u062d\u0644";
   function viewShelf(s, sh) {
     var subjectHref = "#/s/" + s.id;
     var html = crumbs([{ label: "Home", href: "#/" }, { label: s.name, href: subjectHref }, { label: sh.title }]) + backLink(subjectHref, s.name);
     html += '<p class="eyebrow"><span class="dot"></span>' + esc(s.num + " \u00b7 " + s.name + " \u00b7 " + sh.num) + "</p>";
     html += "<h1>" + esc(sh.title) + "</h1>";
-    html += '<p class="lede">' + esc(sh.blurb) + " \u00b7 " + sh.count + " file" + (sh.count === 1 ? "" : "s") + "</p>";
-    var sol = sh.id === "v-solutions" ? subjectSolutions[s.id] : null;
+    html += '<p class="lede">' + esc(sh.sub) + " \u00b7 " + esc(sh.blurb) + " \u00b7 " + sh.count + " file" + (sh.count === 1 ? "" : "s") + "</p>";
+    var sol = sh.id === "v-papers" ? subjectSolutions[s.id] : null;
     if (sol) {
       html += '<a class="secsol" href="' + esc(sol.href) + '" target="_blank" rel="noopener">' +
         '<span class="k">' + esc(sol.label) + '</span>' +
@@ -351,10 +398,13 @@
       html += '<p class="hint">Nothing in this section yet. It stays on the page so the map is the same on every course.</p>';
     } else {
       html += '<div id="sec-body">';
-      sh.groups.forEach(function (g, idx) {
-        if (g.name) html += '<h2 class="grouphead">' + esc(g.name) + "</h2>";
-        html += renderFileList(g.files, "shelf-" + idx);
-      });
+      if (sh.id === "v-papers") html += pairRows(s, sh.shelfSection || { title: sh.title }, sh);
+      else {
+        sh.groups.forEach(function (g, idx) {
+          if (g.name) html += '<h2 class="grouphead">' + esc(g.name) + "</h2>";
+          html += renderFileList(g.files.map(function (e) { return e.f; }), "shelf-" + idx);
+        });
+      }
       html += "</div>";
     }
     html += '<p class="hint">Every file stays where it is in the Drive. Opening one shows a preview here with a link out.</p>';
@@ -553,6 +603,14 @@
       if (SHELF_SUBJECTS[s.id]) shelvesFor(s).forEach(function (sh) { html += shelfRow(s, sh); });
       else s.sections.forEach(function (sec) { html += sectionRow(s, sec); });
       html += '</div>';
+      if (SHELF_SUBJECTS[s.id]) {
+        var bo = booksOut(s);
+        if (bo.length) {
+          html += '<p class="hint">Out of the way but still here: ';
+          html += bo.map(function (sec) { return '<a href="#/s/' + s.id + '/' + sec.id + '">' + esc(sec.title) + '</a>'; }).join(' · ');
+          html += '</p>';
+        }
+      }
       if (SHELF_SUBJECTS[s.id]) {
         html += '<details class="versions"><summary>Folder sections as they are in the Drive (' + s.sections.length + ')</summary><div class="rows">';
         s.sections.forEach(function (sec) { html += sectionRow(s, sec); });

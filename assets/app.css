@@ -492,3 +492,10 @@ a.plan-strip:hover{border-color:var(--accent)}
 .secsol .go{display:block;margin-top:10px;font-weight:600;font-size:14px;color:var(--accent)}
 .secsol:hover{border-color:var(--accent)}
 .secsol:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* three-section course structure: solution attached under its paper */
+.tsub{display:block;font-weight:500;font-size:.78em;letter-spacing:.02em;opacity:.62;margin-top:2px}
+.solrow{margin:-2px 0 10px 0;padding-left:14px;border-left:2px solid rgba(15,94,86,.35)}
+.solrow .frow{background:rgba(15,94,86,.05)}
+.soltag{display:inline-block;font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;color:#0f5e56;margin:0 0 4px 2px;font-weight:700}
+@media (prefers-color-scheme:dark){.solrow{border-left-color:rgba(126,220,205,.4)}.solrow .frow{background:rgba(126,220,205,.07)}.soltag{color:#7edccd}}
