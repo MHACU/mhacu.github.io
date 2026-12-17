@@ -294,33 +294,39 @@
     var model = pick("models"), sol = pick("solutions"), vid = pick("videos");
     function link(item, label) {
       if (!item) return "";
-      return '<a href="#/f/' + esc(item.id) + '"><b>' + esc(label) + '</b><span>' + esc(item.label) + '</span></a>';
+      return '<a href="#/f/' + esc(item.id) + '"><b>' + esc(label) + '</b><span>' + shownHtml(item) + '</span></a>';
     }
     var links = link(model, "Model paper") + link(sol, "Solutions") + link(vid, "Video");
     if (!links) return "";
-    return '<div class="exam-strip"><div class="es-head">' +
-      '<span class="lbl">Next exam \u00b7 ' + esc(countdownPhrase()) + '</span>' +
-      '<b>' + esc(ex.course) + ' \u00b7 ' + esc(ex.code) + '</b>' +
-      '<span class="es-when">' + esc(ex.day_label) + " \u00b7 " + esc(ex.time_label) + '</span></div>' +
+    var d = daysUntil(ex.date);
+    var num = (d === null || d < 0) ? "\u2014" : String(d);
+    var unit = (d === null || d < 0) ? "next exam" : d === 0 ? "today" : d === 1 ? "day to exam" : "days to exam";
+    var detail = ex.halls
+      ? '<span class="es-halls">Hall ' + esc(ex.halls) + (ex.students ? " \u00b7 " + ex.students + " students" : "") + '</span>'
+      : (ex.note ? '<span class="es-halls">' + esc(ex.note) + '</span>' : "");
+    return '<div class="exam-strip">' +
+      '<div class="es-top">' +
+        '<div class="es-count"><b>' + esc(num) + '</b><span>' + esc(unit) + '</span></div>' +
+        '<div class="es-body">' +
+          '<b class="es-course">' + esc(ex.course) + ' \u00b7 ' + esc(ex.code) + '</b>' +
+          '<span class="es-when">' + esc(ex.day_label) + " \u00b7 " + esc(ex.time_label) + '</span>' +
+          detail +
+        '</div>' +
+      '</div>' +
       '<div class="es-links">' + links + '</div></div>';
   }
 
   function viewHome() {
     var total = CAT.subjects.reduce(function (n, s) { return n + s.count; }, 0);
     var html = "";
-    html += '<div class="home-heading"><div class="home-heading-copy">';
-    html += '<p class="eyebrow"><span class="dot"></span>Engineering Hub</p>';
-    html += "<h1>Every subject, one place.</h1>";
-    html += '<p class="lede">First year \u00b7 Fall 2026 \u00b7 ' + total + " files from the Drive.</p>";
-    html += '<p class="credit">Mazen Haitham</p>';
-    html += '</div><div class="home-mark"><img class="signature-mark" src="./assets/mh-signature-small-36-48px-ink.svg" alt="MH"></div></div>';
+    html += '<p class="home-line">First year \u00b7 Fall 2026 \u00b7 ' + total + " files</p>";
     html += nextExamStrip();
-    html += introBlock();
     html += searchBox("q-home", "Search subjects and files", active.q);
     html += '<div id="home-search-res"></div><div id="home-rest">';
     html += resumeCard();
+    html += introBlock();
 
-    html += '<div class="sechead"><h2>Your subjects</h2><span class="n">\u00b7 07</span></div>';
+    html += '<div class="sechead"><h2>Your subjects</h2></div>';
     html += '<a class="exams-card" href="#/finals"><span class="exams-card-lbl">FINALS</span>' +
       '<span class="exams-card-main"><b>Finals material</b><span>Model papers, past papers, practice and worked solutions, subject by subject.</span></span>' +
       '<span class="go">Open \u203a</span></a>';

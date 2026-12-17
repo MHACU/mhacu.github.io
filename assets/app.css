@@ -424,3 +424,13 @@ body.howto-hide .howto-bubble{opacity:0;transform:translateY(6px);pointer-events
 .femoji{display:inline-block;margin-inline-end:7px;line-height:1;font-variant-emoji:emoji}
 .viewer-title .femoji{margin-inline-end:10px}
 .fin-list a .femoji{margin-inline-end:6px}
+
+.home-line{margin:16px 0 0;font-family:var(--mono);font-size:13px;color:var(--muted);letter-spacing:.01em}
+.es-top{display:flex;gap:12px;align-items:flex-start}
+.es-count{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:70px;padding:8px 10px;border-radius:var(--radius-sm);background:var(--raised);border:1px solid var(--line)}
+.es-count b{font-size:26px;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.es-count span{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-top:4px;text-align:center;line-height:1.2}
+.es-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding-top:2px}
+.es-body .es-course{font-size:15.5px}
+.es-body .es-when{color:var(--muted);font-size:12.5px;font-family:var(--mono)}
+.es-body .es-halls{color:var(--muted);font-size:12px;line-height:1.35}
