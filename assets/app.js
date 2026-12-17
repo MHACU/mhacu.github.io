@@ -1428,7 +1428,8 @@
         else spareModels.push(m);
       });
       var leftover = sols.filter(function (sl, i) { return !used[i]; });
-      var spare = (fixed.length ? models.concat([]) : []).concat(spareModels);
+      /* only models with no solution belong in the practice list - a paired model is already on the page above */
+      var spare = spareModels.slice();
       var drive = FIN_DRIVE[s.id];
       hi += '<section class="fin-subj"><div class="fin-head"><b>' + esc(s.name) + '</b><span class="fin-code">' + esc(s.code) + "</span></div>";
       if (drive) {
