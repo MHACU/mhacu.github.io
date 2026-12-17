@@ -489,6 +489,14 @@
   }
 
   /* ---------- section ---------- */
+  var sectionSolutions = {
+    "eng:02": {
+      href: "https://drive.google.com/drive/folders/1YL_m9I9gpU-3-0aFCmyh3Gt_ygvudmd1",
+      label: "Explained solutions: the answers, worked through",
+      note: "The papers here are the attempt. The solutions sit one click away because they are the correction after it.",
+      go: "Open the solutions folder in Drive \u2192"
+    }
+  };
   function viewSection(s, sec) {
     var subjectHref = "#/s/" + s.id;
     var html = crumbs([
@@ -499,6 +507,13 @@
     html += '<p class="eyebrow"><span class="dot"></span>' + esc(s.num + " · " + s.name + " · Section " + sec.num) + "</p>";
     html += "<h1>" + esc(sec.title) + "</h1>";
     html += '<p class="lede">' + esc(sec.blurb) + " \u00b7 " + sec.count + " file" + (sec.count === 1 ? "" : "s") + "</p>";
+    var sol = sectionSolutions[s.id + ":" + sec.id];
+    if (sol) {
+      html += '<a class="secsol" href="' + esc(sol.href) + '" target="_blank" rel="noopener">' +
+        '<span class="k">' + esc(sol.label) + '</span>' +
+        '<span class="d">' + esc(sol.note) + '</span>' +
+        '<span class="go">' + esc(sol.go) + '</span></a>';
+    }
     html += searchBox("q-sec", "Search in this section", active.q);
 
     html += '<div id="section-search-res"></div><div id="sec-body">';

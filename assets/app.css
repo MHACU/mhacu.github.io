@@ -484,3 +484,11 @@ a.plan-strip:hover{border-color:var(--accent)}
 .ew-btn{border:1px solid var(--line);border-radius:999px;background:var(--raised);color:var(--accent);font-size:11.5px;padding:5px 10px;font-weight:600;min-height:32px}
 .ew-btn:active{background:var(--accent);color:#fff}
 .ew-all{border-color:var(--accent)}
+
+/* section-level "solutions" link: the answers behind the papers */
+.secsol{display:block;margin:16px 0 4px;padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--radius-sm);background:var(--raised);text-decoration:none;color:inherit}
+.secsol .k{display:block;font-weight:700;font-size:16px;color:var(--ink)}
+.secsol .d{display:block;margin-top:4px;color:var(--muted);font-size:14px;line-height:1.45}
+.secsol .go{display:block;margin-top:10px;font-weight:600;font-size:14px;color:var(--accent)}
+.secsol:hover{border-color:var(--accent)}
+.secsol:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
