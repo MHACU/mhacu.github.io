@@ -1288,7 +1288,7 @@
           }).join("") + "</ul>";
       }
       if (vids.length) {
-        hi += '<p class="fin-sub">Films</p><ul class="fin-list">' + vids.map(finCard).join("") + "</ul>";
+        hi += '<p class="fin-sub">The answers on film \u00b7 \u0627\u0644\u062d\u0644</p><ul class="fin-list">' + vids.map(finCard).join("") + "</ul>";
       }
       hi += "</section>";
       if (past.length) {
