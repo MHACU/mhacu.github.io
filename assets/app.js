@@ -342,7 +342,7 @@
   function introBlock() {
     return '<div class="intro">' +
       '<button class="intro-row" type="button" id="intro-toggle" aria-expanded="false">' +
-      '<img class="intro-thumb" src="./assets/poster.jpg" alt="" width="56" height="34">' +
+      '<img class="intro-thumb" src="./assets/poster.jpg" alt="" width="58" height="33">' +
       '<span class="intro-meta"><b>Start here</b>' +
       '<span>The two-minute tour of the hub</span></span>' +
       '<span class="play" aria-hidden="true"></span></button>' +
