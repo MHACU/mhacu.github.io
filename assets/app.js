@@ -1214,18 +1214,80 @@
     return html + "</li>";
   }
 
+  var FIN_DRIVE = {
+    phys: { href: "https://drive.google.com/drive/folders/1yBKrqC5ObD1OKkkDkhwyFNukWGxDnY4n",
+            note: "Answer sheets, keys and the worked solutions for Models 1, 2 and 3 are in this Drive folder." },
+    eng: { href: "https://drive.google.com/drive/folders/1YL_m9I9gpU-3-0aFCmyh3Gt_ygvudmd1",
+           note: "The answer sheets, the keys and the solutions for the model papers are in this Drive folder." }
+  };
+  function finKey(n) {
+    return String(n || "").toLowerCase()
+      .replace(/\.(pdf|docx?|pptx?|jpg|jpeg|png|mp4)$/, "")
+      .replace(/\b(model|models|mock|paper|papers|final|practice|answer|answers|key|keys|sheet|sheets|solutions?|worked|solved|full|with|the|and|of)\b/g, " ")
+      .replace(/[^a-z0-9\u0600-\u06FF]+/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function finTokens(n) {
+    return finKey(n).split(" ").filter(function (w) { return w.length > 3; });
+  }
+  function finMatch(model, sols, used) {
+    var mt = finTokens(model.name), out = [];
+    sols.forEach(function (sl, i) {
+      if (used[i]) return;
+      var st = finTokens(sl.name), hit = 0;
+      mt.forEach(function (w) { if (st.indexOf(w) >= 0) hit++; });
+      if (hit >= 1) { used[i] = true; out.push(sl); }
+    });
+    return out.slice(0, 3);
+  }
+  function finPair(model, sols) {
+    var badge = /practice/i.test(model.name) ? "Practice paper" : "Model paper";
+    var html = '<li class="fin-pair"><div class="fin-row">' +
+      '<a class="fin-t" href="#/f/' + esc(model.id) + '">' + shownHtml(model) + "</a>" +
+      '<span class="fin-badge b-models">' + esc(badge) + "</span></div>";
+    if (sols.length) {
+      sols.forEach(function (sl) {
+        html += '<div class="fin-sol"><span class="soltag">Solution \u00b7 \u0627\u0644\u062d\u0644</span>' +
+          '<a href="#/f/' + esc(sl.id) + '">' + shownHtml(sl) + "</a></div>";
+      });
+    } else {
+      html += '<div class="fin-sol none"><span class="fin-none">No solution file for this paper is in the library yet.</span></div>';
+    }
+    return html + "</li>";
+  }
   function renderFinals() {
     var box = byId("fin-body");
     if (!box || !FIN || !FIN.subjects) return;
     var subs = FIN.subjects.filter(function (s) { return finFilter === "all" || s.id === finFilter; });
     var hi = "", arch = "", archN = 0;
     subs.forEach(function (s) {
-      var keep = s.items.filter(function (it) { return it.kind !== "papers"; });
+      var models = s.items.filter(function (it) { return it.kind === "models" || it.kind === "practice"; });
+      var sols = s.items.filter(function (it) { return it.kind === "solutions"; });
+      var vids = s.items.filter(function (it) { return it.kind === "videos"; });
       var past = s.items.filter(function (it) { return it.kind === "papers"; });
-      if (keep.length) {
-        hi += '<section class="fin-subj"><div class="fin-head"><b>' + esc(s.name) + '</b><span class="fin-code">' + esc(s.code) + "</span></div>" +
-          '<ul class="fin-list">' + keep.map(finCard).join("") + "</ul></section>";
+      var used = {}, rows = "";
+      models.forEach(function (m) { rows += finPair(m, finMatch(m, sols, used)); });
+      var leftover = sols.filter(function (sl, i) { return !used[i]; });
+      var drive = FIN_DRIVE[s.id];
+      hi += '<section class="fin-subj"><div class="fin-head"><b>' + esc(s.name) + '</b><span class="fin-code">' + esc(s.code) + "</span></div>";
+      if (drive) {
+        hi += '<a class="fin-drive" href="' + esc(drive.href) + '" target="_blank" rel="noopener">' +
+          '<b>Solutions for the models</b><span>' + esc(drive.note) + '</span><span class="go">Open the folder \u2192</span></a>';
       }
+      if (!models.length) {
+        hi += '<p class="fin-note">No model paper for this course is in the Drive yet. The past papers below are what exists.</p>';
+      } else {
+        hi += '<ul class="fin-list">' + rows + "</ul>";
+      }
+      if (leftover.length) {
+        hi += '<p class="fin-sub">Solutions in the library, not tied to one model</p><ul class="fin-list">' +
+          leftover.map(function (sl) {
+            return '<li><a href="#/f/' + esc(sl.id) + '">' + shownHtml(sl) + '</a><span class="fin-badge b-solutions">Solution</span></li>';
+          }).join("") + "</ul>";
+      }
+      if (vids.length) {
+        hi += '<p class="fin-sub">Films</p><ul class="fin-list">' + vids.map(finCard).join("") + "</ul>";
+      }
+      hi += "</section>";
       if (past.length) {
         archN += past.length;
         arch += '<section class="fin-subj"><div class="fin-head"><b>' + esc(s.name) + '</b><span class="fin-code">' + esc(s.code) + "</span></div>" +
@@ -1233,7 +1295,7 @@
       }
     });
     if (!hi) hi = '<p class="fin-empty">Nothing in the high-yield set for this subject yet.</p>';
-    box.innerHTML = '<h2 class="fin-h2">High-yield</h2>' + hi +
+    box.innerHTML = '<h2 class="fin-h2">Models with their solutions</h2>' + hi +
       (archN ? '<details class="fin-archive"><summary>Full archive <span>' + archN + ' past paper' + (archN === 1 ? "" : "s") + '</span></summary>' + arch + "</details>" : "");
   }
 

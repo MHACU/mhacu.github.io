@@ -499,3 +499,20 @@ a.plan-strip:hover{border-color:var(--accent)}
 .solrow .frow{background:rgba(15,94,86,.05)}
 .soltag{display:inline-block;font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;color:#0f5e56;margin:0 0 4px 2px;font-weight:700}
 @media (prefers-color-scheme:dark){.solrow{border-left-color:rgba(126,220,205,.4)}.solrow .frow{background:rgba(126,220,205,.07)}.soltag{color:#7edccd}}
+
+/* finals: one row per model, its solution directly beneath */
+.fin-pair{border-top:1px solid rgba(0,0,0,.07);padding:9px 0 7px}
+.fin-pair:first-child{border-top:0}
+.fin-row{display:flex;gap:8px;align-items:baseline;justify-content:space-between}
+.fin-t{font-weight:600;text-decoration:none}
+.fin-sol{display:flex;gap:7px;align-items:baseline;margin:5px 0 0 14px;padding-left:11px;border-left:2px solid rgba(15,94,86,.35);flex-wrap:wrap}
+.fin-sol a{text-decoration:none;font-size:.94em;opacity:.9}
+.fin-sol .soltag{flex:0 0 auto}
+.fin-sol.none{border-left-color:rgba(0,0,0,.12)}
+.fin-none{font-size:.82em;opacity:.55;font-style:italic}
+.fin-drive{display:block;margin:6px 0 12px;padding:10px 12px;border:1px solid rgba(15,94,86,.25);border-radius:10px;text-decoration:none}
+.fin-drive b{display:block;font-size:.95em}
+.fin-drive span{display:block;font-size:.84em;opacity:.75;margin-top:2px}
+.fin-sub{font-size:.8em;letter-spacing:.07em;text-transform:uppercase;opacity:.6;margin:14px 0 4px}
+.fin-note{font-size:.9em;opacity:.75;margin:8px 0}
+@media (prefers-color-scheme:dark){.fin-pair{border-top-color:rgba(255,255,255,.1)}.fin-sol{border-left-color:rgba(126,220,205,.4)}.fin-drive{border-color:rgba(126,220,205,.3)}}
