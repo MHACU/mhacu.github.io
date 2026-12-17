@@ -277,7 +277,7 @@
     return '<a class="frow k-' + esc(f.kind) + '" href="' + esc(href) + '">' +
       '<span class="fmain"><span class="fname">' + shownHtml(f) + '</span>' +
       (sub ? '<span class="fpath">' + esc(sub) + '</span>' : '') +
-      '<span class="fsub">' + esc(f.date ? prettyDate(f.date) : 'Date not listed') + '</span></span>' + badge(f) + '</a>';
+      '<span class="fsub">' + (f.note ? esc(f.note) + ' \u00b7 ' : '') + esc(f.date ? prettyDate(f.date) : 'Date not listed') + '</span></span>' + badge(f) + '</a>';
   }
 
   function sectionRow(s, sec) {
@@ -435,7 +435,7 @@
     html += '<p class="eyebrow"><span class="dot"></span>Subject ' + esc(s.num) + "</p>";
     html += '<h1 class="subject-title">' + esc(s.name) + ' <span class="code">' + esc(s.code) + "</span></h1>";
     html += '<p class="lede">' + esc(s.full) + "</p>";
-    html += '<div class="statrow"><span><b>' + s.sections.length + "</b> sections</span>" +
+    html += '<div class="statrow"><span><b>' + ((s.units && s.units.length) || s.sections.length) + "</b> " + (s.units && s.units.length ? "headings" : "sections") + "</span>" +
       "<span><b>" + s.count + "</b> files</span>" +
       (s.updated ? "<span>Updated <b>" + esc(prettyDate(s.updated)) + "</b></span>" : "") + "</div>";
     html += canvasBand(s);
@@ -446,9 +446,26 @@
     }
     html += searchBox("q-sub", "Search in " + s.name, active.q);
 
-    html += '<div id="subject-search-res"></div><div id="subject-rest"><div class="rows" id="sub-rows">';
-    s.sections.forEach(function (sec) { html += sectionRow(s, sec); });
-    html += "</div>";
+    html += '<div id="subject-search-res"></div><div id="subject-rest">';
+    if (s.units && s.units.length) {
+      s.units.forEach(function (u, ui) {
+        var items = u.ids.map(function (id) {
+          var hit = fileById(id);
+          return hit ? hit.f : null;
+        }).filter(Boolean);
+        if (!items.length) return;
+        html += '<h2 class="grouphead">' + esc(u.name) + '</h2>';
+        html += renderFileList(items, "unit-" + ui);
+      });
+      html += '<details class="versions" data-state="sections"><summary>Sections of this subject (' + s.sections.length + ')</summary>' +
+        '<div class="rows">';
+      s.sections.forEach(function (sec) { html += sectionRow(s, sec); });
+      html += '</div></details>';
+    } else {
+      html += '<div class="rows" id="sub-rows">';
+      s.sections.forEach(function (sec) { html += sectionRow(s, sec); });
+      html += '</div>';
+    }
 
     if (s.extras.length) {
       html += '<div class="sechead" style="margin-top:22px"><h2>Also in this subject</h2></div><div class="rows">';
