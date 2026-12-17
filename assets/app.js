@@ -4,6 +4,9 @@
 
   var CAT = null, TT = null, FIN = null, PLAN = null, ENG = null, SUBJ = {}, INDEX = [];
   var app = document.getElementById("app");
+  /* the stamp bust.py writes into the page: the same build keeps the same URL, a new build gets a new one */
+  var BUILD = (document.querySelector('meta[name="build"]') || {}).content || "";
+  var BUILDQ = BUILD ? "?v=" + encodeURIComponent(BUILD) : "";
   /* Decor variant: opt-in through ?decor=1 so the plain build stays byte-identical. */
   var DECOR = (location.search.match(/[?&]decor=([0-3])(?:&|$)/) || [])[1];
   if (DECOR === undefined) DECOR = "3";   /* the Canvas build is the default; ?decor=0 gives the plain one */
@@ -802,7 +805,7 @@
       var imgs = "";
       for (var pi = 1; pi <= f.pages; pi++) {
         imgs += '<img class="page" src="./pages/' + encodeURIComponent(f.id) + '/page-' +
-          ("00" + pi).slice(-3) + '.jpg" alt="Page ' + pi + ' of ' + f.pages + '" loading="lazy">';
+          ("00" + pi).slice(-3) + '.jpg' + BUILDQ + '" alt="Page ' + pi + ' of ' + f.pages + '" loading="lazy">';
       }
       shot = '<div class="pages" data-pages="' + f.pages + '">' + imgs + '</div>';
     } else if (f.thumb) {
