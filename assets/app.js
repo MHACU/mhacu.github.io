@@ -1223,6 +1223,9 @@
       { name: "Physics \u00b7 Model 3", paper: "1E6QHu2CZjejQvYtcvNR_cSNLVTBl46iQ", sheet: "14FXgKzj3TzgR4vsqClNjq1aGfJrmWjMv", key: "1s5-E4G7ccXD-P2zjZS-27QwqlsXKuC1N", sol: "1FYp-S01sQGLNtLEgyqVfc-lctPc5Mvox" },
       { name: "Physics \u00b7 Model 4", paper: "1kDp9EZTPUvoWa6rAwNQBaZJxxy2v5XY6", sheet: "1b0e4Qp3Q0koI3l4IPQPK5NvAKZGK4ydI", key: "1A4dXHyCh-LTxNqARUChL1AH8-nBrN1h6", sol: "1ZDe2SNloLKupTOEAc4_sf7lrNejRX0Ft" }
     ],
+    math: [
+      { name: "Math \u00b7 Mock final", paper: "1NDU7-2saP_fyQOE3vvFf2ypJLAmaInGQ", cat: true, pending: "Its worked solutions are being built." }
+    ],
     eng: [
       { name: "English \u00b7 Model 1", paper: "1pFqyY3r6nDdUbwau0WoVLjqyXiw3WTAz", sheet: "1F6AHyApNRD_b9itXpFsqQPqhqiz_Y4OR", key: "1k0GUc6uKZ7G4PyvfsJniRBufTtpaS12R", sol: "12aHzSKNAVVmK3MPv4poiHCHr4YoXyzTe" },
       { name: "English \u00b7 Model 2", paper: "1I2oAAHTFttNE6Xgla6kqjRwOl623HsEM", sheet: "145EDR_dBGhPhoz4kN8pLuRtnDMKviwIu", key: "1OWl-4iw1fMOJDOPVwUwurDQNJgdLWZKy", sol: "12aHzSKNAVVmK3MPv4poiHCHr4YoXyzTe" },
@@ -1232,10 +1235,15 @@
   function finModelRow(m) {
     var h = '<li class="fin-pair"><div class="fin-row"><span class="fin-t">' + esc(m.name) + "</span>" +
       '<span class="fin-badge b-models">Model</span></div>';
+    var paperHref = m.cat ? "#/f/" + m.paper : dv(m.paper);
+    var tgt = m.cat ? "" : ' target="_blank" rel="noopener"';
     h += '<div class="fin-docs">' +
-      '<a class="fin-doc" href="' + esc(dv(m.paper)) + '" target="_blank" rel="noopener">Paper \u00b7 \u0627\u0644\u0627\u0645\u062a\u062d\u0627\u0646</a>' +
+      '<a class="fin-doc" href="' + esc(paperHref) + '"' + tgt + '>Paper \u00b7 \u0627\u0644\u0627\u0645\u062a\u062d\u0627\u0646</a>' +
       (m.sheet ? '<a class="fin-doc" href="' + esc(dv(m.sheet)) + '" target="_blank" rel="noopener">Answer sheet</a>' : "");
     h += "</div>";
+    if (m.pending) {
+      h += '<div class="fin-sol none"><span class="fin-none">' + esc(m.pending) + "</span></div>";
+    }
     if (m.key) {
       h += '<div class="fin-sol"><span class="soltag">Solution \u00b7 \u0627\u0644\u062d\u0644</span>' +
         '<a href="' + esc(dv(m.key)) + '" target="_blank" rel="noopener">Answer key</a></div>';
@@ -1298,15 +1306,15 @@
       var vids = s.items.filter(function (it) { return it.kind === "videos"; });
       var past = s.items.filter(function (it) { return it.kind === "papers"; });
       var used = {}, rows = "", spareModels = [], fixed = FIN_MODELS[s.id] || [];
-      if (fixed.length) {
-        rows = fixed.map(finModelRow).join("");
-      } else {
-        models.forEach(function (m) {
-          var hits = finMatch(m, sols, used);
-          if (hits.length) rows += finPair(m, hits);
-          else spareModels.push(m);
-        });
-      }
+      var fixedIds = {};
+      fixed.forEach(function (m) { if (m.cat) fixedIds[m.paper] = 1; });
+      if (fixed.length) rows = fixed.map(finModelRow).join("");
+      models.forEach(function (m) {
+        if (fixedIds[m.id]) return;
+        var hits = finMatch(m, sols, used);
+        if (hits.length) rows += finPair(m, hits);
+        else spareModels.push(m);
+      });
       var leftover = sols.filter(function (sl, i) { return !used[i]; });
       var spare = (fixed.length ? models.concat([]) : []).concat(spareModels);
       var drive = FIN_DRIVE[s.id];
