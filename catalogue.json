@@ -5291,6 +5291,39 @@
       }
      ],
      "count": 3
+    },
+    {
+     "id": "06",
+     "num": "06",
+     "title": "Videos",
+     "blurb": "Lesson videos for this subject",
+     "folder": "06 - Video Lessons 🎬",
+     "drive": "https://drive.google.com/drive/folders/1Dv9X6iYeha6qywWUVolcvjlgBdtNLGzC",
+     "groups": [
+      {
+       "name": "01 - Lecture Videos",
+       "files": [
+        {
+         "id": "1vEqVg40EskS_CLe1R1l3ZZhojKmh5rya",
+         "name": "01 - Math - Lecture 1 - Matrices - video 🎬.mp4",
+         "ext": "mp4",
+         "kind": "video",
+         "label": "MP4",
+         "mime": "video/mp4",
+         "date": "2026-12-17",
+         "date_label": "17 Dec 2026",
+         "web": "https://drive.google.com/file/d/1vEqVg40EskS_CLe1R1l3ZZhojKmh5rya/view",
+         "size": 16987526,
+         "group": "01 - Lecture Videos",
+         "download": "https://drive.google.com/uc?export=download&id=1vEqVg40EskS_CLe1R1l3ZZhojKmh5rya",
+         "preview": "https://drive.google.com/file/d/1vEqVg40EskS_CLe1R1l3ZZhojKmh5rya/preview",
+         "thumb": "thumbs/1vEqVg40EskS_CLe1R1l3ZZhojKmh5rya.jpg",
+         "video": "video/1vEqVg40EskS_CLe1R1l3ZZhojKmh5rya.mp4"
+        }
+       ]
+      }
+     ],
+     "count": 1
     }
    ],
    "extras": [],
@@ -5346,8 +5379,8 @@
      "pages": 1
     }
    ],
-   "count": 64,
-   "updated": "2026-12-16"
+   "count": 65,
+   "updated": "2026-12-17"
   },
   {
    "id": "chem",
