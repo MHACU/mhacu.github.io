@@ -401,8 +401,8 @@
     return '<div class="intro">' +
       '<button class="intro-row" type="button" id="intro-toggle" aria-expanded="false">' +
       '<img class="intro-thumb" src="./assets/poster.jpg" alt="" width="58" height="33">' +
-      '<span class="intro-meta"><b>Two-minute tour of the hub</b>' +
-      '<span>Optional \u00b7 a walk through the whole site</span></span>' +
+      '<span class="intro-meta"><b>Tour of the hub</b>' +
+      '<span>Optional \u00b7 narrated, two minutes, explains every part</span></span>' +
       '<span class="play" aria-hidden="true"></span></button>' +
       '<div class="intro-stage" id="intro-stage" hidden></div></div>';
   }
@@ -420,7 +420,7 @@
         return;
       }
       stage.innerHTML = '<video controls playsinline preload="metadata" poster="./assets/poster.jpg">' +
-        '<source src="./intro.mp4?v=6" type="video/mp4">Your browser cannot play this video.</video>';
+        '<source src="./intro.mp4?v=7" type="video/mp4">Your browser cannot play this video.</video>';
       stage.hidden = false;
       btn.setAttribute("aria-expanded", "true");
       var v2 = stage.querySelector("video");
