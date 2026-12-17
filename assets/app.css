@@ -383,3 +383,14 @@ footer.foot{margin:28px 0 0;padding:12px 0 0;border-top:1px solid var(--line);co
 
 .q-run{margin-top:16px}
 .q-end{margin-top:16px}
+
+/* English sittings table on the timetable page */
+.sittings{margin:18px 0 0}
+.sit-head{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.sit-table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.sit-table th{text-align:start;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--raised)}
+.sit-table td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
+.sit-table tr:first-child td{border-top:0}
+.chip.his{background:var(--wash);color:var(--accent);border-color:var(--accent)}
+.sit-table td:nth-child(1),.sit-table td:nth-child(2),.sit-table th:nth-child(1),.sit-table th:nth-child(2){white-space:nowrap}
+@media (max-width:430px){.sit-table{font-size:12.5px}.sit-table td,.sit-table th{padding:8px 7px}}

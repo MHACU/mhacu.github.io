@@ -1097,7 +1097,8 @@
         (ex.halls ? '<div class="note">Halls: ' + esc(ex.halls) + (ex.students ? " \u00b7 " + ex.students + " students" : "") + "</div>" : "") +
         (ex.note ? '<div class="note">' + esc(ex.note) + "</div>" : "") +
         '<div class="row"><span class="chip ' + (ex.status === "confirmed" ? "done" : "warm") + '">' +
-        (ex.status === "confirmed" ? "Confirmed" : "Not confirmed") + "</span></div></div>";
+        (ex.status === "confirmed" ? "Confirmed" : "Not confirmed") + "</span>" +
+        (ex.id === "eng" ? '<span class="chip his">His sitting</span>' : "") + "</div></div>";
     }
     html += '<div class="sechead"><h2>Full schedule</h2><span class="n">\u00b7 07</span></div>';
     html += '<div class="sched">';
@@ -1127,15 +1128,13 @@
   function englishSittings() {
     var rows = (TT.levels && TT.levels.rows) || [];
     if (!rows.length) return "";
-    var html = '<details class="sittings" data-state="sittings"' + (routeState(active.key).opened["sittings"] ? ' open' : '') + '>' +
-      '<summary><span class="chev" aria-hidden="true"></span>' +
-      '<span class="morelabel">' + esc((TT.levels.title || "English level sittings") + " \u00b7 " + rows.length + " rows") + '</span></summary>' +
-      '<ul class="sittings-list">';
+    var html = '<section class="sittings" aria-label="English sittings, every level">' +
+      '<h2 class="sit-head">All levels \u00b7 21 to 23 December</h2>' +
+      '<table class="sit-table"><thead><tr><th>Day</th><th>Time</th><th>Level and faculties</th></tr></thead><tbody>';
     rows.forEach(function (r) {
-      html += '<li><b>' + esc(r[2] || "Level not listed") + '</b>' +
-        '<span class="st-when">' + esc(r[0] || "Date not listed") + " \u00b7 " + esc(r[1] || "Time not listed") + '</span></li>';
+      html += "<tr><td>" + esc(r[0] || "\u2014") + "</td><td>" + esc(r[1] || "\u2014") + "</td><td>" + esc(r[2] || "") + "</td></tr>";
     });
-    html += "</ul></details>";
+    html += "</tbody></table></section>";
     return html;
   }
 
