@@ -372,6 +372,7 @@
     html += '<p class="home-line">First year \u00b7 Fall 2026 \u00b7 ' + total + " files</p>";
     html += nextExamStrip();
     html += planStrip();
+    html += introBlock();
     html += searchBox("q-home", "Search subjects and files", active.q);
     html += '<div id="home-search-res"></div><div id="home-rest">';
     html += resumeCard();
@@ -388,7 +389,6 @@
         '<span class="ct"><b>' + s.count + '</b> files</span>' + ICON.arrow + '</a>';
     });
     html += "</div>";
-    html += introBlock();
     html += "</div>";
 
     html += foot();
@@ -1519,13 +1519,7 @@
         : parts[0] === "x" && SUBJ[parts[1]] ? "section" : "empty";
       document.documentElement.setAttribute("data-page", pageName);
     }
-    var tabName = parts[0] === 'timetable' ? 'timetable' : parts[0] === 'finals' ? 'finals' : 'home';
-    if (parts[0] === 'f') {
-      var fromPath = String(state.from || "").replace(/^#/, "").split("?")[0];
-      if (fromPath === "/finals") tabName = "finals";
-      else if (fromPath === "/timetable") tabName = "timetable";
-    }
-    setTab(tabName);
+    setTab(parts[0] === 'timetable' ? 'timetable' : parts[0] === 'gpa' ? 'gpa' : parts[0] === 'finals' ? 'finals' : parts[0] === 'games' ? 'games' : 'home');
     if (!parts.length) viewHome();
     else if (parts[0] === 'timetable' && parts.length === 1) viewTimetable();
     else if (parts[0] === 'gpa' && parts.length === 1) viewGpa();
