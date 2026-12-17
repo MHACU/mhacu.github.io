@@ -249,8 +249,13 @@
   }
   function shownName(f) {
     var raw = String((f && f.name) || "");
-    var bare = bareName(raw);
-    return (bare ? nameEmoji(f) + " " + bare : raw);
+    return bareName(raw) || raw;
+  }
+  function emojiSpan(f) {
+    return '<span class="femoji" aria-hidden="true">' + esc(nameEmoji(f)) + '</span>';
+  }
+  function shownHtml(f) {
+    return emojiSpan(f) + esc(shownName(f));
   }
   function fileRow(item, showPath) {
     var f = item.f;
@@ -259,7 +264,7 @@
       : "";
     var href = "#/f/" + encodeURIComponent(f.id) + "?from=" + encodeURIComponent(active.key);
     return '<a class="frow k-' + esc(f.kind) + '" href="' + esc(href) + '">' +
-      '<span class="fmain"><span class="fname">' + esc(shownName(f)) + '</span>' +
+      '<span class="fmain"><span class="fname">' + shownHtml(f) + '</span>' +
       (sub ? '<span class="fpath">' + esc(sub) + '</span>' : '') +
       '<span class="fsub">' + esc(f.date ? prettyDate(f.date) : 'Date not listed') + '</span></span>' + badge(f) + '</a>';
   }
@@ -499,7 +504,7 @@
     if (!hit) return "";
     return '<a class="next resume" href="#/f/' + encodeURIComponent(hit.f.id) + '">' +
       '<span class="main"><span class="lbl">Continue studying</span>' +
-      '<span class="who">' + esc(shownName(hit.f)) + '</span>' +
+      '<span class="who">' + shownHtml(hit.f) + '</span>' +
       '<span class="when">' + esc(hit.s.name) + (hit.sec.title ? ' \u203a ' + esc(hit.sec.title) : '') + '</span></span>' +
       '<span class="go">Open \u203a</span></a>';
   }
@@ -537,7 +542,7 @@
     var html = crumbs(trail) + backLink(back, backLabel);
     html += '<p class="eyebrow"><span class="dot"></span>' + esc(s.num + " · " + s.name) + "</p>";
     var isVideo = !!(f.video || f.kind === "video");
-    html += '<h1 class="viewer-title">' + esc(shownName(f)) + "</h1>";
+    html += '<h1 class="viewer-title">' + shownHtml(f) + "</h1>";
     html += '<p class="viewer-meta">' + esc(sec.title) +
       (f.group ? " \u203a " + esc(f.group) : "") + " \u00b7 " + esc(f.label) +
       (f.date_label ? " \u00b7 " + esc(prettyDate(f.date || "")) : "") + "</p>";
@@ -570,12 +575,12 @@
     } else {
       shot = '<div class="pv-neutral" style="--subj-accent:' + esc(s.accent) + '">' +
         '<span class="pv-type">' + esc(f.label) + '</span>' +
-        '<span class="pv-name">' + esc(shownName(f)) + '</span>' +
+        '<span class="pv-name">' + shownHtml(f) + '</span>' +
         '<span class="pv-note">No page image is published for this file</span></div>';
     }
     html += '<div class="frame">' +
       '<div class="pv-head"><span class="live" aria-hidden="true"></span>' +
-      '<span class="lbl">Preview</span><span class="nm">' + esc(shownName(f)) + "</span></div>" +
+      '<span class="lbl">Preview</span><span class="nm">' + shownHtml(f) + "</span></div>" +
       shot +
       '<div class="pv-cap">' +
       (f.video
@@ -903,7 +908,7 @@
       } else {
         html += '<ul class="fin-list">';
         s.items.forEach(function (it) {
-          html += '<li><a href="#/f/' + esc(it.id) + '">' + esc(shownName(it)) + '</a>' +
+          html += '<li><a href="#/f/' + esc(it.id) + '">' + shownHtml(it) + '</a>' +
             '<span class="fin-what">' + esc(it.what) + "</span>";
           if (it.kind === "videos") {
             html += '<div class="fin-video">' + (it.video

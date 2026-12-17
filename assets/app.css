@@ -420,3 +420,7 @@ body.howto-on .wrap{padding-bottom:96px}
 body.howto-hide .howto-bubble{opacity:0;transform:translateY(6px);pointer-events:none}
 
 .file-name{margin:2px 0 12px;font-family:var(--mono);font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+
+.femoji{display:inline-block;margin-inline-end:7px;line-height:1;font-variant-emoji:emoji}
+.viewer-title .femoji{margin-inline-end:10px}
+.fin-list a .femoji{margin-inline-end:6px}
