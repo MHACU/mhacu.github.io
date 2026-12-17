@@ -1,137 +1,137 @@
 {
-  "intro": "The faculty published the official finals schedule on 16 December, covering 26 December to 17 January. Six of your seven exams are in it; English sits before that window.",
-  "exams": [
-    {
-      "id": "eng",
-      "course": "English",
-      "code": "LNG001n",
-      "date": "2026-12-23",
-      "day_label": "Wed 23 Dec",
-      "time_label": "10:00 – 12:00",
-      "status": "confirmed",
-      "order": 1,
-      "note": "ENG 101 — the level you are registered in. English sits by level across 21–23 Dec; this is your row.",
-      "halls": "",
-      "students": null
-    },
-    {
-      "id": "mech",
-      "course": "Mechanics",
-      "code": "BSE005n",
-      "date": "2027-01-10",
-      "day_label": "Sun 10 Jan",
-      "time_label": "12:30 – 14:30",
-      "status": "confirmed",
-      "order": 2,
-      "note": "",
-      "halls": "A6 (125) · Hall 2 (125) · F201 (64) · F101 (63) · G027 (55) · G023 (52) · G028 (52)",
-      "students": 536
-    },
-    {
-      "id": "phys",
-      "course": "Physics",
-      "code": "BSE003n",
-      "date": "2027-01-03",
-      "day_label": "Sun 3 Jan",
-      "time_label": "10:00 – 12:00",
-      "status": "confirmed",
-      "order": 3,
-      "note": "",
-      "halls": "A6 (125) · Hall 2 (125) · F201 (64) · F101 (63) · G027 (54) · G023 (52) · G028 (52)",
-      "students": 535
-    },
-    {
-      "id": "math",
-      "course": "Math",
-      "code": "BSE001n",
-      "date": "2026-12-27",
-      "day_label": "Sun 27 Dec",
-      "time_label": "10:00 – 12:00",
-      "status": "confirmed",
-      "order": 4,
-      "note": "",
-      "halls": "A6 (125) · Hall 2 (125) · F201 (67) · F101 (66) · G027 (56) · G023 (54) · G028 (54)",
-      "students": 547
-    },
-    {
-      "id": "chem",
-      "course": "Chemistry",
-      "code": "BSE008n",
-      "date": "2026-12-29",
-      "day_label": "Tue 29 Dec",
-      "time_label": "12:30 – 14:30",
-      "status": "confirmed",
-      "order": 5,
-      "note": "",
-      "halls": "A6 (125) · Hall 2 (125) · F201 (62) · F101 (61) · G027 (51) · G023 (50) · G028 (50) · F103 (27)",
-      "students": 551
-    },
-    {
-      "id": "draw",
-      "course": "Drawing",
-      "code": "BSE007n",
-      "date": "2027-01-17",
-      "day_label": "Sun 17 Jan",
-      "time_label": "10:00 – 12:00 or 12:30 – 14:30",
-      "status": "confirmed",
-      "order": 6,
-      "note": "Two periods, by hall: first period 10:00 – 12:00, second period 12:30 – 14:30. Your hall is not assigned yet, so the period depends on it.",
-      "halls": "3403 (30) · 3409 (27) · 3410 (50) · 3411 (28) · F101 (66) · F201 (67)",
-      "students": null
-    },
-    {
-      "id": "eth",
-      "course": "Ethics",
-      "code": "HUM001n",
-      "date": "2027-01-12",
-      "day_label": "Tue 12 Jan",
-      "time_label": "10:00 – 12:00",
-      "status": "confirmed",
-      "order": 7,
-      "note": "",
-      "halls": "A6 (125) · Hall 2 (125) · F201 (64) · F101 (63) · G027 (54) · G023 (52) · G028 (51) · F103 (28) · F102 (24)",
-      "students": 586
-    }
-  ],
-  "footnote": "Source: ACU Faculty of Engineering, final exams schedule, Fall 2026, covering 26/12/2026 to 17/01/2027, printed 16/12/2026. Hall numbers are from that sheet; the count in brackets is the students sitting in that hall.",
-  "levels": {
-    "title": "English placement exams, 21–23 December — every level",
-    "cols": [
-      "Day",
-      "Time",
-      "Level and faculties"
-    ],
-    "rows": [
-      [
-        "Mon 21 Dec",
-        "10:00 – 12:00",
-        "ENG Foundation — Computer Science, Engineering, Design and Arts, Mass Communication"
-      ],
-      [
-        "Mon 21 Dec",
-        "12:30 – 14:30",
-        "ENG Foundation — Physical Therapy, Dentistry, Pharmacy, Business Administration"
-      ],
-      [
-        "Tue 22 Dec",
-        "10:00 – 12:00",
-        "ENG 99 — all faculties"
-      ],
-      [
-        "Tue 22 Dec",
-        "12:30 – 14:30",
-        "ENG 100 — all faculties"
-      ],
-      [
-        "Wed 23 Dec",
-        "10:00 – 12:00",
-        "ENG 101 — all faculties"
-      ],
-      [
-        "Wed 23 Dec",
-        "12:30 – 14:30",
-        "ENG 102 — all faculties"
-      ]
-    ]
+ "intro": "The faculty published the official finals schedule on 16 December, covering 26 December to 17 January. Six of your seven exams are in it; English sits before that window.",
+ "exams": [
+  {
+   "id": "eng",
+   "course": "English",
+   "code": "LNG001n",
+   "date": "2026-12-23",
+   "day_label": "Wed 23 Dec",
+   "time_label": "10:00 – 12:00",
+   "status": "confirmed",
+   "order": 1,
+   "note": "ENG 101 — the level you are registered in.",
+   "halls": "",
+   "students": null
+  },
+  {
+   "id": "mech",
+   "course": "Mechanics",
+   "code": "BSE005n",
+   "date": "2027-01-10",
+   "day_label": "Sun 10 Jan",
+   "time_label": "12:30 – 14:30",
+   "status": "confirmed",
+   "order": 2,
+   "note": "",
+   "halls": "A6 (125) · Hall 2 (125) · F201 (64) · F101 (63) · G027 (55) · G023 (52) · G028 (52)",
+   "students": 536
+  },
+  {
+   "id": "phys",
+   "course": "Physics",
+   "code": "BSE003n",
+   "date": "2027-01-03",
+   "day_label": "Sun 3 Jan",
+   "time_label": "10:00 – 12:00",
+   "status": "confirmed",
+   "order": 3,
+   "note": "",
+   "halls": "A6 (125) · Hall 2 (125) · F201 (64) · F101 (63) · G027 (54) · G023 (52) · G028 (52)",
+   "students": 535
+  },
+  {
+   "id": "math",
+   "course": "Math",
+   "code": "BSE001n",
+   "date": "2026-12-27",
+   "day_label": "Sun 27 Dec",
+   "time_label": "10:00 – 12:00",
+   "status": "confirmed",
+   "order": 4,
+   "note": "",
+   "halls": "A6 (125) · Hall 2 (125) · F201 (67) · F101 (66) · G027 (56) · G023 (54) · G028 (54)",
+   "students": 547
+  },
+  {
+   "id": "chem",
+   "course": "Chemistry",
+   "code": "BSE008n",
+   "date": "2026-12-29",
+   "day_label": "Tue 29 Dec",
+   "time_label": "12:30 – 14:30",
+   "status": "confirmed",
+   "order": 5,
+   "note": "",
+   "halls": "A6 (125) · Hall 2 (125) · F201 (62) · F101 (61) · G027 (51) · G023 (50) · G028 (50) · F103 (27)",
+   "students": 551
+  },
+  {
+   "id": "draw",
+   "course": "Drawing",
+   "code": "BSE007n",
+   "date": "2027-01-17",
+   "day_label": "Sun 17 Jan",
+   "time_label": "10:00 – 12:00 or 12:30 – 14:30",
+   "status": "confirmed",
+   "order": 6,
+   "note": "Two periods, by hall: first period 10:00 – 12:00, second period 12:30 – 14:30. Your hall is not assigned yet, so the period depends on it.",
+   "halls": "3403 (30) · 3409 (27) · 3410 (50) · 3411 (28) · F101 (66) · F201 (67)",
+   "students": null
+  },
+  {
+   "id": "eth",
+   "course": "Ethics",
+   "code": "HUM001n",
+   "date": "2027-01-12",
+   "day_label": "Tue 12 Jan",
+   "time_label": "10:00 – 12:00",
+   "status": "confirmed",
+   "order": 7,
+   "note": "",
+   "halls": "A6 (125) · Hall 2 (125) · F201 (64) · F101 (63) · G027 (54) · G023 (52) · G028 (51) · F103 (28) · F102 (24)",
+   "students": 586
   }
+ ],
+ "footnote": "Source: ACU Faculty of Engineering, final exams schedule, Fall 2026, covering 26/12/2026 to 17/01/2027, printed 16/12/2026. Hall numbers are from that sheet; the count in brackets is the students sitting in that hall.",
+ "levels": {
+  "title": "English placement exams, 21–23 December — every level",
+  "cols": [
+   "Day",
+   "Time",
+   "Level and faculties"
+  ],
+  "rows": [
+   [
+    "Mon 21 Dec",
+    "10:00 – 12:00",
+    "ENG Foundation — Computer Science, Engineering, Design and Arts, Mass Communication"
+   ],
+   [
+    "Mon 21 Dec",
+    "12:30 – 14:30",
+    "ENG Foundation — Physical Therapy, Dentistry, Pharmacy, Business Administration"
+   ],
+   [
+    "Tue 22 Dec",
+    "10:00 – 12:00",
+    "ENG 99 — all faculties"
+   ],
+   [
+    "Tue 22 Dec",
+    "12:30 – 14:30",
+    "ENG 100 — all faculties"
+   ],
+   [
+    "Wed 23 Dec",
+    "10:00 – 12:00",
+    "ENG 101 — all faculties"
+   ],
+   [
+    "Wed 23 Dec",
+    "12:30 – 14:30",
+    "ENG 102 — all faculties"
+   ]
+  ]
+ }
 }
