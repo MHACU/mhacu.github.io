@@ -2669,9 +2669,31 @@
          "video": "https://github.com/MHACU/mhacu.github.io/releases/download/videos-v1/1cIVOGw5aYqBEMGJhMiUYiZJvxry7ybJw.mp4"
         }
        ]
+      },
+      {
+       "name": "02 - Sheet films",
+       "files": [
+        {
+         "id": "1JlNESXQXctLRoM6oDTIL4cDXmbwXwiCr",
+         "name": "96 - Mechanics - Video - Sheet 09 - Centroid (Composite Bodies) 🎬.mp4",
+         "ext": "mp4",
+         "kind": "video",
+         "label": "MP4",
+         "mime": "video/mp4",
+         "date": "2026-12-17",
+         "date_label": "17 Dec 2026",
+         "web": "https://drive.google.com/file/d/1JlNESXQXctLRoM6oDTIL4cDXmbwXwiCr/preview",
+         "size": 11650047,
+         "group": "02 - Sheet films",
+         "download": "https://drive.google.com/uc?export=download&id=1JlNESXQXctLRoM6oDTIL4cDXmbwXwiCr",
+         "preview": "https://drive.google.com/file/d/1JlNESXQXctLRoM6oDTIL4cDXmbwXwiCr/preview",
+         "thumb": null,
+         "video": "https://github.com/MHACU/mhacu.github.io/releases/download/videos-v1/1JlNESXQXctLRoM6oDTIL4cDXmbwXwiCr.mp4"
+        }
+       ]
       }
      ],
-     "count": 8
+     "count": 9
     }
    ],
    "extras": [
