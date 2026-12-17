@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var CAT = null, TT = null, FIN = null, ENG = null, SUBJ = {}, INDEX = [];
+  var CAT = null, TT = null, FIN = null, PLAN = null, ENG = null, SUBJ = {}, INDEX = [];
   var app = document.getElementById("app");
   /* Decor variant: opt-in through ?decor=1 so the plain build stays byte-identical. */
   var DECOR = (location.search.match(/[?&]decor=([0-3])(?:&|$)/) || [])[1];
@@ -90,9 +90,10 @@
     return Promise.all([
       fetch("./catalogue.json").then(function (r) { if (!r.ok) throw new Error("Catalogue unavailable"); return r.json(); }),
       fetch("./data/timetable.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("Timetable unavailable"); return r.json(); }),
-      fetch("./data/finals.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      fetch("./data/finals.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+      fetch("./data/plan.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     ]).then(function (res) {
-      CAT = res[0]; TT = res[1]; FIN = res[2];
+      CAT = res[0]; TT = res[1]; FIN = res[2]; PLAN = res[3];
       CAT.subjects.forEach(function (s) {
         SUBJ[s.id] = s;
         s.sections.forEach(function (sec) {
@@ -326,11 +327,51 @@
       '<div class="es-links">' + links + '</div></div>';
   }
 
+  function planSitting() {
+    if (!PLAN || !PLAN.sittings || !PLAN.sittings.length) return null;
+    var today = todayISO(), i, row;
+    function open(r) { return !/done|watched|finished|complete/i.test(r.st || ""); }
+    for (i = 0; i < PLAN.sittings.length; i++) {
+      row = PLAN.sittings[i];
+      if (row.d === today && open(row)) return { row: row, when: "Today" };
+    }
+    for (i = 0; i < PLAN.sittings.length; i++) {
+      row = PLAN.sittings[i];
+      if (row.d > today && open(row)) return { row: row, when: "Next up \u00b7 " + shortDay(row.d) };
+    }
+    return null;
+  }
+  function shortDay(iso) {
+    var p = iso.split("-");
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    var days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    return days[d.getDay()] + " " + d.getDate() + " " + months[d.getMonth()];
+  }
+  function planStrip() {
+    var hit = planSitting();
+    if (!hit) return "";
+    var r = hit.row;
+    var hitFile = r.id ? fileById(r.id) : null;
+    var target = hitFile ? hitFile.f : null;
+    var tail;
+    if (target) tail = shownHtml(target);
+    else if (r.f) tail = "The sheet names " + esc(r.f) + ", which is not on the hub yet";
+    else tail = "No file or video is named for this sitting yet";
+    var inner = '<span class="ps-top"><span class="ps-when">' + esc(hit.when) + '</span>' +
+      '<span class="ps-time">' + esc(r.t) + '</span><span class="ps-subj">' + esc(r.s) + '</span></span>' +
+      '<b class="ps-topic">' + esc(r.k) + '</b>' +
+      '<span class="ps-file' + (target ? "" : " ps-none") + '">' + tail + '</span>';
+    if (target) return '<a class="plan-strip" href="#/f/' + esc(r.id) + '">' + inner + '</a>';
+    return '<div class="plan-strip">' + inner + '</div>';
+  }
+
   function viewHome() {
     var total = CAT.subjects.reduce(function (n, s) { return n + s.count; }, 0);
     var html = "";
     html += '<p class="home-line">First year \u00b7 Fall 2026 \u00b7 ' + total + " files</p>";
     html += nextExamStrip();
+    html += planStrip();
     html += searchBox("q-home", "Search subjects and files", active.q);
     html += '<div id="home-search-res"></div><div id="home-rest">';
     html += resumeCard();

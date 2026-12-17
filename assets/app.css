@@ -468,3 +468,14 @@ body.howto-hide .howto-bubble{opacity:0;transform:translateY(6px);pointer-events
 .ex-halls[open]>summary:before{transform:rotate(90deg)}
 .ex-halls p{margin:2px 0 4px;font-size:12.5px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
 .ex-halls.hero{margin-top:6px}
+
+.plan-strip{display:block;margin:10px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);text-decoration:none;box-shadow:0 1px 2px rgba(11,18,32,.05)}
+a.plan-strip:hover{border-color:var(--accent)}
+.ps-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.ps-when{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.ps-time{font-family:var(--mono);font-size:12.5px;color:var(--ink)}
+.ps-subj{font-size:12.5px;color:var(--muted)}
+.ps-topic{display:block;font-size:15.5px;font-weight:600;line-height:1.3;margin:0 0 4px}
+.ps-file{display:block;font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+.ps-file .femoji{margin-inline-end:5px}
+.ps-none{color:var(--muted);font-style:italic}
