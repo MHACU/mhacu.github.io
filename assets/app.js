@@ -291,8 +291,11 @@
     var sub = showPath
       ? item.s.name + " \u203a " + item.sec.title + (f.group ? " \u203a " + f.group : "")
       : "";
-    var href = "#/f/" + encodeURIComponent(f.id) + "?from=" + encodeURIComponent(active.key);
-    return '<a class="frow k-' + esc(f.kind) + '" href="' + esc(href) + '">' +
+    /* A link entry is not a file: it opens its target directly, with no detail page. */
+    var isLink = f.kind === "link";
+    var href = isLink ? f.web : "#/f/" + encodeURIComponent(f.id) + "?from=" + encodeURIComponent(active.key);
+    return '<a class="frow k-' + esc(f.kind) + '" href="' + esc(href) + '"' +
+      (isLink ? ' target="_blank" rel="noopener"' : '') + '>' +
       '<span class="fmain"><span class="fname">' + shownHtml(f) + '</span>' +
       (sub ? '<span class="fpath">' + esc(sub) + '</span>' : '') +
       '<span class="fsub">' + (f.note ? esc(f.note) + ' \u00b7 ' : '') + esc(f.date ? prettyDate(f.date) : 'Date not listed') + '</span></span>' + badge(f) + '</a>';
