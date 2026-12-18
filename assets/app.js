@@ -679,7 +679,8 @@
         '<span class="row-go" aria-hidden="true">\u203a</span></a>';
     }).join("");
     return '<section class="dash-sec"><div class="dash-head"><h2 class="dash-h">Your courses</h2>' +
-      '<a class="dash-more" href="#/courses">All seven</a></div>' + rows + "</section>";
+      '<a class="dash-more" href="#/courses">All seven</a></div>' +
+      '<div class="course-grid">' + rows + "</div></section>";
   }
   function dashQuick() {
     function row(href, label, sub) {
@@ -687,13 +688,13 @@
         '<span class="row-main"><b>' + esc(label) + "</b><span>" + esc(sub) + "</span></span>" +
         '<span class="row-go" aria-hidden="true">\u203a</span></a>';
     }
-    return '<section class="dash-sec"><h2 class="dash-h">Quick access</h2>' +
+    return '<section class="dash-sec"><h2 class="dash-h">Quick access</h2><div class="quick-grid">' +
       row("#/finals/papers", "Papers", "Every mock and past paper, all seven courses") +
       row("#/finals/solutions", "Answers", "Every worked answer and key") +
       row("#/finals/videos", "Videos", "Every recording that belongs to revision") +
       row("#/exams", "Exam timetable", "The seven sittings in order") +
       row("#/library", "Library", "What you opened last") +
-      "</section>";
+      "</div></section>";
   }
   function viewHome() {
     var total = CAT.subjects.reduce(function (n, s) { return n + s.count; }, 0);
@@ -777,7 +778,7 @@
       html += '<details class="wsec" ' + (rows.length ? "open" : "") + '><summary><h2 class="dash-h">' + esc(c.name) +
         ' <span class="wsec-n">' + rows.length + "</span></h2></summary>";
       html += rows.length
-        ? rows.map(resRow).join("")
+        ? '<div class="res-grid">' + rows.map(resRow).join("") + "</div>"
         : '<p class="dash-empty">Nothing filed under ' + esc(c.name) + " in this course yet.</p>";
       html += "</details>";
     });
@@ -796,12 +797,12 @@
   function viewCourses() {
     var html = '<p class="eyebrow">Courses</p><h1 class="page-h">Seven courses</h1>';
     html += '<p class="page-sub">' + CAT.subjects.reduce(function (n, s) { return n + s.count; }, 0) + " files across seven courses. Every course has the same shape.</p>";
-    html += CAT.subjects.map(function (s) {
+    html += '<div class="course-grid">' + CAT.subjects.map(function (s) {
       return '<a class="dash-row" href="#/s/' + esc(s.id) + '">' +
         '<span class="row-main"><b>' + esc(s.name) + "</b><span>" + esc(s.full) + "</span></span>" +
         '<span class="row-count">' + s.count + "</span>" +
         '<span class="row-go" aria-hidden="true">\u203a</span></a>';
-    }).join("");
+    }).join("") + "</div>";
     html += foot();
     app.innerHTML = html;
   }
