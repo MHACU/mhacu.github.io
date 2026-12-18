@@ -516,7 +516,297 @@
     return '<div class="plan-strip">' + inner + '</div>';
   }
 
+  /* ================= platform: direction, progress, units ================= */
+  var DIRECTION = (location.search.match(/[?&]d=(today|map|library)(?:&|$)/) || [])[1] || "today";
+  var PROG_KEY = "acu.progress.v1";
+  function prog() {
+    try { var p = JSON.parse(localStorage.getItem(PROG_KEY) || "null"); if (p && p.files && p.units) return p; } catch (e) {}
+    return { files: {}, units: {} };
+  }
+  function saveProg(p) { try { localStorage.setItem(PROG_KEY, JSON.stringify(p)); } catch (e) {} }
+  function markFile(id, on) { var p = prog(); if (on) p.files[id] = 1; else delete p.files[id]; saveProg(p); }
+  function markUnit(k, on) { var p = prog(); if (on) p.units[k] = 1; else delete p.units[k]; saveProg(p); }
+  function unitKey(sid, n) { return sid + ":" + n; }
+  function unitList(s) { return (s.units || []).map(function (u, i) { return { i: i, name: u.name, ids: u.ids.slice() }; }); }
+  function fileMapOf(s) {
+    var m = {};
+    s.sections.forEach(function (sec) { sec.groups.forEach(function (g) { g.files.forEach(function (f) { m[f.id] = { f: f, s: s, sec: sec, g: g }; }); }); });
+    return m;
+  }
+  function unitItems(s, u, map) {
+    map = map || fileMapOf(s);
+    return u.ids.map(function (id) { return map[id]; }).filter(Boolean);
+  }
+  function unitStat(s, u) {
+    var p = prog(), n = u.ids.length, done = u.ids.filter(function (id) { return p.files[id]; }).length;
+    return { n: n, done: done, pct: n ? Math.round(done * 100 / n) : 0, complete: !!p.units[unitKey(s.id, u.i)] };
+  }
+  function subjectStat(s) {
+    var p = prog(), total = 0, done = 0;
+    unitList(s).forEach(function (u) { total += u.ids.length; done += u.ids.filter(function (id) { return p.files[id]; }).length; });
+    return { total: total, done: done, pct: total ? Math.round(done * 100 / total) : 0 };
+  }
+  function isVid(f) { return f.kind === "video" || !!f.video || /\.(mp4|mov|m4v|webm)$/i.test(String(f.name || "")); }
+  var STUDY_ORDER = [
+    { key: "video", label: "Watch", match: function (f) { return isVid(f); } },
+    { key: "notes", label: "Read", match: function (f) { return /notes|summary|summaries|foundation|lesson|formula|keywords|mind map|course map|revision sheet/i.test(f.name); } },
+    { key: "sheet", label: "Work through", match: function (f) { return /sheet|problem set|assignment|practice|quiz|exercise/i.test(f.name); } },
+    { key: "solution", label: "Check", match: function (f) { return /solution|solved|answer key|\u0627\u0644\u062d\u0644|\u062d\u0644\u0648\u0644/i.test(f.name); } },
+    { key: "paper", label: "Sit it", match: function (f) { return /paper|exam|mock|model|final|midterm/i.test(f.name); } },
+    { key: "other", label: "Everything else", match: function () { return true; } }
+  ];
+  function bucketUnit(items) {
+    var out = {}, taken = {};
+    STUDY_ORDER.forEach(function (b) { out[b.key] = []; });
+    items.forEach(function (it) {
+      if (taken[it.f.id]) return;
+      for (var i = 0; i < STUDY_ORDER.length; i++) {
+        if (STUDY_ORDER[i].match(it.f)) { out[STUDY_ORDER[i].key].push(it); taken[it.f.id] = 1; return; }
+      }
+    });
+    return out;
+  }
+  function bar(pct, cls) {
+    return '<span class="p-bar ' + (cls || "") + '" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><span style="width:' + pct + '%"></span></span>';
+  }
+  function platformNav() {
+    var tabs = {
+      today: [["#/", "Today"], ["#/library", "Courses"], ["#/library", "Library"], ["#/finals", "Finals"]],
+      map: [["#/", "Courses"], ["#/library", "Library"], ["#/finals", "Finals"], ["#/videos", "Videos"]],
+      library: [["#/library", "Library"], ["#/", "Courses"], ["#/videos", "Videos"], ["#/finals", "Finals"]]
+    };
+    var set = tabs[DIRECTION] || tabs.today;
+    var html = set.map(function (t, i) {
+      var active = (i === 0 && !location.hash) || (location.hash.indexOf(t[0]) === 0 && t[0] !== "#/");
+      return '<a href="' + t[0] + '"' + (active ? ' aria-current="page"' : "") + '>' + t[1] + "</a>";
+    }).join("");
+    var nav = document.querySelector(".tabs");
+    if (nav) { nav.innerHTML = html; nav.setAttribute("aria-label", "Platform"); }
+  }
+  function unitRow(s, u, map) {
+    var st = unitStat(s, u);
+    return '<a class="p-unit" href="#/u/' + s.id + "/" + u.i + '">' +
+      '<span class="p-unit-n">' + (u.i + 1) + "</span>" +
+      '<span class="p-unit-main"><b>' + esc(u.name) + "</b>" +
+      '<span class="p-unit-meta">' + st.n + " files" + (st.done ? " \u00b7 " + st.done + " done" : "") + "</span></span>" +
+      (st.complete ? '<span class="p-tick" aria-label="done">\u2713</span>' : bar(st.pct, "p-bar-sm")) +
+      "</a>";
+  }
+  function viewUnit(s, n) {
+    var u = unitList(s)[n];
+    if (!u) { viewNotFound(); return; }
+    var map = fileMapOf(s), items = unitItems(s, u, map), st = unitStat(s, u), buckets = bucketUnit(items);
+    var prev = n > 0 ? unitList(s)[n - 1] : null, next = n + 1 < unitList(s).length ? unitList(s)[n + 1] : null;
+    var html = crumbs([{ label: "Home", href: "#/" }, { label: s.name, href: "#/s/" + s.id }, { label: u.name }]);
+    html += '<p class="eyebrow">' + esc(s.num + " \u00b7 " + s.name + " \u00b7 unit " + (n + 1) + " of " + unitList(s).length) + "</p>";
+    html += "<h1>" + esc(u.name) + "</h1>";
+    html += '<div class="p-unitbar">' + bar(st.pct) + '<span>' + st.done + " of " + st.n + " done</span>" +
+      '<button type="button" class="p-btn" id="p-mark-unit" data-k="' + unitKey(s.id, n) + '">' + (st.complete ? "Marked done \u2713" : "Mark unit done") + "</button></div>";
+    STUDY_ORDER.forEach(function (b) {
+      var list = buckets[b.key];
+      if (!list.length) return;
+      html += '<h2 class="p-h2">' + esc(b.label) + ' <span class="p-count">' + list.length + "</span></h2>";
+      html += '<div class="flist">' + list.map(function (it) { return fileRow(it, false); }).join("") + "</div>";
+    });
+    html += '<div class="p-pager">' + (prev ? '<a class="p-btn" href="#/u/' + s.id + "/" + prev.i + '">\u2190 ' + esc(prev.name) + "</a>" : "<span></span>") +
+      (next ? '<a class="p-btn" href="#/u/' + s.id + "/" + next.i + '">' + esc(next.name) + " \u2192</a>" : "<span></span>") + "</div>";
+    html += foot();
+    app.innerHTML = html;
+    var btn = byId("p-mark-unit");
+    if (btn) btn.addEventListener("click", function () {
+      var k = btn.getAttribute("data-k"), p = prog();
+      markUnit(k, !p.units[k]);
+      viewUnit(s, n);
+    });
+  }
+  function viewCourse(s) {
+    var units = unitList(s), st = subjectStat(s);
+    var html = crumbs([{ label: "Home", href: "#/" }, { label: s.name }]);
+    html += '<p class="eyebrow">' + esc(s.num + " \u00b7 " + s.code) + "</p>";
+    html += "<h1>" + esc(s.name) + "</h1>";
+    html += '<p class="lede">' + units.length + " units, " + st.total + " files. " + (st.done ? st.done + " done so far." : "Nothing marked done yet.") + "</p>";
+    html += '<div class="p-unitbar">' + bar(st.pct) + '<span>' + st.pct + "% of the course</span></div>";
+    html += '<div class="p-units">' + units.map(function (u) { return unitRow(s, u); }).join("") + "</div>";
+    html += '<h2 class="p-h2">Exam and practice</h2>';
+    html += '<div class="p-links">' +
+      '<a class="p-link" href="#/finals">Finals material<span>models, papers and worked solutions</span></a>' +
+      '<a class="p-link" href="#/library?s=' + s.id + '">All ' + st.total + " files<span>filter and search this subject</span></a>" +
+      (s.id === "eng" ? '<a class="p-link" href="#/videos">English videos<span>the word and unit videos</span></a>' : "") +
+      "</div>";
+    html += foot();
+    app.innerHTML = html;
+  }
+  function allItems() {
+    var out = [];
+    CAT.subjects.forEach(function (s) {
+      var map = fileMapOf(s);
+      Object.keys(map).forEach(function (id) { out.push({ f: map[id].f, s: s, sec: map[id].sec }); });
+    });
+    return out;
+  }
+  function normQ(x) {
+    return String(x || "").toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
+      .replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, " ")
+      .replace(/[^\p{L}\p{N}]+/gu, " ")
+      .trim();
+  }
+  function searchFiles(q, subj, type) {
+    var toks = normQ(q).split(" ").filter(Boolean);
+    var items = allItems();
+    var unitOf = {};
+    CAT.subjects.forEach(function (s) { unitList(s).forEach(function (u) { u.ids.forEach(function (id) { unitOf[id] = u.name; }); }); });
+    var res = [];
+    items.forEach(function (it) {
+      if (subj && it.s.id !== subj) return;
+      if (type === "video" && !isVid(it.f)) return;
+      if (type === "pdf" && isVid(it.f)) return;
+      if (type === "solution" && !/solution|solved|answer key|\u0627\u0644\u062d\u0644/i.test(it.f.name)) return;
+      var hay = normQ(it.f.name + " " + (unitOf[it.f.id] || "") + " " + it.sec.title + " " + it.s.name + " " + it.s.code);
+      var score = 0;
+      if (!toks.length) score = 1;
+      else {
+        var hit = 0;
+        toks.forEach(function (t) {
+          if (hay.indexOf(t) >= 0) hit++;
+          if (normQ(it.f.name).indexOf(t) === 0) score += 3;
+          else if (normQ(it.f.name).indexOf(t) >= 0) score += 2;
+        });
+        if (hit < toks.length) return;
+        score += hit;
+      }
+      res.push({ it: it, score: score });
+    });
+    res.sort(function (a, b) { return b.score - a.score; });
+    return res.map(function (r) { return r.it; });
+  }
+  function viewLibrary() {
+    var q = active.q || "";
+    var subj = (location.hash.match(/[?&]s=([a-z]+)/) || [])[1] || "";
+    var type = (location.hash.match(/[?&]t=([a-z]+)/) || [])[1] || "";
+    var hits = searchFiles(q, subj, type);
+    var html = crumbs([{ label: "Home", href: "#/" }, { label: "Library" }]);
+    html += "<h1>Library</h1>";
+    html += '<p class="lede">' + hits.length + " of " + allItems().length + " files" + (q ? ' for "' + esc(q) + '"' : "") + ". Everything the hub holds, in one place.</p>";
+    html += '<div class="p-searchrow"><input id="p-q" type="search" placeholder="Search files, units, subjects\u2026" value="' + esc(q) + '" autocomplete="off" spellcheck="false"></div>';
+    html += '<div class="p-facets">' +
+      ['', 'mech', 'phys', 'math', 'chem', 'draw', 'eng', 'eth'].map(function (id) {
+        var label = id ? SUBJ[id].name : "All subjects";
+        return '<a class="p-chip' + (subj === id ? " on" : "") + '" href="#/library?' + (id ? "s=" + id + "&" : "") + (q ? "q=" + encodeURIComponent(q) : "") + '">' + esc(label) + "</a>";
+      }).join("") + "</div>";
+    html += '<div class="p-facets">' +
+      [["", "Everything"], ["video", "Videos"], ["pdf", "Documents"], ["solution", "Solutions"]].map(function (t) {
+        return '<a class="p-chip' + (type === t[0] ? " on" : "") + '" href="#/library?' + (t[0] ? "t=" + t[0] + "&" : "") + (subj ? "s=" + subj + "&" : "") + (q ? "q=" + encodeURIComponent(q) : "") + '">' + t[1] + "</a>";
+      }).join("") + "</div>";
+    html += '<div class="flist" id="p-results">' + hits.slice(0, 80).map(function (it) { return fileRow(it, true); }).join("") + "</div>";
+    if (hits.length > 80) html += '<p class="p-note">' + (hits.length - 80) + " more. Narrow it with a subject or a type.</p>";
+    html += foot();
+    app.innerHTML = html;
+    var box = byId("p-q");
+    if (box) {
+      box.addEventListener("input", function () {
+        var v = box.value;
+        clearTimeout(box._t);
+        box._t = setTimeout(function () {
+          var keep = [];
+          if (subj) keep.push("s=" + subj);
+          if (type) keep.push("t=" + type);
+          if (v) keep.push("q=" + encodeURIComponent(v));
+          location.hash = "#/library" + (keep.length ? "?" + keep.join("&") : "");
+        }, 260);
+      });
+    }
+  }
+  function nextUnitOf(s) {
+    var p = prog();
+    var list = unitList(s);
+    for (var i = 0; i < list.length; i++) { if (!p.units[unitKey(s.id, i)] && list[i].ids.length) return list[i]; }
+    return list[0] || null;
+  }
+  function subjectCards(big) {
+    return '<div class="p-cards">' + CAT.subjects.map(function (s) {
+      var st = subjectStat(s), u = nextUnitOf(s);
+      return '<a class="p-card" href="#/s/' + s.id + '">' +
+        '<span class="p-card-top"><b>' + esc(s.name) + '</b><span class="p-code">' + esc(s.code) + "</span></span>" +
+        bar(st.pct) +
+        '<span class="p-card-meta">' + st.total + " files \u00b7 " + unitList(s).length + " units" + (st.done ? " \u00b7 " + st.done + " done" : "") + "</span>" +
+        (u ? '<span class="p-card-next">Next: ' + esc(u.name) + "</span>" : "") +
+        "</a>";
+    }).join("") + "</div>";
+  }
+  function examCard() {
+    var strip = nextExamStrip();
+    return '<div class="p-exam">' + strip + "</div>";
+  }
+  function viewHomeToday() {
+    var total = CAT.subjects.reduce(function (n, s) { return n + s.count; }, 0);
+    var last = null;
+    try { last = JSON.parse(localStorage.getItem("acu.last") || "null"); } catch (e) {}
+    var html = '<p class="p-kicker">Ahram Canadian University \u00b7 Fall 2026</p>';
+    html += "<h1>Today</h1>";
+    html += examCard();
+    html += planStrip();
+    html += '<div class="p-two">';
+    html += '<div class="p-panel"><h2 class="p-h2">Next in each subject</h2><div class="p-nextlist">' +
+      CAT.subjects.map(function (s) {
+        var u = nextUnitOf(s), st = subjectStat(s);
+        if (!u) return "";
+        return '<a class="p-next" href="#/u/' + s.id + "/" + u.i + '"><b>' + esc(s.name) + "</b><span>" + esc(u.name) + "</span>" + bar(st.pct, "p-bar-sm") + "</a>";
+      }).join("") + "</div></div>";
+    html += '<div class="p-panel"><h2 class="p-h2">Go straight there</h2><div class="p-links">' +
+      '<a class="p-link" href="#/library">Library<span>' + total + " files, searchable</span></a>" +
+      '<a class="p-link" href="#/videos">All videos<span>82 videos, one list</span></a>' +
+      '<a class="p-link" href="#/finals">Finals<span>models, papers, solutions</span></a>' +
+      "</div></div>";
+    html += "</div>";
+    html += '<h2 class="p-h2">Courses</h2>' + subjectCards();
+    html += foot();
+    app.innerHTML = html;
+  }
+  function viewHomeMap() {
+    var html = '<p class="p-kicker">Ahram Canadian University \u00b7 Fall 2026</p>';
+    html += "<h1>Courses</h1>";
+    html += '<p class="lede">Seven subjects, ' + CAT.subjects.reduce(function (n, s) { return n + s.units.length; }, 0) + " units. Pick a unit and everything for it is on one page.</p>";
+    html += '<div class="p-coursemap">' + CAT.subjects.map(function (s) {
+      var st = subjectStat(s), units = unitList(s);
+      return '<section class="p-course"><div class="p-course-head"><a href="#/s/' + s.id + '"><b>' + esc(s.name) + "</b></a>" +
+        '<span class="p-code">' + esc(s.code) + " \u00b7 " + st.total + " files</span></div>" + bar(st.pct) +
+        '<div class="p-chips">' + units.map(function (u) {
+          var us = unitStat(s, u);
+          return '<a class="p-chip' + (us.complete ? " on" : "") + '" href="#/u/' + s.id + "/" + u.i + '">' + esc(u.name) + "</a>";
+        }).join("") + "</div></section>";
+    }).join("") + "</div>";
+    html += foot();
+    app.innerHTML = html;
+  }
+  function viewHomeLibrary() {
+    var items = allItems().slice(0, 10);
+    var html = '<div class="p-hero"><p class="p-kicker">Ahram Canadian University \u00b7 Fall 2026</p>' +
+      "<h1>Everything, searchable.</h1>" +
+      '<p class="lede">' + allItems().length + " files and 82 videos across seven subjects. Type what you remember.</p>" +
+      '<div class="p-searchrow"><input id="p-q" type="search" placeholder="Search files, units, subjects\u2026" autocomplete="off" spellcheck="false"></div></div>';
+    html += '<div class="p-facets">' + CAT.subjects.map(function (s) {
+      return '<a class="p-chip" href="#/library?s=' + s.id + '">' + esc(s.name) + "</a>";
+    }).join("") + "</div>";
+    html += '<h2 class="p-h2">Recently added</h2><div class="flist">' + items.map(function (it) { return fileRow(it, true); }).join("") + "</div>";
+    html += '<div class="p-links"><a class="p-link" href="#/library">Browse all ' + allItems().length + ' files<span>filters by subject and type</span></a>' +
+      '<a class="p-link" href="#/videos">All videos<span>82 videos, one list</span></a></div>';
+    html += foot();
+    app.innerHTML = html;
+    var box = byId("p-q");
+    if (box) box.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && box.value.trim()) location.hash = "#/library?q=" + encodeURIComponent(box.value.trim());
+    });
+  }
   function viewHome() {
+    platformNav();
+    if (DIRECTION === "map") return viewHomeMap();
+    if (DIRECTION === "library") return viewHomeLibrary();
+    return viewHomeToday();
+  }
+
+  function viewHomeOld() {
+
     var total = CAT.subjects.reduce(function (n, s) { return n + s.count; }, 0);
     var html = "";
     html += '<p class="home-line">First year \u00b7 Fall 2026 \u00b7 ' + total + " files</p>";
@@ -2051,6 +2341,8 @@
     else if (parts[0] === 'games' && parts.length === 1) viewGames();
     else if (parts[0] === 'finals' && parts.length === 1) viewFinals();
     else if (parts[0] === 'more' && parts.length === 1) viewMore();
+    else if (parts[0] === 'library' && parts.length === 1) viewLibrary();
+    else if (parts[0] === 'u' && SUBJ[parts[1]] && parts.length === 3) viewUnit(SUBJ[parts[1]], +parts[2]);
     else if (parts[0] === 'videos' && parts.length === 1) viewAllVideos();
     else if (parts[0] === 'english' && parts.length === 1) viewEnglish();
     else if (parts[0] === 'f' && parts.length === 2) viewFile(parts[1]);
@@ -2058,7 +2350,7 @@
       var sub = SUBJ[parts[1]];
       var sec = sub.sections.find(function(x) { return x.id === parts[2]; }) ||
         (SHELF_SUBJECTS[sub.id] ? shelvesFor(sub).find(function(x) { return x.id === parts[2]; }) : null);
-      if (parts.length === 2) viewSubject(sub);
+      if (parts.length === 2) viewCourse(sub);
       else if (parts.length === 3 && sec) viewSection(sub, sec);
       else viewNotFound();
     } else if (parts[0] === 'x' && SUBJ[parts[1]] && SUBJ[parts[1]].extras[+parts[2]] && parts.length === 3) {
