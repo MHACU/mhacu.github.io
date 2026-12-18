@@ -962,6 +962,155 @@
     });
   }
 
+
+  /* ---------- Quizzes: his own question bank, played in the site ---------- */
+  var QUIZ = { bank: null, sub: null, n: 10, list: [], i: 0, score: 0, misses: [], timer: null, left: 0, locked: false, done: false };
+
+  function quizBank() {
+    if (QUIZ.bank) return Promise.resolve(QUIZ.bank);
+    return fetch("./games/questions.json", { cache: "force-cache" })
+      .then(function (r) { if (!r.ok) throw new Error("no bank"); return r.json(); })
+      .then(function (j) { QUIZ.bank = j; return j; });
+  }
+  function quizOf(j, sub) {
+    return (j.questions || []).filter(function (q) { return q.s === sub; });
+  }
+  function quizShuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var k = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[k]; a[k] = t; }
+    return a;
+  }
+  function quizPick(sub, n) {
+    var pool = quizOf(QUIZ.bank, sub).slice();
+    /* difficulty rises: easiest first, then the harder ones */
+    pool.sort(function (a, b) { return (a.d || 1) - (b.d || 1); });
+    var easy = pool.filter(function (q) { return (q.d || 1) === 1; });
+    var mid = pool.filter(function (q) { return (q.d || 1) === 2; });
+    var hard = pool.filter(function (q) { return (q.d || 1) >= 3; });
+    var out = quizShuffle(easy).concat(quizShuffle(mid)).concat(quizShuffle(hard)).slice(0, n);
+    return out;
+  }
+  function quizCounts(j) {
+    var c = {};
+    (j.subjects || []).forEach(function (s) { c[s.id] = quizOf(j, s.id).length; });
+    return c;
+  }
+  function viewQuizzes() {
+    var html = '<p class="eyebrow">Quizzes</p>';
+    if (!QUIZ.bank) {
+      html += '<h1 class="page-h">Quizzes</h1><p class="page-sub">Opening his question bank…</p>' + foot();
+      app.innerHTML = html;
+      quizBank().then(function () { viewQuizzes(); }).catch(function () {
+        app.innerHTML = '<p class="eyebrow">Quizzes</p><h1 class="page-h">Quizzes</h1>' +
+          '<p class="page-sub">The question bank could not be opened. Nothing else on the site is affected.</p>' + foot();
+      });
+      return;
+    }
+    var counts = quizCounts(QUIZ.bank);
+
+    if (QUIZ.sub && !QUIZ.list.length && !QUIZ.done) {
+      /* how many questions */
+      var total = counts[QUIZ.sub] || 0;
+      html += '<h1 class="page-h">' + esc(SUBJ[QUIZ.sub] ? SUBJ[QUIZ.sub].name : QUIZ.sub) + "</h1>" +
+        '<p class="page-sub">' + total + ' questions in his own bank for this course. How many do you want?</p>' +
+        '<div class="quiz-counts">' +
+        [5, 10, 20, total].filter(function (n, i, a) { return n > 0 && n <= total && a.indexOf(n) === i; }).map(function (n) {
+          return '<button type="button" class="quiz-n' + (QUIZ.n === n ? " on" : "") + '" data-qn="' + n + '">' + n + "</button>";
+        }).join("") + "</div>" +
+        '<div class="quiz-acts"><button type="button" class="btn primary" data-qstart="1">Start</button>' +
+        '<button type="button" class="btn" data-qback="1">Another course</button></div>' + foot();
+      app.innerHTML = html; return;
+    }
+
+    if (QUIZ.list.length && !QUIZ.done) {
+      /* playing */
+      var q = QUIZ.list[QUIZ.i];
+      var pct = Math.round((QUIZ.i / QUIZ.list.length) * 100);
+      html += '<div class="quiz-top"><span class="quiz-step">Question ' + (QUIZ.i + 1) + " of " + QUIZ.list.length + "</span>" +
+        '<span class="quiz-score">' + QUIZ.score + " right</span></div>" +
+        '<div class="quiz-bar"><span style="width:' + pct + '%"></span></div>' +
+        '<div class="quiz-card"><p class="quiz-q">' + esc(q.q) + "</p>" +
+        '<div class="quiz-opts">' + q.o.map(function (o, i) {
+          return '<button type="button" class="quiz-opt" data-qo="' + i + '">' + esc(o) + "</button>";
+        }).join("") + "</div>" +
+        '<div class="quiz-fb" id="quiz-fb" hidden></div></div>' +
+        '<p class="quiz-src">From: ' + esc(q.src || "his own material") + "</p>" + foot();
+      app.innerHTML = html;
+      quizWirePlay();
+      return;
+    }
+
+    if (QUIZ.done) {
+      /* results */
+      var pc = Math.round((QUIZ.score / QUIZ.list.length) * 100);
+      html += '<h1 class="page-h">' + QUIZ.score + " of " + QUIZ.list.length + "</h1>" +
+        '<p class="page-sub">' + pc + "% right. " + (QUIZ.misses.length ? "The ones to look at again are below, each with the sheet it came from." : "Nothing missed.") + "</p>";
+      if (QUIZ.misses.length) {
+        html += '<div class="quiz-miss">' + QUIZ.misses.map(function (m) {
+          return '<div class="quiz-miss-row"><b>' + esc(m.q) + "</b><span>" + esc(m.answer) + "</span><i>" + esc(m.src || "") + "</i></div>";
+        }).join("") + "</div>";
+      }
+      html += '<div class="quiz-acts"><button type="button" class="btn primary" data-qagain="1">Play again</button>' +
+        '<button type="button" class="btn" data-qback="1">Another course</button></div>' + foot();
+      app.innerHTML = html; return;
+    }
+
+    /* pick a course */
+    html += '<h1 class="page-h">Quizzes</h1><p class="page-sub">Pick a course. Every question comes from his own bank, with the sheet it came from under it.</p>';
+    html += '<div class="quiz-grid">' + CAT.subjects.map(function (s) {
+      var n = counts[s.id] || 0;
+      return '<button type="button" class="quiz-sub" data-qsub="' + esc(s.id) + '"' + (n ? "" : " disabled") + ">" +
+        '<span class="qs-name">' + esc(s.name) + "</span>" +
+        '<span class="qs-n">' + n + (n === 1 ? " question" : " questions") + "</span></button>";
+    }).join("") + "</div>" + foot();
+    app.innerHTML = html;
+    Array.prototype.forEach.call(app.querySelectorAll("[data-qsub]"), function (b) {
+      b.addEventListener("click", function () {
+        QUIZ.sub = b.getAttribute("data-qsub"); QUIZ.list = []; QUIZ.done = false; QUIZ.n = 10; viewQuizzes();
+      });
+    });
+  }
+  function quizWirePlay() {
+    var q = QUIZ.list[QUIZ.i];
+    var fb = document.getElementById("quiz-fb");
+    function answer(pick) {
+      if (QUIZ.locked) return;
+      QUIZ.locked = true;
+      var right = pick === q.a;
+      if (right) QUIZ.score++;
+      else QUIZ.misses.push({ q: q.q, answer: q.o[q.a], src: q.src });
+      Array.prototype.forEach.call(app.querySelectorAll(".quiz-opt"), function (b, i) {
+        if (i === q.a) b.classList.add("right");
+        else if (i === pick) b.classList.add("wrong");
+        b.disabled = true;
+      });
+      if (fb) {
+        fb.hidden = false;
+        fb.className = "quiz-fb " + (right ? "good" : "bad");
+        fb.innerHTML = "<b>" + (right ? "Right." : "Not this one.") + "</b><span>" +
+          esc(right ? (q.r || "") : (q.w && q.w[pick] ? q.w[pick] : q.r || "")) + "</span>";
+      }
+      setTimeout(function () {
+        QUIZ.locked = false;
+        QUIZ.i++;
+        if (QUIZ.i >= QUIZ.list.length) { QUIZ.done = true; }
+        viewQuizzes();
+      }, right ? 900 : 2100);
+    }
+    Array.prototype.forEach.call(app.querySelectorAll("[data-qo]"), function (b) {
+      b.addEventListener("click", function () { answer(Number(b.getAttribute("data-qo"))); });
+    });
+    var st = app.querySelector("[data-qstart]");
+    if (st) st.addEventListener("click", function () { QUIZ.list = quizPick(QUIZ.sub, QUIZ.n); QUIZ.i = 0; QUIZ.score = 0; QUIZ.misses = []; QUIZ.done = false; viewQuizzes(); });
+    Array.prototype.forEach.call(app.querySelectorAll("[data-qn]"), function (b) {
+      b.addEventListener("click", function () { QUIZ.n = Number(b.getAttribute("data-qn")); viewQuizzes(); });
+    });
+    Array.prototype.forEach.call(app.querySelectorAll("[data-qback]"), function (b) {
+      b.addEventListener("click", function () { QUIZ.sub = null; QUIZ.list = []; QUIZ.done = false; viewQuizzes(); });
+    });
+    var ag = app.querySelector("[data-qagain]");
+    if (ag) ag.addEventListener("click", function () { QUIZ.list = quizPick(QUIZ.sub, QUIZ.n); QUIZ.i = 0; QUIZ.score = 0; QUIZ.misses = []; QUIZ.done = false; viewQuizzes(); });
+  }
+
   function viewCourses() {
     var html = '<p class="eyebrow">Courses</p><h1 class="page-h">Seven courses</h1>';
     html += '<p class="page-sub">' + CAT.subjects.reduce(function (n, s) { return n + courseTotal(s); }, 0) + " files across seven courses. Every course has the same shape.</p>";
@@ -2748,10 +2897,12 @@
     }
     setTab(!parts.length ? 'home'
       : (parts[0] === 's' || parts[0] === 'courses' || parts[0] === 'x' || parts[0] === 'chem' || parts[0] === 'english' || parts[0] === 'videos' || parts[0] === 'f' || parts[0] === 'r') ? 'courses'
+      : parts[0] === 'quizzes' ? 'quizzes'
       : (parts[0] === 'exams' || parts[0] === 'finals' || parts[0] === 'timetable' || parts[0] === 'gpa') ? 'exams'
       : parts[0] === 'library' ? 'library' : 'home');
     if (!parts.length) viewHome();
     else if (parts[0] === 'courses' && parts.length === 1) viewCourses();
+    else if (parts[0] === 'quizzes' && parts.length === 1) viewQuizzes();
     else if (parts[0] === 'exams' && parts.length === 1) viewExams();
     else if (parts[0] === 'library' && parts.length === 1) viewLibrary();
     else if (parts[0] === 'timetable' && parts.length === 1) viewTimetable();
