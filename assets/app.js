@@ -768,7 +768,7 @@
   }
   function resRow(it) {
     var f = it.f;
-    var isVid = isVideoFile(f, it.g && it.g.name);
+    var isVid = !!(f.video || (f.kind === "video" && !/\.pdf$/i.test(f.name)));
     var num = sheetNumber(f.name);
     var meta = [num ? "Sheet " + num : (isVid ? "Video" : ""), fmtSize(f.size)].filter(Boolean).join(" \u00b7 ");
     var thumb = f.thumb
