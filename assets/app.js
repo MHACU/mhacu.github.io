@@ -1866,8 +1866,11 @@
     var html = crumbs([{ label: "Home", href: "#/" }, { label: "Extra" }]) + backLink("#/", "subjects");
     html += '<p class="eyebrow"><span class="dot"></span>Extra</p>';
     html += "<h1>Extra</h1>";
-    html += '<p class="lede">Two tools that are not part of the daily route through the hub.</p>';
+    html += '<p class="lede">Three tools that are not part of the daily route through the hub.</p>';
     html += '<div class="more-grid">' +
+      '<a class="exams-card" href="#/videos"><span class="exams-card-lbl">VIDEOS</span>' +
+      '<span class="exams-card-main"><b>All videos</b><span>Every video on the site in one flat list, newest first.</span></span>' +
+      '<span class="go">Open \u203a</span></a>' +
       '<a class="exams-card" href="#/gpa"><span class="exams-card-lbl">GPA</span>' +
       '<span class="exams-card-main"><b>GPA</b><span>Your final-exam weights and marks, worked out on this device only.</span></span>' +
       '<span class="go">Open \u203a</span></a>' +
@@ -1875,6 +1878,41 @@
       '<span class="exams-card-main"><b>Games</b><span>Question drills built from the lectures and sheets, with scores kept on this device.</span></span>' +
       '<span class="go">Open \u203a</span></a>' +
       '</div>';
+    html += foot();
+    app.innerHTML = html;
+  }
+
+  /* one flat list of every video on the site, newest first, nothing to open */
+  function viewAllVideos() {
+    var items = [];
+    CAT.subjects.forEach(function (s) {
+      s.sections.forEach(function (sec) {
+        sec.groups.forEach(function (g) {
+          g.files.forEach(function (f) {
+            if (isVideoFile(f, g.name)) items.push({ f: f, s: s, sec: sec });
+          });
+        });
+      });
+    });
+    items.sort(function (a, b) {
+      var da = String(a.f.date || ""), db = String(b.f.date || "");
+      if (da !== db) return da < db ? 1 : -1;
+      return videoTitle(a.f, a.s).localeCompare(videoTitle(b.f, b.s));
+    });
+    var rows = items.map(function (it) {
+      var f = it.f, s = it.s;
+      var href = "#/f/" + encodeURIComponent(f.id) + "?from=" + encodeURIComponent(active.key);
+      return '<a class="frow k-' + esc(f.kind || "video") + '" href="' + esc(href) + '">' +
+        '<span class="fmain"><span class="fname">' + esc(videoTitle(f, s)) + '</span>' +
+        '<span class="fpath">' + esc(s.name + " \u203a " + it.sec.title) + '</span>' +
+        '<span class="fsub">' + esc(f.date ? prettyDate(f.date) : "Date not listed") + '</span></span>' +
+        badge(f) + '</a>';
+    }).join("");
+    var html = crumbs([{ label: "Home", href: "#/" }, { label: "All videos" }]) + backLink("#/", "subjects");
+    html += '<p class="eyebrow"><span class="dot"></span>\u0643\u0644 \u0627\u0644\u0641\u064a\u062f\u064a\u0648\u0647\u0627\u062a</p>';
+    html += "<h1>All videos</h1>";
+    html += '<p class="lede">' + items.length + ' videos, newest first, no folders. Every one of them on this page; tap a row to play it.</p>';
+    html += '<div class="flist">' + rows + "</div>";
     html += foot();
     app.innerHTML = html;
   }
@@ -2008,6 +2046,7 @@
     else if (parts[0] === 'games' && parts.length === 1) viewGames();
     else if (parts[0] === 'finals' && parts.length === 1) viewFinals();
     else if (parts[0] === 'more' && parts.length === 1) viewMore();
+    else if (parts[0] === 'videos' && parts.length === 1) viewAllVideos();
     else if (parts[0] === 'english' && parts.length === 1) viewEnglish();
     else if (parts[0] === 'f' && parts.length === 2) viewFile(parts[1]);
     else if (parts[0] === 's' && SUBJ[parts[1]]) {
