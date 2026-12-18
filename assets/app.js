@@ -1469,9 +1469,9 @@
   /* ---------- section ---------- */
   var subjectSolutions = {
     "eng": {
-      href: "https://drive.google.com/drive/folders/1YL_m9I9gpU-3-0aFCmyh3Gt_ygvudmd1",
+      href: "#/s/eng",
       label: "Explained solutions: the answers, worked through",
-      note: "The papers here are the attempt. The solutions sit one click away because they are the correction after it.",
+      note: "The papers here are the attempt. The solutions sit on the English page, in the block called Explained solutions, because they are the correction after it.",
       go: "See the explained solutions \u2192"
     }
   };
@@ -2092,8 +2092,8 @@
     return h + "</li>";
   }
   var FIN_DRIVE = {
-    eng: { href: "https://drive.google.com/drive/folders/1YL_m9I9gpU-3-0aFCmyh3Gt_ygvudmd1",
-           note: "The answer sheets, the keys and the solutions for the model papers are in this Drive folder." }
+    eng: { href: "#/s/eng",
+           note: "The answer sheets, the keys and the solutions for the model papers are on the English page, in the block called Explained solutions." }
   };
   function finKey(n) {
     return String(n || "").toLowerCase()
