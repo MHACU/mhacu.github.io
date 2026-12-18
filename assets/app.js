@@ -573,6 +573,22 @@
   function fsSquareLink(href, n, label) {
     return '<a class="fs-sq" href="' + href + '"><b>' + n + "</b><span>" + label + "</span></a>";
   }
+  function finKindGroups(s, kind) {
+    var out = [];
+    function rowsOf(kinds) { return s.items.filter(function (i) { return kinds.indexOf(i.kind) >= 0; }).map(finRowLink); }
+    if (kind === "papers") {
+      out.push(finGroup("Mock exams", rowsOf(["models", "papers"]), rowsOf(["models", "papers"]).length));
+      out.push(finGroup("Practice and revision sheets", rowsOf(["practice"]), rowsOf(["practice"]).length));
+    } else if (kind === "solutions") {
+      out.push(finGroup("Answers", rowsOf(["solutions"]), rowsOf(["solutions"]).length));
+    } else {
+      var inDrive = rowsOf(["videos"]);
+      var here = finCatVideos(s.id).map(finRowCat);
+      out.push(finGroup("Played on this site", here, here.length));
+      out.push(finGroup("In the library", inDrive, inDrive.length));
+    }
+    return out.filter(function (g) { return g.indexOf("fs-none") < 0; });
+  }
   function viewFinalsSet(kind) {
     var label = kind === "papers" ? "Papers" : kind === "solutions" ? "Answers" : kind === "videos" ? "Videos" : "";
     if (!label) { viewNotFound(); return; }
@@ -593,8 +609,9 @@
       if (!rows.length) return;
       any++;
       var ex = finExamOf(s.id);
+      var groups = finKindGroups(s, kind);
       html += '<section class="fs-subj"><header><b>' + esc(s.name) + '</b><span>' + esc(s.code) + (ex ? " \u00b7 " + esc(ex.day_label) : "") + " \u00b7 " + rows.length + " " + esc(label.toLowerCase()) + "</span></header>";
-      html += rows.join("");
+      html += groups.length > 1 ? groups.join("") : rows.join("");
       html += "</section>";
     });
     if (!any) html += '<p class="fs-none">Nothing in the library for this yet.</p>';
@@ -894,9 +911,13 @@
     html += '<p class="viewer-meta">' + esc(metaBits.join(" \u00b7 ")) + "</p>";
     if (f.note) html += '<p class="file-note">' + esc(f.note) + '</p>';
 
+    var readHref = "#/r/" + encodeURIComponent(f.id);
     html += '<div class="actions">' +
-      '<a class="btn primary" href="' + esc(f.web) + '" target="_blank" rel="noopener">' + (f.local ? "Open the file" : "Open in Drive") + '</a>' +
-      '<a class="btn" href="' + esc(f.download) + '" target="_blank" rel="noopener" download>Download</a></div>';
+      (isVideo
+        ? '<a class="btn primary" href="' + esc(f.web) + '" target="_blank" rel="noopener">' + (f.local ? "Open the file" : "Open in Drive") + '</a>'
+        : '<a class="btn primary" href="' + esc(readHref) + '">Read full screen</a>') +
+      '<a class="btn" href="' + esc(f.download) + '" target="_blank" rel="noopener" download>Download</a>' +
+      (isVideo ? "" : '<a class="btn" href="' + esc(f.web) + '" target="_blank" rel="noopener">Open in Drive</a>') + '</div>';
     var shot;
     if (f.video) {
       shot = '<div class="player"><video controls playsinline preload="none"' +
@@ -908,23 +929,20 @@
         '<span class="fl-t">Open the video</span>' +
         '<span class="fl-d">It plays in Drive, on its own page, when you press it.</span></a>';
     } else if (f.pages) {
-      var imgs = "";
-      for (var pi = 1; pi <= f.pages; pi++) {
-        imgs += '<img class="page" src="./pages/' + encodeURIComponent(f.id) + '/page-' +
-          ("00" + pi).slice(-3) + '.jpg' + BUILDQ + '" alt="Page ' + pi + ' of ' + f.pages + '" loading="lazy">';
-      }
-      shot = '<div class="pages" data-pages="' + f.pages + '">' + imgs + '</div>';
+      shot = '<a class="pv-entry" href="' + esc(readHref) + '" aria-label="Read ' + esc(f.name) + ' full screen">' +
+        '<img class="pv-cover" src="./pages/' + encodeURIComponent(f.id) + '/page-001.jpg' + BUILDQ + '" alt="" loading="lazy">' +
+        '<span class="pv-open">Read full screen</span></a>';
     } else if (f.thumb) {
-      shot = '<a class="pv-shot" href="' + esc(f.web) + '" target="_blank" rel="noopener" ' +
-        'aria-label="Open ' + esc(f.name) + ' in Drive">' +
-        '<img src="./' + esc(f.thumb) + BUILDQ + '" alt="" loading="lazy" ' +
-        'onerror="this.parentNode.classList.add(\'fail\')"></a>';
+      shot = '<a class="pv-entry" href="' + esc(readHref) + '" aria-label="Read ' + esc(f.name) + ' full screen">' +
+        '<img class="pv-cover" src="./' + esc(f.thumb) + BUILDQ + '" alt="" loading="lazy" ' +
+        'onerror="this.parentNode.classList.add(\'fail\')">' +
+        '<span class="pv-open">Read full screen</span></a>';
     } else {
       shot = '<div class="pv-neutral" style="--subj-accent:' + esc(s.accent) + '">' +
         '<span class="pv-type">' + esc(f.label) + '</span>' +
         '<span class="pv-name">' + shownHtml(f) + '</span>' +
         '<span class="pv-note">This file is not stored on this site</span>' +
-        '<a class="btn primary" style="margin-top:12px" href="' + esc(f.web) + '" target="_blank" rel="noopener">Open in Drive</a></div>';
+        '<a class="btn primary" style="margin-top:12px" href="' + esc(readHref) + '">Read full screen</a></div>';
     }
     html += '<div class="frame">' +
       '<div class="pv-head"><span class="live" aria-hidden="true"></span>' +
@@ -936,7 +954,7 @@
         : f.kind === "video"
         ? "Played from Drive \u00b7 this recording is not copied onto the site"
         : f.pages
-        ? f.pages + (f.pages === 1 ? " page" : " pages") + " \u00b7 served from this site \u00b7 the whole file opens in Drive"
+        ? f.pages + (f.pages === 1 ? " page" : " pages") + " \u00b7 served from this site \u00b7 tap to read full screen"
         : f.thumb
           ? (f.kind === "video" ? "Opening frame" : "First page") + " \u00b7 served from this site"
           : "This file is not stored on this site \u00b7 opens in Drive") +
@@ -2121,6 +2139,82 @@
     app.innerHTML = html;
   }
 
+
+  /* ---------- full-screen reader: one surface, its own scroll ---------- */
+  function readerPagesHtml(f) {
+    var imgs = "";
+    for (var pi = 1; pi <= f.pages; pi++) {
+      imgs += '<img class="rpage" id="rp' + pi + '" src="./pages/' + encodeURIComponent(f.id) + '/page-' +
+        ("00" + pi).slice(-3) + '.jpg' + BUILDQ + '" alt="Page ' + pi + ' of ' + f.pages + '" loading="' + (pi < 3 ? "eager" : "lazy") + '">';
+    }
+    return '<div class="rpages" data-pages="' + f.pages + '">' + imgs + "</div>";
+  }
+  function viewReader(id) {
+    var hit = fileById(id);
+    if (!hit) { viewNotFound(); return; }
+    var f = hit.f, s = hit.s;
+    var title = headingName(f);
+    var isVideo = !!(f.video || f.kind === "video");
+    var back = "#/f/" + encodeURIComponent(f.id);
+    var body, bar = "";
+    if (f.video) {
+      body = '<div class="rmedia"><video controls playsinline autoplay preload="metadata"' +
+        (f.thumb ? ' poster="./' + esc(f.thumb) + BUILDQ + '"' : '') + '>' +
+        '<source src="' + esc(mediaSrc(f.video)) + '" type="video/mp4">Your browser cannot play this video.</video></div>';
+    } else if (f.pages) {
+      body = readerPagesHtml(f);
+      bar = '<div class="rbar"><button type="button" class="rbtn" data-rp="-1" aria-label="Previous page">&#8593;</button>' +
+        '<span class="rcount"><b id="rcur">1</b> / ' + f.pages + '</span>' +
+        '<button type="button" class="rbtn" data-rp="1" aria-label="Next page">&#8595;</button></div>';
+    } else {
+      body = '<iframe class="rframe" src="' + esc(f.web) + '" title="' + esc(title) + '" allowfullscreen loading="eager"></iframe>';
+    }
+    var html = '<div class="reader" role="dialog" aria-modal="true" aria-label="' + esc(title) + '">' +
+      '<div class="rhead"><button type="button" class="rclose" data-rclose aria-label="Close the reader">&#10005;</button>' +
+      '<span class="rtitle">' + esc(title) + '</span>' +
+      '<a class="rdl" href="' + esc(f.download) + '" target="_blank" rel="noopener" download aria-label="Download">&#8595;</a></div>' +
+      '<div class="rbody" id="rbody">' + body + '</div>' + bar + '</div>';
+    app.innerHTML = html;
+    document.body.classList.add("reader-on");
+    var rb = document.getElementById("rbody");
+    var cur = document.getElementById("rcur");
+    function close() {
+      if (cameFrom && cameFrom.indexOf("#/f/") === 0) history.back();
+      else location.replace(back);
+    }
+    app.querySelectorAll("[data-rclose]").forEach(function (b) { b.addEventListener("click", close); });
+    document.addEventListener("keydown", function esc(ev) {
+      if (ev.key === "Escape") { document.removeEventListener("keydown", esc); close(); }
+    });
+    if (f.pages && rb) {
+      var total = f.pages, at = 1;
+      function jump(n) {
+        at = Math.max(1, Math.min(total, n));
+        var el = document.getElementById("rp" + at);
+        if (el) rb.scrollTo({ top: el.offsetTop - rb.offsetTop, behavior: "smooth" });
+        if (cur) cur.textContent = at;
+      }
+      app.querySelectorAll("[data-rp]").forEach(function (b) {
+        b.addEventListener("click", function () { jump(at + Number(b.getAttribute("data-rp"))); });
+      });
+      var ticking = false;
+      rb.addEventListener("scroll", function () {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () {
+          ticking = false;
+          var mid = rb.scrollTop + rb.clientHeight * 0.35, n = 1;
+          for (var i = 1; i <= total; i++) {
+            var el = document.getElementById("rp" + i);
+            if (el && el.offsetTop - rb.offsetTop <= mid) n = i;
+          }
+          at = n;
+          if (cur) cur.textContent = n;
+        });
+      }, { passive: true });
+    }
+  }
+
   function viewNotFound() {
     app.innerHTML = crumbs([{ label: "Home", href: "#/" }, { label: "Not found" }]) +
       '<div class="empty">That page is not here. <a href="#/">Back to the hub</a>.</div>' + foot();
@@ -2235,10 +2329,11 @@
     active = state; pagers = Object.create(null);
     var parts = state.path.split("/").filter(Boolean);
     setMotif(parts[0] === "s" && SUBJ[parts[1]] ? SUBJ[parts[1]].id : "hub");
+    document.body.classList.remove("reader-on");
     if (DECOR === "3") {
       var pageName = !parts.length ? "home"
         : parts[0] === "timetable" ? "timetable"
-        : parts[0] === "f" ? "file"
+        : parts[0] === "f" || parts[0] === "r" ? "file"
         : parts[0] === "s" && SUBJ[parts[1]] ? (parts.length === 2 ? "subject" : "section")
         : parts[0] === "x" && SUBJ[parts[1]] ? "section" : "empty";
       document.documentElement.setAttribute("data-page", pageName);
@@ -2255,6 +2350,7 @@
     else if (parts[0] === 'videos' && parts.length === 1) viewAllVideos();
     else if (parts[0] === 'english' && parts.length === 1) viewEnglish();
     else if (parts[0] === 'f' && parts.length === 2) viewFile(parts[1]);
+    else if (parts[0] === 'r' && parts.length === 2) viewReader(parts[1]);
     else if (parts[0] === 's' && SUBJ[parts[1]]) {
       var sub = SUBJ[parts[1]];
       var sec = sub.sections.find(function(x) { return x.id === parts[2]; }) ||
