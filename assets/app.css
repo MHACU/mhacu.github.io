@@ -789,3 +789,12 @@ body{background-image:none!important;background:var(--ground);color:var(--ink)}
 @media(min-width:1400px){
   .res-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+/* the two marks: the university's own logo, and his signature */
+.acu-logo{height:30px;width:auto;display:block;flex:0 0 auto}
+.brand-mh{height:17px;width:auto;display:block;opacity:.62;filter:invert(1)}
+:root[data-theme="light"] .brand-mh{filter:none;opacity:.55}
+.foot-mh{height:14px;width:auto;display:block;opacity:.4;margin-block-end:8px;filter:invert(1)}
+:root[data-theme="light"] .foot-mh{filter:none;opacity:.35}
+.reader-mh{height:14px;width:auto;opacity:.45;margin-inline-start:auto;margin-inline-end:8px}
+@media(max-width:420px){.acu-logo{height:26px}.brand-mh{height:15px}}

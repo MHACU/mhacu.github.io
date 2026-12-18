@@ -2204,6 +2204,7 @@
   }
   function foot() {
     return '<footer class="foot"><div class="foot-block">' +
+      '<img class="foot-mh" src="./assets/mh-signature-small-36-48px-ink.svg" alt="MH">' +
       '<span class="foot-rule" aria-hidden="true"></span>' +
       '<p class="foot-line">' + esc(footLine()) + '</p>' +
       '<p class="foot-extra"><a href="#/more">Extra <span class="fx-sub">GPA \u00b7 Games</span></a></p></div></footer>' + sheetStamp();
@@ -2410,6 +2411,7 @@
     var html = '<div class="reader" role="dialog" aria-modal="true" aria-label="' + esc(title) + '">' +
       '<div class="rhead"><button type="button" class="rclose" data-rclose aria-label="Close the reader">&#10005;</button>' +
       '<span class="rtitle">' + esc(title) + '</span>' +
+      '<img class="reader-mh" src="./assets/mh-signature-small-36-48px-white.svg" alt="MH" aria-hidden="true">' +
       '<a class="rdl" href="' + esc(f.download) + '" target="_blank" rel="noopener" download aria-label="Download">&#8595;</a></div>' +
       '<div class="rbody" id="rbody">' + body + '</div>' + bar + '</div>';
     app.innerHTML = html;
