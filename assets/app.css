@@ -663,3 +663,88 @@ body.reader-on{overflow:hidden}
 .rc:active{background:var(--wash);border-color:var(--accent)}
 .rc:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.rc{transition:none}}
+
+/* ============================================================
+   Evolution: Study Command Center
+   Dark is the default; light is the alternative.
+   ============================================================ */
+:root, :root[data-theme="dark"]{
+  --ground:#0D111B; --surface:#151C2A; --raised:#1D2637; --line:#2B3547;
+  --ink:#F2F5FA; --muted:#A8B2C3; --accent:#9B7BFF; --wash:#1D2637;
+  --exam:#E2A63C; --exam-edge:#9B7BFF;
+  --ok:#36C99A;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px;
+  --r-ctl:8px; --r-row:12px; --r-card:16px; --r-shell:20px;
+  --sans:"Inter",system-ui,"Segoe UI",Tahoma,Arial,sans-serif;
+  --sans-ar:"Noto Sans Arabic","IBM Plex Sans Arabic",system-ui,Tahoma,sans-serif;
+}
+:root[data-theme="light"]{
+  --ground:#F6F7FB; --surface:#FFFFFF; --raised:#F4F6FA; --line:#E1E6EF;
+  --ink:#111827; --muted:#5A6B82; --accent:#5B4BD6; --wash:#EFF1FA;
+  --exam:#8A621F; --exam-edge:#5B4BD6; --ok:#12805F;
+}
+body{background-image:none!important;background:var(--ground);color:var(--ink)}
+[dir="rtl"], [lang="ar"]{font-family:var(--sans-ar)}
+
+/* shell: header, desktop sidebar, phone tab bar */
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar .brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px;color:var(--ink)}
+.bar .signature-mark{width:38px;height:auto;filter:invert(1)}
+:root[data-theme="light"] .bar .signature-mark{filter:none}
+.brand-label{display:flex;flex-direction:column;line-height:1.15}
+.brand-label b{font-size:15px;font-weight:700;letter-spacing:.01em}
+.brand-label span{font-size:12px;font-weight:500;color:var(--muted)}
+.bar-tools{margin-inline-start:auto;display:flex;gap:8px}
+.bar-btn{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:var(--r-ctl);background:var(--raised);color:var(--ink);font-size:17px;cursor:pointer}
+.bar-btn:active{background:var(--wash)}
+.side{display:none}
+.tabbar{position:fixed;inset-inline:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-top:1px solid var(--line);padding-block:6px calc(6px + env(safe-area-inset-bottom))}
+.tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px;justify-content:center;font-size:11px;font-weight:500;text-decoration:none;color:var(--muted)}
+.tabbar a span{font-size:17px;line-height:1}
+.tabbar a[aria-current="true"]{color:var(--accent);font-weight:600}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px calc(84px + env(safe-area-inset-bottom))}
+@media(min-width:900px){
+  .tabbar{display:none}
+  .side{display:flex;flex-direction:column;gap:4px;position:fixed;inset-block:0;inset-inline-start:0;width:224px;padding:20px 12px;background:var(--surface);border-inline-end:1px solid var(--line);z-index:19}
+  .side a{display:flex;align-items:center;min-height:44px;padding-inline:12px;border-radius:var(--r-ctl);font-size:15px;font-weight:500;text-decoration:none;color:var(--muted)}
+  .side a[aria-current="true"]{background:var(--wash);color:var(--accent);font-weight:600}
+  .side a:hover{color:var(--ink)}
+  .bar{margin-inline-start:224px}
+  .wrap{margin-inline-start:224px;max-width:900px;padding:24px 32px 64px}
+}
+
+/* type scale */
+.page-h{font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-.01em;margin:2px 0 6px}
+.page-sub{font-size:14px;color:var(--muted);margin:0 0 20px}
+.eyebrow{font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.dash-h{font-size:22px;line-height:1.2;font-weight:650;margin:0 0 10px}
+
+/* dashboard */
+.dash{display:flex;flex-direction:column;gap:28px}
+.dash-sec{margin:0}
+.dash-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.dash-more{font-size:14px;color:var(--accent);text-decoration:none;font-weight:500}
+.ecard{display:flex;flex-direction:column;gap:8px;padding:16px;background:var(--raised);border:1px solid var(--line);border-radius:var(--r-card)}
+.ecard-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)}
+.ecard-days{color:var(--exam);font-weight:600;font-variant-numeric:tabular-nums}
+.ecard-course{font-size:24px;line-height:1.2;font-weight:650;margin:0}
+.ecard-acts{display:flex;gap:8px;margin-block-start:4px;flex-wrap:wrap}
+.ecard-acts .btn{min-height:44px;display:inline-flex;align-items:center;padding-inline:16px;border-radius:var(--r-ctl);border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:15px;font-weight:600;text-decoration:none}
+.ecard-acts .btn.primary{background:var(--accent);border-color:var(--accent);color:#12101F}
+.dash-row{display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-row);background:var(--surface);color:var(--ink);text-decoration:none;margin-block-end:8px}
+.dash-row:active{background:var(--wash)}
+.dash-row .row-time{font-size:13px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;min-width:56px}
+.dash-row .row-main{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.dash-row .row-main b{font-size:16px;font-weight:600;line-height:1.3}
+.dash-row .row-main span{font-size:14px;color:var(--muted);line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dash-row .row-count{font-size:14px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.dash-row .row-go{color:var(--muted);font-size:16px}
+.dash-empty{font-size:14px;color:var(--muted);margin:0;padding:12px 0}
+
+/* no giant single-link cards, no decorative motion */
+.exams-card{display:none!important}
+.subj,.next,.resume,.dash-row,.rc{transition:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* the search field keeps its place but fits the new surface */
+.searchbox input, .searchbox{background:var(--surface);color:var(--ink);border-color:var(--line)}

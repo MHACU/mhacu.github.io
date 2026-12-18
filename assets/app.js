@@ -616,7 +616,152 @@
     app.innerHTML = html;
   }
 
+
+  /* ---------- the dashboard ---------- */
+  function dashExamCard() {
+    var ex = nextExam();
+    if (!ex || !ex.date) return "";
+    var d = daysUntil(ex.date);
+    var days = (d === null || d < 0) ? "" : d === 0 ? "Today" : d === 1 ? "1 day left" : d + " days left";
+    var fin = null;
+    if (FIN && FIN.subjects) FIN.subjects.forEach(function (x) { if (x.id === ex.id) fin = x; });
+    var revision = null;
+    if (fin) {
+      for (var i = 0; i < fin.items.length; i++) {
+        if (fin.items[i].kind === "solutions") { revision = fin.items[i]; break; }
+      }
+      if (!revision) for (var j = 0; j < fin.items.length; j++) {
+        if (fin.items[j].kind === "models") { revision = fin.items[j]; break; }
+      }
+    }
+    var subj = SUBJ[ex.id];
+    return '<section class="dash-sec"><h2 class="dash-h">Next exam</h2>' +
+      '<div class="ecard">' +
+      '<div class="ecard-top"><span class="ecard-when">' + esc(ex.day_label) + " \\u00b7 " + esc(ex.time_label) + "</span>" +
+      (days ? '<span class="ecard-days">' + esc(days) + "</span>" : "") + "</div>" +
+      '<h3 class="ecard-course">' + esc(ex.course) + "</h3>" +
+      '<div class="ecard-acts">' +
+      (subj ? '<a class="btn primary" href="#/s/' + esc(subj.id) + '">Open course</a>' : "") +
+      (revision ? '<a class="btn" href="#/f/' + esc(revision.id) + '">Open revision</a>'
+                : '<a class="btn" href="#/exams">Open revision</a>') +
+      "</div></div></section>";
+  }
+  function dashToday() {
+    var today = todayISO(), rows = [];
+    if (PLAN && PLAN.sittings) {
+      PLAN.sittings.forEach(function (r) { if (r.d === today) rows.push(r); });
+    }
+    var body = rows.length
+      ? rows.slice(0, 4).map(function (r) {
+          var inner = '<span class="row-time">' + esc(r.t || "") + "</span>" +
+            '<span class="row-main"><b>' + esc(r.k || "Study") + '</b><span>' + esc(r.s || "") + "</span></span>";
+          return r.id && fileById(r.id)
+            ? '<a class="dash-row" href="#/f/' + esc(r.id) + '">' + inner + "</a>"
+            : '<div class="dash-row">' + inner + "</div>";
+        }).join("")
+      : '<p class="dash-empty">Nothing on the timetable for today.</p>';
+    return '<section class="dash-sec"><h2 class="dash-h">Today</h2>' + body + "</section>";
+  }
+  function dashContinue() {
+    var hit = lastOpened();
+    if (!hit) return "";
+    return '<section class="dash-sec"><h2 class="dash-h">Continue studying</h2>' +
+      '<a class="dash-row" href="#/f/' + esc(hit.f.id) + '">' +
+      '<span class="row-main"><b>' + esc(shownName(hit.f)) + "</b>" +
+      "<span>" + esc(hit.s.name) + (hit.sec.title ? " \\u203a " + esc(hit.sec.title) : "") + "</span></span>" +
+      '<span class="row-go" aria-hidden="true">\\u203a</span></a></section>';
+  }
+  function dashCourses() {
+    var rows = CAT.subjects.map(function (s) {
+      return '<a class="dash-row" href="#/s/' + esc(s.id) + '">' +
+        '<span class="row-main"><b>' + esc(s.name) + "</b><span>" + esc(s.full) + "</span></span>" +
+        '<span class="row-count">' + s.count + "</span>" +
+        '<span class="row-go" aria-hidden="true">\\u203a</span></a>';
+    }).join("");
+    return '<section class="dash-sec"><div class="dash-head"><h2 class="dash-h">Your courses</h2>' +
+      '<a class="dash-more" href="#/courses">All seven</a></div>' + rows + "</section>";
+  }
+  function dashQuick() {
+    function row(href, label, sub) {
+      return '<a class="dash-row" href="' + href + '">' +
+        '<span class="row-main"><b>' + esc(label) + "</b><span>" + esc(sub) + "</span></span>" +
+        '<span class="row-go" aria-hidden="true">\u203a</span></a>';
+    }
+    return '<section class="dash-sec"><h2 class="dash-h">Quick access</h2>' +
+      row("#/finals/papers", "Papers", "Every mock and past paper, all seven courses") +
+      row("#/finals/solutions", "Answers", "Every worked answer and key") +
+      row("#/finals/videos", "Videos", "Every recording that belongs to revision") +
+      row("#/exams", "Exam timetable", "The seven sittings in order") +
+      row("#/library", "Library", "What you opened last") +
+      "</section>";
+  }
   function viewHome() {
+    var total = CAT.subjects.reduce(function (n, s) { return n + s.count; }, 0);
+    var html = '<div class="dash">';
+    html += dashExamCard();
+    html += dashToday();
+    html += dashContinue();
+    html += dashCourses();
+    html += searchBox("q-home", "Search every course and file", active.q);
+    html += '<div id="home-search-res"></div>';
+    html += dashQuick();
+    html += "</div>";
+    html += foot();
+    app.innerHTML = html;
+    wireSearch("q-home", "home");
+  }
+
+  function viewCourses() {
+    var html = '<p class="eyebrow">Courses</p><h1 class="page-h">Seven courses</h1>';
+    html += '<p class="page-sub">' + CAT.subjects.reduce(function (n, s) { return n + s.count; }, 0) + " files across seven courses. Every course has the same shape.</p>";
+    html += CAT.subjects.map(function (s) {
+      return '<a class="dash-row" href="#/s/' + esc(s.id) + '">' +
+        '<span class="row-main"><b>' + esc(s.name) + "</b><span>" + esc(s.full) + "</span></span>" +
+        '<span class="row-count">' + s.count + "</span>" +
+        '<span class="row-go" aria-hidden="true">\u203a</span></a>';
+    }).join("");
+    html += foot();
+    app.innerHTML = html;
+  }
+
+  function viewExams() {
+    var list = examList();
+    var html = '<p class="eyebrow">Exams</p><h1 class="page-h">Exams and revision</h1>';
+    html += '<section class="dash-sec"><h2 class="dash-h">Across every course</h2>' +
+      '<a class="dash-row" href="#/finals/papers"><span class="row-main"><b>Papers</b><span>Every mock and past paper, all seven courses</span></span><span class="row-go" aria-hidden="true">\u203a</span></a>' +
+      '<a class="dash-row" href="#/finals/solutions"><span class="row-main"><b>Answers</b><span>Every worked answer and key</span></span><span class="row-go" aria-hidden="true">\u203a</span></a>' +
+      '<a class="dash-row" href="#/finals/videos"><span class="row-main"><b>Videos</b><span>Every recording that belongs to revision</span></span><span class="row-go" aria-hidden="true">\u203a</span></a>' +
+      "</section>";
+    html += '<section class="dash-sec"><h2 class="dash-h">Fall 2026 sittings</h2>' +
+      list.map(function (e) {
+        var subj = SUBJ[e.id];
+        var inner = '<span class="row-main"><b>' + esc(e.course) + "</b><span>" +
+          (e.date ? esc(e.day_label) + " \\u00b7 " + esc(e.time_label) : "date not published yet") + "</span></span>";
+        return subj ? '<a class="dash-row" href="#/s/' + esc(subj.id) + '">' + inner + '<span class="row-go" aria-hidden="true">\u203a</span></a>'
+                    : '<div class="dash-row">' + inner + "</div>";
+      }).join("") + "</section>";
+    html += foot();
+    app.innerHTML = html;
+  }
+
+  function viewLibrary() {
+    var hits = recentFiles();
+    var html = '<p class="eyebrow">Library</p><h1 class="page-h">What you opened last</h1>';
+    if (!hits.length) {
+      html += '<p class="dash-empty">Nothing yet. Open any file and it appears here, newest first.</p>';
+    } else {
+      html += hits.map(function (hit) {
+        return '<a class="dash-row" href="#/f/' + esc(hit.f.id) + '">' +
+          '<span class="row-main"><b>' + esc(shownName(hit.f)) + "</b><span>" +
+          esc(hit.s.name) + (hit.sec.title ? " \u203a " + esc(hit.sec.title) : "") + "</span></span>" +
+          '<span class="row-go" aria-hidden="true">\u203a</span></a>';
+      }).join("");
+    }
+    html += foot();
+    app.innerHTML = html;
+  }
+
+  function viewHomeLegacy() {
     var total = CAT.subjects.reduce(function (n, s) { return n + s.count; }, 0);
     var html = "";
     html += '<p class="home-line">First year \u00b7 Fall 2026 \u00b7 ' + total + " files</p>";
@@ -849,6 +994,19 @@
 
   function rememberLast(id) {
     try { localStorage.setItem("acu.last", JSON.stringify({ id: id, ts: Date.now() })); } catch (e) {}
+    try {
+      var list = JSON.parse(localStorage.getItem("acu.recent") || "[]");
+      if (!(list instanceof Array)) list = [];
+      list = list.filter(function (x) { return x !== id; });
+      list.unshift(id);
+      localStorage.setItem("acu.recent", JSON.stringify(list.slice(0, 8)));
+    } catch (e2) {}
+  }
+  function recentFiles() {
+    var ids = [];
+    try { ids = JSON.parse(localStorage.getItem("acu.recent") || "[]"); } catch (e) { ids = []; }
+    if (!(ids instanceof Array)) return [];
+    return ids.map(fileById).filter(Boolean);
   }
   function lastOpened() {
     var raw = null;
@@ -2336,8 +2494,14 @@
         : parts[0] === "x" && SUBJ[parts[1]] ? "section" : "empty";
       document.documentElement.setAttribute("data-page", pageName);
     }
-    setTab(parts[0] === 'timetable' ? 'timetable' : parts[0] === 'gpa' ? 'gpa' : parts[0] === 'finals' ? 'finals' : parts[0] === 'games' ? 'games' : 'home');
+    setTab(!parts.length ? 'home'
+      : (parts[0] === 's' || parts[0] === 'courses' || parts[0] === 'x' || parts[0] === 'chem' || parts[0] === 'english' || parts[0] === 'videos' || parts[0] === 'f' || parts[0] === 'r') ? 'courses'
+      : (parts[0] === 'exams' || parts[0] === 'finals' || parts[0] === 'timetable' || parts[0] === 'gpa') ? 'exams'
+      : parts[0] === 'library' ? 'library' : 'home');
     if (!parts.length) viewHome();
+    else if (parts[0] === 'courses' && parts.length === 1) viewCourses();
+    else if (parts[0] === 'exams' && parts.length === 1) viewExams();
+    else if (parts[0] === 'library' && parts.length === 1) viewLibrary();
     else if (parts[0] === 'timetable' && parts.length === 1) viewTimetable();
     else if (parts[0] === 'gpa' && parts.length === 1) viewGpa();
     else if (parts[0] === 'games' && parts.length === 1) viewGames();
@@ -2384,20 +2548,35 @@
   }
 
   function setTab(name) {
-    var tabs = document.querySelectorAll(".tabs a");
-    var bar = document.querySelector(".tabs");
+    var tabs = document.querySelectorAll("[data-tab]");
     for (var i = 0; i < tabs.length; i++) {
-      var on = tabs[i].getAttribute("data-tab") === name;
-      tabs[i].setAttribute("aria-current", on ? "true" : "false");
-      if (on && bar) {
-        if (bar.scrollWidth <= bar.clientWidth + 1) { bar.scrollLeft = 0; }
-        else {
-          var target = tabs[i].offsetLeft - (bar.clientWidth - tabs[i].offsetWidth) / 2;
-          bar.scrollLeft = Math.max(0, target);
-        }
-      }
+      tabs[i].setAttribute("aria-current", tabs[i].getAttribute("data-tab") === name ? "true" : "false");
     }
   }
+  /* the theme is a real setting, kept on the device; dark is the default */
+  (function () {
+    var KEY = "acu.theme";
+    function apply(t) {
+      document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+    }
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    apply(saved || "dark");
+    var btn = document.getElementById("theme-toggle");
+    if (btn) btn.addEventListener("click", function () {
+      var next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+      apply(next);
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+    });
+    var searchBtn = document.getElementById("bar-search");
+    if (searchBtn) searchBtn.addEventListener("click", function () {
+      if (location.hash !== "#/" && location.hash !== "") location.hash = "#/";
+      setTimeout(function () {
+        var box = document.getElementById("q-home");
+        if (box) { box.focus(); box.scrollIntoView({ block: "center", behavior: "smooth" }); }
+      }, 260);
+    });
+  })();
 
   app.addEventListener('click', function(e) {
     var chip = e.target.closest('[data-fin]');
