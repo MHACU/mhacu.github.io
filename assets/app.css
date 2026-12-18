@@ -593,3 +593,15 @@ a.plan-strip:hover{border-color:var(--accent)}
 .fs-b{font-size:10px;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 7px;background:var(--raised)}
 .fs-none{margin:0;font-size:12px;color:var(--muted);font-style:italic}
 .fs-note{font-size:12px;color:var(--muted);margin:8px 0 0}
+
+/* home finals: three squares as the front door, the full lists behind them */
+.fs-squares{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 6px}
+.fs-sq{display:grid;gap:2px;align-items:center;justify-items:center;padding:12px 6px;border:1px solid var(--line);border-radius:14px;background:var(--raised);color:inherit;cursor:pointer;text-align:center}
+.fs-sq b{font-size:22px;line-height:1;font-variant-numeric:tabular-nums;color:var(--accent)}
+.fs-sq span{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.fs-sq:hover,.fs-sq:focus-visible{border-color:var(--accent)}
+.fs-lists{margin-top:4px}
+.fs-det{border-top:1px solid var(--line);padding:6px 0}
+.fs-det summary{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);cursor:pointer;padding:6px 0}
+.fs-det summary span{color:var(--accent);font-variant-numeric:tabular-nums}
+@media(max-width:420px){.fs-sq{padding:10px 4px}.fs-sq b{font-size:19px}.fs-sq span{font-size:10px}}
