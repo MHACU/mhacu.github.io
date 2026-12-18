@@ -775,7 +775,8 @@
       ? '<span class="res-thumb"><img class="res-th" src="./' + esc(f.thumb) + BUILDQ + '" alt="" loading="lazy" decoding="async"></span>'
       : "";
     var pv = f.thumb ? ' data-thumb="' + esc(f.thumb) + '" data-cap="' + esc(shownName(f) + (num ? " \u00b7 Sheet " + num : "")) + '"' : "";
-    var tab = num ? "Sheet " + num : isVid ? "Video" : "";
+    var tab = num ? "Sheet " + num : isVid ? "Video" : /map/i.test(f.name) ? "Map" :
+      /\.(png|jpe?g|webp|gif)$/i.test(f.name) ? "Image" : /\.html?$/i.test(f.name) ? "Deck" : "";
     return '<a class="res-row" href="#/f/' + esc(f.id) + '"' + pv + ">" + thumb + (tab ? '<span class="res-tab" aria-hidden="true">' + esc(tab) + "</span>" : "") +
       '<span class="res-main"><b>' + esc(shownName(f)) + "</b><span>" + esc(meta) + "</span></span>" +
       '<span class="res-go" aria-hidden="true">\u203a</span></a>';
