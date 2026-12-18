@@ -1018,7 +1018,9 @@
         }).join("") + "</div>" +
         '<div class="quiz-acts"><button type="button" class="btn primary" data-qstart="1">Start</button>' +
         '<button type="button" class="btn" data-qback="1">Another course</button></div>' + foot();
-      app.innerHTML = html; return;
+      app.innerHTML = html;
+      quizWirePicker();
+      return;
     }
 
     if (QUIZ.list.length && !QUIZ.done) {
@@ -1046,7 +1048,15 @@
       }
       html += '<div class="quiz-acts"><button type="button" class="btn primary" data-qagain="1">Play again</button>' +
         '<button type="button" class="btn" data-qback="1">Another course</button></div>' + foot();
-      app.innerHTML = html; return;
+      app.innerHTML = html;
+      quizWirePicker();
+      var ag = app.querySelector("[data-qagain]");
+      if (ag) ag.addEventListener("click", function () {
+        QUIZ.list = quizPick(QUIZ.sub, QUIZ.n);
+        QUIZ.i = 0; QUIZ.score = 0; QUIZ.misses = []; QUIZ.done = false; QUIZ.locked = false;
+        viewQuizzes();
+      });
+      return;
     }
 
     /* pick a course */
@@ -1064,6 +1074,22 @@
       });
     });
   }
+  function quizWirePicker() {
+    var st = app.querySelector("[data-qstart]");
+    if (st) st.addEventListener("click", function () {
+      QUIZ.list = quizPick(QUIZ.sub, QUIZ.n);
+      if (!QUIZ.list.length) return;
+      QUIZ.i = 0; QUIZ.score = 0; QUIZ.misses = []; QUIZ.done = false; QUIZ.locked = false;
+      viewQuizzes();
+    });
+    Array.prototype.forEach.call(app.querySelectorAll("[data-qn]"), function (b) {
+      b.addEventListener("click", function () { QUIZ.n = Number(b.getAttribute("data-qn")); viewQuizzes(); });
+    });
+    Array.prototype.forEach.call(app.querySelectorAll("[data-qback]"), function (b) {
+      b.addEventListener("click", function () { QUIZ.sub = null; QUIZ.list = []; QUIZ.done = false; viewQuizzes(); });
+    });
+  }
+
   /* one question at a time, drawn into the same frame so the page never jumps */
   function quizShow() {
     var q = QUIZ.list[QUIZ.i];
@@ -1114,14 +1140,6 @@
         quizShow();
       }, right ? 900 : 2100);
     }
-    var st = app.querySelector("[data-qstart]");
-    if (st) st.addEventListener("click", function () { QUIZ.list = quizPick(QUIZ.sub, QUIZ.n); QUIZ.i = 0; QUIZ.score = 0; QUIZ.misses = []; QUIZ.done = false; viewQuizzes(); });
-    Array.prototype.forEach.call(app.querySelectorAll("[data-qn]"), function (b) {
-      b.addEventListener("click", function () { QUIZ.n = Number(b.getAttribute("data-qn")); viewQuizzes(); });
-    });
-    Array.prototype.forEach.call(app.querySelectorAll("[data-qback]"), function (b) {
-      b.addEventListener("click", function () { QUIZ.sub = null; QUIZ.list = []; QUIZ.done = false; viewQuizzes(); });
-    });
     var ag = app.querySelector("[data-qagain]");
     if (ag) ag.addEventListener("click", function () { QUIZ.list = quizPick(QUIZ.sub, QUIZ.n); QUIZ.i = 0; QUIZ.score = 0; QUIZ.misses = []; QUIZ.done = false; viewQuizzes(); });
   }
