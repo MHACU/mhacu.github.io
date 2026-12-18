@@ -1219,8 +1219,11 @@
     if (fill) fill.style.width = Math.round((QUIZ.i / QUIZ.list.length) * 100) + "%";
     if (src) src.textContent = q.src ? "From: " + q.src : "";
     if (!stage) return;
+    /* true/false questions carry no options in his bank, so they get their
+       own two buttons; without this they rendered with nothing to tap */
+    var opts = (q.o && q.o.length) ? q.o : ["True", "False"];
     stage.innerHTML = '<p class="quiz-q" dir="auto">' + esc(q.q) + "</p>" +
-      '<div class="quiz-opts">' + q.o.map(function (o, i) {
+      '<div class="quiz-opts' + (q.o && q.o.length ? "" : " quiz-tf") + '">' + opts.map(function (o, i) {
         return '<button type="button" class="quiz-opt" dir="auto" data-qo="' + i + '">' + esc(o) + "</button>";
       }).join("") + "</div>" +
       '<div class="quiz-fb" id="quiz-fb" hidden></div>';
