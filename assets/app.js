@@ -698,8 +698,8 @@
       [["", "Everything"], ["video", "Videos"], ["pdf", "Documents"], ["solution", "Solutions"]].map(function (t) {
         return '<a class="p-chip' + (type === t[0] ? " on" : "") + '" href="#/library?' + (t[0] ? "t=" + t[0] + "&" : "") + (subj ? "s=" + subj + "&" : "") + (q ? "q=" + encodeURIComponent(q) : "") + '">' + t[1] + "</a>";
       }).join("") + "</div>";
-    html += '<div class="flist" id="p-results">' + hits.slice(0, 80).map(function (it) { return fileRow(it, true); }).join("") + "</div>";
-    if (hits.length > 80) html += '<p class="p-note">' + (hits.length - 80) + " more. Narrow it with a subject or a type.</p>";
+    html += '<div class="flist" id="p-results">' + hits.slice(0, 200).map(function (it) { return fileRow(it, true); }).join("") + "</div>";
+    if (hits.length > 200) html += '<p class="p-note">' + (hits.length - 200) + " more. Narrow it with a subject or a type.</p>";
     html += foot();
     app.innerHTML = html;
     var box = byId("p-q");
@@ -2324,6 +2324,7 @@
     remember();
     cameFrom = prev && prev.key || "";
     active = state; pagers = Object.create(null);
+    platformNav();
     var parts = state.path.split("/").filter(Boolean);
     setMotif(parts[0] === "s" && SUBJ[parts[1]] ? SUBJ[parts[1]].id : "hub");
     if (DECOR === "3") {
