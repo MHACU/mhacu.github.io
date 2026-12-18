@@ -711,6 +711,88 @@
     wireSearch("q-home", "home");
   }
 
+
+  /* ---------- the one course template ---------- */
+  var CANON = [
+    { id: "map", name: "Course Map", test: /course map|mind map/i },
+    { id: "found", name: "Foundations", test: /foundations/i },
+    { id: "lect", name: "Lectures", test: /lecture/i },
+    { id: "solved", name: "Solved Sheets", test: /solved/i },
+    { id: "bank", name: "Question Bank", test: /question bank|question set|bank|quiz/i },
+    { id: "rev", name: "Revision", test: /revision|formula|keywords|mock/i },
+    { id: "extras", name: "Extras", test: /./ }
+  ];
+  function courseFiles(s) {
+    var out = [];
+    s.sections.forEach(function (sec) {
+      sec.groups.forEach(function (g) {
+        g.files.forEach(function (f) { out.push({ f: f, sec: sec, g: g }); });
+      });
+    });
+    (s.extras || []).forEach(function (x) {
+      (x.groups || []).forEach(function (g) {
+        g.files.forEach(function (f) { out.push({ f: f, sec: { title: x.name }, g: g }); });
+      });
+    });
+    (s.files_at_root || []).forEach(function (f) { out.push({ f: f, sec: { title: "Course files" }, g: { name: "" } }); });
+    return out;
+  }
+  function canonOf(it) {
+    var name = it.f.name || "";
+    for (var i = 0; i < CANON.length; i++) if (CANON[i].test.test(name)) return CANON[i].id;
+    return "extras";
+  }
+  function resRow(it) {
+    var f = it.f;
+    var isVid = isVideoFile(f, it.g && it.g.name);
+    var meta = [isVid ? "Video" : (f.label || "File"), fmtSize(f.size)].filter(Boolean).join(" \u00b7 ");
+    var thumb = f.thumb
+      ? '<span class="res-thumb"><img class="res-th" src="./' + esc(f.thumb) + BUILDQ + '" alt="" loading="lazy" decoding="async"></span>'
+      : "";
+    return '<a class="res-row" href="#/f/' + esc(f.id) + '">' + thumb +
+      '<span class="res-main"><b>' + esc(shownName(f)) + "</b><span>" + esc(meta) + "</span></span>" +
+      '<span class="res-go" aria-hidden="true">\u203a</span></a>';
+  }
+  function viewWorkspace(s) {
+    var files = courseFiles(s);
+    var byCanon = {};
+    CANON.forEach(function (c) { byCanon[c.id] = []; });
+    files.forEach(function (it) { byCanon[canonOf(it)].push(it); });
+    var ex = finExamOf(s.id);
+    var quick = null;
+    for (var i = 0; i < files.length; i++) if (/quick revision/i.test(files[i].f.name)) { quick = files[i].f; break; }
+    var html = '<nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a><span class="sep">\u203a</span>' +
+      '<a href="#/courses">Courses</a><span class="sep">\u203a</span><span class="here">' + esc(s.name) + "</span></nav>";
+    html += '<h1 class="page-h">' + esc(s.name) + "</h1>";
+    html += '<p class="page-sub">' + esc(s.full) + " \u00b7 " + files.length + " files" +
+      (ex ? " \u00b7 exam " + esc(ex.day_label) + " " + esc(ex.time_label) : "") + "</p>";
+    html += '<div class="ecard-acts" style="margin-block-end:20px">' +
+      (quick ? '<a class="btn primary" href="#/f/' + esc(quick.id) + '">Quick Revision</a>' : "") +
+      '<a class="btn" href="#/finals/papers">Papers</a>' +
+      '<a class="btn" href="#/finals/solutions">Answers</a></div>';
+    html += searchBox("q-sub", "Search in " + s.name, active.q);
+    html += '<div id="subject-search-res"></div><div id="subject-rest">';
+    CANON.forEach(function (c) {
+      var rows = byCanon[c.id];
+      html += '<details class="wsec" ' + (rows.length ? "open" : "") + '><summary><h2 class="dash-h">' + esc(c.name) +
+        ' <span class="wsec-n">' + rows.length + "</span></h2></summary>";
+      html += rows.length
+        ? rows.map(resRow).join("")
+        : '<p class="dash-empty">Nothing filed under ' + esc(c.name) + " in this course yet.</p>";
+      html += "</details>";
+    });
+    html += '<details class="wsec"><summary><h2 class="dash-h">The Drive folders as they are <span class="wsec-n">' + s.sections.length + "</span></h2></summary>";
+    s.sections.forEach(function (sec) {
+      html += '<a class="dash-row" href="#/s/' + esc(s.id) + "/" + esc(sec.id) + '"><span class="row-main"><b>' +
+        esc(sec.title) + "</b><span>" + (sec.count || 0) + " files</span></span>" +
+        '<span class="row-go" aria-hidden="true">\u203a</span></a>';
+    });
+    html += "</details></div>";
+    html += foot();
+    app.innerHTML = html;
+    wireSearch("q-sub", "subject", s);
+  }
+
   function viewCourses() {
     var html = '<p class="eyebrow">Courses</p><h1 class="page-h">Seven courses</h1>';
     html += '<p class="page-sub">' + CAT.subjects.reduce(function (n, s) { return n + s.count; }, 0) + " files across seven courses. Every course has the same shape.</p>";
@@ -2517,7 +2599,7 @@
       var sub = SUBJ[parts[1]];
       var sec = sub.sections.find(function(x) { return x.id === parts[2]; }) ||
         (SHELF_SUBJECTS[sub.id] ? shelvesFor(sub).find(function(x) { return x.id === parts[2]; }) : null);
-      if (parts.length === 2) viewSubject(sub);
+      if (parts.length === 2) viewWorkspace(sub);
       else if (parts.length === 3 && sec) viewSection(sub, sec);
       else viewNotFound();
     } else if (parts[0] === 'x' && SUBJ[parts[1]] && SUBJ[parts[1]].extras[+parts[2]] && parts.length === 3) {
