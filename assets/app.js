@@ -660,7 +660,8 @@
       any++;
       var ex = finExamOf(s.id);
       var groups = finKindGroups(s, kind);
-      html += '<section class="fs-subj"><header><b>' + esc(s.name) + '</b><span>' + (ex ? esc(ex.day_label) + " \u00b7 " : "") + rows.length + " " + esc(label.toLowerCase()) + "</span></header>";
+      var extraCount = (kind === "papers" && FIN_MODELS[s.id]) ? FIN_MODELS[s.id].length : 0;
+      html += '<section class="fs-subj"><header><b>' + esc(s.name) + '</b><span>' + (ex ? esc(ex.day_label) + " \u00b7 " : "") + (rows.length + extraCount) + " " + esc(label.toLowerCase()) + "</span></header>";
       html += groups.length > 1 ? groups.join("") : rows.join("");
       html += "</section>";
     });
