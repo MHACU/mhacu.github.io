@@ -25,6 +25,10 @@ SUB = ParagraphStyle("s", fontName="DJS", fontSize=10.5, leading=15, textColor=M
 H = ParagraphStyle("h", fontName="DJS-B", fontSize=12, leading=16, textColor=INK, spaceBefore=14, spaceAfter=5)
 BODY = ParagraphStyle("b", fontName="DJS", fontSize=10.5, leading=16, textColor=INK, spaceAfter=6)
 NOTE = ParagraphStyle("n", fontName="DJS-O", fontSize=9, leading=13, textColor=MUTED, spaceBefore=10)
+QUES = ParagraphStyle("q", fontName="DJS", fontSize=10.5, leading=16, textColor=INK,
+                      spaceBefore=8, spaceAfter=2)
+ANS = ParagraphStyle("a", fontName="DJS", fontSize=10, leading=15, textColor=colors.HexColor("#2f3a2f"),
+                     leftIndent=10, spaceBefore=1, spaceAfter=1)
 FORM = ParagraphStyle("f", fontName="DJS", fontSize=11, leading=18, textColor=INK)
 
 
@@ -55,6 +59,23 @@ def sheet(path, title, subtitle, blocks, footer):
             story.append(Paragraph(text, BODY))
         elif kind == "f":
             story.append(Paragraph(text, FORM))
+        elif kind == "q":
+            story.append(Paragraph(text, QUES))
+        elif kind == "a":
+            story.append(Paragraph(text, ANS))
+        elif kind == "tf":
+            t = Table([[Paragraph(r[0], FORM), Paragraph(r[1], BODY), Paragraph(r[2], FORM)]
+                       for r in text],
+                      colWidths=[doc.width * 0.06, doc.width * 0.86, doc.width * 0.08])
+            t.setStyle(TableStyle([
+                ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 6),
+                ("TOPPADDING", (0, 0), (-1, -1), 2),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                ("LINEBELOW", (0, 0), (-1, -2), 0.3, RULE),
+            ]))
+            story.append(t)
         elif kind == "note":
             story.append(Paragraph(text, NOTE))
         elif kind == "sp":

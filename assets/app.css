@@ -1068,3 +1068,35 @@ body>.tabbar{position:fixed;z-index:21}
 .quiz-miss-row span{color:var(--ink)}
 .quiz-miss-row i{color:var(--muted);font-size:12px;font-style:normal}
 @media(prefers-reduced-motion:reduce){.quiz-sub,.quiz-opt,.quiz-bar span{transition:none}}
+
+
+/* ---------- the file lists read as text, one line under another ---------- */
+.res-grid{display:block;margin-block:6px}
+.res-grid .res-row{margin-block:0}
+.res-row{min-height:0;padding:9px 0;margin-block:0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;gap:10px}
+.res-grid>.res-row:first-child{border-top:0}
+.res-row:active{background:none}
+.res-row .res-thumb{width:32px;height:42px;border-radius:3px}
+.res-tab{display:none}
+@media(hover:hover){
+  .res-row{transition:color 160ms var(--ease)}
+  .res-row:hover{transform:none;border-color:var(--line);background:none}
+  .res-row:hover .res-main b{color:var(--accent)}
+}
+@media(min-width:1100px){.res-row{padding-left:0}}
+
+/* ---------- the Finals rows: the arrow opens the row in place ---------- */
+.fs-item{border-top:1px solid var(--line)}
+.fs-group h4 + .fs-item{border-top:0}
+.fs-item .fs-row{border-top:0}
+.fs-line{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.fs-x{background:none;border:0;padding:6px 0 6px 12px;color:var(--muted);font:inherit;font-size:15px;line-height:1;cursor:pointer;transition:transform 160ms var(--ease),color 160ms var(--ease)}
+.fs-x[aria-expanded="true"]{transform:rotate(90deg);color:var(--ink)}
+.fx{display:none;padding:2px 0 12px}
+.fs-item.open .fx{display:block}
+.fx-pgs{display:flex;gap:8px;margin-bottom:8px}
+.fx-pg{width:64px;height:84px;object-fit:cover;object-position:top center;border-radius:4px;background:var(--raised);box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+:root[data-theme="light"] .fx-pg{box-shadow:0 0 0 1px rgba(17,24,39,.10)}
+.fx-facts{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin-bottom:8px}
+.fx-open{font-size:12.5px;font-weight:600;color:var(--accent);text-decoration:none}
+.fx-open:hover{text-decoration:underline}

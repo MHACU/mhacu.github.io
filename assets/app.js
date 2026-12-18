@@ -533,13 +533,48 @@
     }); }); });
     return out;
   }
+  function finPad3(n) { return ("00" + n).slice(-3); }
+  /* what is inside the row, shown under it: the pages it has, its size, and the way in */
+  function finInside(f) {
+    if (!f) return "";
+    var facts = [];
+    if (f.pages) facts.push(f.pages + (f.pages === 1 ? " page" : " pages"));
+    if (f.size) facts.push(fmtSize(f.size));
+    facts.push((f.video || f.kind === "video") ? "plays on this site" : "served from this site");
+    var pgs = "";
+    if (f.pages) {
+      for (var i = 1; i <= Math.min(4, f.pages); i++) {
+        pgs += '<img class="fx-pg" src="./pages/' + encodeURIComponent(f.id) + "/page-" + finPad3(i) + ".jpg" + BUILDQ +
+          '" alt="" loading="lazy" onerror="this.remove()">';
+      }
+    }
+    return '<div class="fx">' + (pgs ? '<div class="fx-pgs">' + pgs + "</div>" : "") +
+      '<div class="fx-facts">' + facts.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</div>" +
+      '<a class="fx-open" href="#/f/' + esc(f.id) + '">Open it \u203a</a></div>';
+  }
+  function finRowShell(f, href, title, badge) {
+    return '<div class="fs-item"><div class="fs-line">' +
+      '<a class="fs-row" href="' + esc(href) + '"><span class="fs-t">' + esc(title) + '</span><span class="fs-b">' + esc(badge) + "</span></a>" +
+      '<button type="button" class="fs-x" aria-expanded="false" aria-label="Show what is inside this row"><span aria-hidden="true">\u203a</span></button>' +
+      "</div>" + finInside(f) + "</div>";
+  }
   function finRowLink(it) {
     var id = it.id, title = shownName(it);
-    var href = "#/f/" + encodeURIComponent(id);
-    return '<a class="fs-row" href="' + esc(href) + '"><span class="fs-t">' + esc(title) + '</span><span class="fs-b">' + esc(it.label ? "PDF" : "MP4") + "</span></a>";
+    var rec = fileById(id);
+    return finRowShell(rec ? rec.f : it, "#/f/" + encodeURIComponent(id), title, it.label ? "PDF" : "MP4");
   }
   function finRowCat(it) {
-    return '<a class="fs-row" href="#/f/' + encodeURIComponent(it.f.id) + '"><span class="fs-t">' + esc(shownName(it.f)) + '</span><span class="fs-b">MP4</span></a>';
+    return finRowShell(it.f, "#/f/" + encodeURIComponent(it.f.id), shownName(it.f), "MP4");
+  }
+  function wireFinalsInside() {
+    Array.prototype.forEach.call(app.querySelectorAll(".fs-x"), function (b) {
+      b.addEventListener("click", function () {
+        var item = b.closest(".fs-item");
+        if (!item) return;
+        var open = item.classList.toggle("open");
+        b.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    });
   }
   function finGroup(title, rows, n) {
     if (!rows.length) return '<div class="fs-group"><h4>' + title + ' <span>0</span></h4><p class="fs-none">None in the library yet.</p></div>';
@@ -625,6 +660,7 @@
     if (!any) html += '<p class="fs-none">Nothing in the library for this yet.</p>';
     html += foot();
     app.innerHTML = html;
+    wireFinalsInside();
   }
 
 
@@ -792,7 +828,6 @@
     var tab = num ? "S" + num : isVid ? "VID" : /map/i.test(f.name) ? "MAP" :
       /\.(png|jpe?g|webp|gif)$/i.test(f.name) ? "IMG" : /\.html?$/i.test(f.name) ? "DECK" : "";
     return '<a class="res-row" href="#/f/' + esc(f.id) + '"' + pv + ">" + thumb + (tab ? '<span class="res-tab" aria-hidden="true">' + esc(tab) + "</span>" : "") +
-      (isVid ? '<img class="res-mh" src="./assets/mh-mark-ink.svg" alt="" aria-hidden="true">' : "") +
       '<span class="res-main"><b>' + esc(shownName(f)) + "</b><span>" + esc(meta) + "</span></span>" +
       '<span class="res-go" aria-hidden="true">\u203a</span></a>';
   }
