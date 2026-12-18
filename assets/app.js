@@ -684,7 +684,7 @@
     var rows = CAT.subjects.map(function (s) {
       return '<a class="dash-row" href="#/s/' + esc(s.id) + '">' +
         '<span class="row-main"><b>' + esc(s.name) + "</b><span>" + esc(s.full) + "</span></span>" +
-        '<span class="row-count">' + s.count + "</span>" +
+        '<span class="row-count">' + courseTotal(s) + "</span>" +
         '<span class="row-go" aria-hidden="true">\u203a</span></a>';
     }).join("");
     return '<section class="dash-sec"><div class="dash-head"><h2 class="dash-h">Your courses</h2>' +
@@ -706,7 +706,7 @@
       "</div></section>";
   }
   function viewHome() {
-    var total = CAT.subjects.reduce(function (n, s) { return n + s.count; }, 0);
+    var total = CAT.subjects.reduce(function (n, s) { return n + courseTotal(s); }, 0);
     var html = '<div class="dash">';
     html += dashExamCard();
     html += dashToday();
@@ -756,6 +756,11 @@
     [/lecture/i, "lect"],
     [/revision|\bmock\b/i, "rev"]
   ];
+  function courseTotal(sub) {
+    var seen = Object.create(null), n = 0;
+    courseFiles(sub).forEach(function (it) { if (!seen[it.f.id]) { seen[it.f.id] = 1; n++; } });
+    return n;
+  }
   function canonOf(it) {
     var name = it.f.name || "";
     for (var i = 0; i < CANON_TEST.length; i++) if (CANON_TEST[i][0].test(name)) return CANON_TEST[i][1];
@@ -764,7 +769,8 @@
   function resRow(it) {
     var f = it.f;
     var isVid = isVideoFile(f, it.g && it.g.name);
-    var meta = [isVid ? "Video" : (f.label || "File"), fmtSize(f.size)].filter(Boolean).join(" \u00b7 ");
+    var num = sheetNumber(f.name);
+    var meta = [num ? "Sheet " + num : (isVid ? "Video" : ""), fmtSize(f.size)].filter(Boolean).join(" \u00b7 ");
     var thumb = f.thumb
       ? '<span class="res-thumb"><img class="res-th" src="./' + esc(f.thumb) + BUILDQ + '" alt="" loading="lazy" decoding="async"></span>'
       : "";
@@ -800,53 +806,69 @@
       (d === 1 ? "day" : "days") + ' <span class="bar-count-sub">' + esc(ex.course) + "</span>";
   }
 
+  function cleanSectionTitle(t) {
+    return String(t || "").replace(/^\s*\d+\s*[-.\u2013]\s*/, "").replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, " ").replace(/\s+/g, " ").trim();
+  }
+  function sheetNumber(name) {
+    var base = String(name || "");
+    var m = base.match(/\bSheet\s*\(?(\d+)\)?/i) || base.match(/^\s*\d+\s*-\s*[^-]*-\s*(\d+)\s*-/) || base.match(/^\s*(\d+)\s*-/);
+    return m ? m[1] : "";
+  }
   function viewWorkspace(s) {
-    var files = courseFiles(s);
-    var byCanon = {};
-    CANON.forEach(function (c) { byCanon[c.id] = []; });
-    files.forEach(function (it) { byCanon[canonOf(it)].push(it); });
+    var seen = Object.create(null);
+    function uniq(list) {
+      return list.filter(function (it) { if (seen[it.f.id]) return false; seen[it.f.id] = 1; return true; });
+    }
+    var blocks = [];
+    s.sections.forEach(function (sec) {
+      var items = [];
+      sec.groups.forEach(function (g) { g.files.forEach(function (f) { items.push({ f: f, g: g, sec: sec }); }); });
+      blocks.push({ title: cleanSectionTitle(sec.title) || "Files", items: uniq(items) });
+    });
+    (s.extras || []).forEach(function (x) {
+      var items = [];
+      (x.groups || []).forEach(function (g) { g.files.forEach(function (f) { items.push({ f: f, g: g, sec: { title: x.name } }); }); });
+      blocks.push({ title: cleanSectionTitle(x.name) || "Recordings", items: uniq(items) });
+    });
+    if (s.files_at_root && s.files_at_root.length) {
+      blocks.push({ title: "Files in this folder", items: uniq(s.files_at_root.map(function (f) { return { f: f, g: { name: "" }, sec: { title: "Files in this folder" } }; })) });
+    }
+    blocks = blocks.filter(function (b) { return b.items.length; });
+    var total = courseTotal(s);
     var ex = finExamOf(s.id);
     var quick = null;
-    for (var i = 0; i < files.length; i++) if (/quick revision/i.test(files[i].f.name)) { quick = files[i].f; break; }
+    for (var i = 0; i < blocks.length && !quick; i++) {
+      for (var j = 0; j < blocks[i].items.length; j++) if (/quick revision/i.test(blocks[i].items[j].f.name)) { quick = blocks[i].items[j].f; break; }
+    }
     var html = '<nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a><span class="sep">\u203a</span>' +
       '<a href="#/courses">Courses</a><span class="sep">\u203a</span><span class="here">' + esc(s.name) + "</span></nav>";
     html += '<h1 class="page-h">' + esc(s.name) + "</h1>";
-    html += '<p class="page-sub">' + esc(s.full) + " \u00b7 " + files.length + " files" +
+    html += '<p class="page-sub">' + esc(s.full) + " \u00b7 " + total + " files" +
       (ex ? " \u00b7 exam " + esc(ex.day_label) + " " + esc(ex.time_label) : "") + "</p>";
     html += '<div class="ecard-acts" style="margin-block-end:20px">' +
       (quick ? '<a class="btn primary" href="#/f/' + esc(quick.id) + '">Quick Revision</a>' : "") +
-      '<a class="btn" href="#/finals/papers">Papers</a>' +
-      '<a class="btn" href="#/finals/solutions">Answers</a></div>';
+      '<a class="btn" href="#/finals/papers">Papers and answers</a></div>';
     html += searchBox("q-sub", "Search in " + s.name, active.q);
     html += '<div id="subject-search-res"></div><div id="subject-rest">';
-    CANON.forEach(function (c) {
-      var rows = byCanon[c.id];
-      var sheets = rows.filter(function (it) { return it.f.thumb; }).slice(0, 2);
-      html += '<section class="wsec' + (rows.length ? "" : " wsec-empty") + '">';
-      html += '<header class="wsec-head">';
-      html += '<div class="wsec-label"><span class="wsec-kicker">' + esc(c.name) + "</span>" +
-        '<span class="wsec-n">' + rows.length + (rows.length === 1 ? " file" : " files") + "</span></div>";
+    blocks.forEach(function (b) {
+      var sheets = b.items.filter(function (it) { return it.f.thumb; }).slice(0, 2);
+      html += '<section class="wsec">';
+      html += '<header class="wsec-head"><div class="wsec-label">' +
+        '<span class="wsec-kicker">' + esc(b.title) + "</span>" +
+        '<span class="wsec-n">' + b.items.length + (b.items.length === 1 ? " file" : " files") + "</span></div>";
       if (sheets.length) {
         html += '<div class="sheet-stack" aria-hidden="true">';
-        sheets.forEach(function (it, i) {
-          html += '<img class="sheet-page sheet-' + (i === 0 ? "front" : "back") + '" src="./' + esc(it.f.thumb) + BUILDQ +
+        sheets.forEach(function (it, k) {
+          html += '<img class="sheet-page sheet-' + (k === 0 ? "front" : "back") + '" src="./' + esc(it.f.thumb) + BUILDQ +
             '" alt="" loading="lazy" decoding="async">';
         });
         html += "</div>";
       }
       html += "</header>";
-      html += rows.length
-        ? '<div class="res-grid">' + rows.map(resRow).join("") + "</div>"
-        : '<p class="dash-empty">Nothing filed under ' + esc(c.name) + " in this course yet.</p>";
+      html += '<div class="res-grid">' + b.items.map(resRow).join("") + "</div>";
       html += "</section>";
     });
-    html += '<details class="wsec"><summary><h2 class="dash-h">The Drive folders as they are <span class="wsec-n">' + s.sections.length + "</span></h2></summary>";
-    s.sections.forEach(function (sec) {
-      html += '<a class="dash-row" href="#/s/' + esc(s.id) + "/" + esc(sec.id) + '"><span class="row-main"><b>' +
-        esc(sec.title) + "</b><span>" + (sec.count || 0) + " files</span></span>" +
-        '<span class="row-go" aria-hidden="true">\u203a</span></a>';
-    });
-    html += "</details></div>";
+    html += "</div>";
     html += foot();
     app.innerHTML = html;
     wireSearch("q-sub", "subject", s);
@@ -854,11 +876,11 @@
 
   function viewCourses() {
     var html = '<p class="eyebrow">Courses</p><h1 class="page-h">Seven courses</h1>';
-    html += '<p class="page-sub">' + CAT.subjects.reduce(function (n, s) { return n + s.count; }, 0) + " files across seven courses. Every course has the same shape.</p>";
+    html += '<p class="page-sub">' + CAT.subjects.reduce(function (n, s) { return n + courseTotal(s); }, 0) + " files across seven courses. Every course has the same shape.</p>";
     html += '<div class="course-grid">' + CAT.subjects.map(function (s) {
       return '<a class="dash-row" href="#/s/' + esc(s.id) + '">' +
         '<span class="row-main"><b>' + esc(s.name) + "</b><span>" + esc(s.full) + "</span></span>" +
-        '<span class="row-count">' + s.count + "</span>" +
+        '<span class="row-count">' + courseTotal(s) + "</span>" +
         '<span class="row-go" aria-hidden="true">\u203a</span></a>';
     }).join("") + "</div>";
     html += foot();
