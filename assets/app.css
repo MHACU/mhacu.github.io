@@ -651,3 +651,15 @@ body.reader-on{overflow:hidden}
 .exam-line .sep{color:var(--muted)}
 .exam-line .who{font-weight:500}
 .exam-line .when{color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* ---------- home entries: full-width resource rows ---------- */
+.rc-list{display:flex;flex-direction:column;gap:12px;margin:12px 0 10px}
+.rc{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;padding-block:12px;padding-inline:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);text-align:start;cursor:pointer;text-decoration:none;transition:background-color 120ms ease,border-color 120ms ease}
+.rc-ico{width:20px;height:20px;flex:0 0 20px;color:var(--accent)}
+.rc-lbl{flex:1;min-width:0;font-size:16px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.rc-n{flex:0 0 auto;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--muted);unicode-bidi:isolate}
+.rc-chev{flex:0 0 auto;font-size:16px;line-height:1;color:var(--muted)}
+.rc:hover{background:var(--wash)}
+.rc:active{background:var(--wash);border-color:var(--accent)}
+.rc:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.rc{transition:none}}
