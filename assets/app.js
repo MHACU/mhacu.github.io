@@ -1018,11 +1018,58 @@
   /* ---------- Quizzes: his own question bank, played in the site ---------- */
   var QUIZ = { bank: null, sub: null, n: 10, list: [], i: 0, score: 0, misses: [], timer: null, left: 0, locked: false, done: false };
 
+  /* The right answer sat first in 364 of 475 questions, which let him score
+     without reading. Options are shuffled once, from a seed taken from the
+     question's own id, so the order is the same on every visit and device and
+     never moves under him mid-question. A second pass keeps the right answer
+     from landing in the same position three questions running. */
+  function quizSeed(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = (h * 16777619) >>> 0; }
+    return h >>> 0;
+  }
+  function quizPermute(q, salt) {
+    var o = q.o, w = q.w || [], n = o.length, a = q.a;
+    var idx = [], i;
+    for (i = 0; i < n; i++) idx.push(i);
+    var rnd = ((quizSeed(String(q.i || q.q || "")) + salt * 2654435761) >>> 0) || 1;
+    for (i = n - 1; i > 0; i--) {
+      rnd = (rnd * 1664525 + 1013904223) >>> 0;
+      var j = rnd % (i + 1);
+      var t = idx[i]; idx[i] = idx[j]; idx[j] = t;
+    }
+    if (salt) { var k = salt % n; idx = idx.slice(k).concat(idx.slice(0, k)); }
+    return {
+      o: idx.map(function (i2) { return o[i2]; }),
+      w: idx.map(function (i2) { return w[i2] || ""; }),
+      a: idx.indexOf(a)
+    };
+  }
+  function shuffleBank(j) {
+    var bySub = Object.create(null);
+    (j.questions || []).forEach(function (q) {
+      if (!q.o || q.o.length < 2) return;
+      (bySub[q.s] = bySub[q.s] || []).push(q);
+    });
+    Object.keys(bySub).forEach(function (s) {
+      var list = bySub[s].slice().sort(function (a, b) {
+        return ((a.d || 1) - (b.d || 1)) || String(a.i).localeCompare(String(b.i));
+      });
+      var posRun = null, run = 0;
+      list.forEach(function (q) {
+        var salt = 0, p = quizPermute(q, 0);
+        while (posRun === p.a && run >= 2 && salt < 8) { salt++; p = quizPermute(q, salt); }
+        if (posRun === p.a) run++; else { posRun = p.a; run = 1; }
+        q.o = p.o; q.w = p.w; q.a = p.a;
+      });
+    });
+    return j;
+  }
   function quizBank() {
     if (QUIZ.bank) return Promise.resolve(QUIZ.bank);
     return fetch("./games/questions.json", { cache: "force-cache" })
       .then(function (r) { if (!r.ok) throw new Error("no bank"); return r.json(); })
-      .then(function (j) { QUIZ.bank = j; return j; });
+      .then(function (j) { QUIZ.bank = shuffleBank(j); return QUIZ.bank; });
   }
   function quizOf(j, sub) {
     return (j.questions || []).filter(function (q) { return q.s === sub; });
@@ -1184,8 +1231,9 @@
       if (fb) {
         fb.hidden = false;
         fb.className = "quiz-fb " + (right ? "good" : "bad");
-        fb.innerHTML = "<b>" + (right ? "Right." : "Not this one.") + "</b><span>" +
-          esc(right ? (q.r || "") : (q.w && q.w[pick] ? q.w[pick] : q.r || "")) + "</span>";
+        fb.innerHTML = "<b>" + (right ? "Correct" : "Wrong") + "</b><span dir=\"auto\">" +
+          esc(right ? (q.r || "")
+                   : ((q.r || "") + (q.w && q.w[pick] ? " " + q.w[pick] : ""))) + "</span>";
       }
       setTimeout(function () {
         QUIZ.locked = false;
