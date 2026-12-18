@@ -859,17 +859,57 @@
     var n = parseInt(m[1], 10);
     return n < 10 ? "0" + n : String(n);
   }
+  /* Lecture order: a course that carries lecture keys is read lecture first,
+     then everything belonging to that lecture: the explanation, then sheets,
+     then solutions, then the recording. The key on each file says which
+     lecture it belongs to; the rank below decides the order inside it. */
+  function lectureRank(f) {
+    var n = f.name || "";
+    if (f.kind === "video") return 4;
+    if (/\b(solution|answers?|solved|model answer|worked)\b/i.test(n)) return 3;
+    if (/\b(sheet|quiz|practice|problems?|exercises?)\b/i.test(n)) return 2;
+    if (/\b(explanation|lecture|lesson|notes?|slides?|introduction|summary)\b/i.test(n)) return 1;
+    return 5;
+  }
+  function lectureBlocks(s) {
+    var order = (s.lectures || []).map(function (l) { return l.k; });
+    var titles = Object.create(null);
+    (s.lectures || []).forEach(function (l) { titles[l.k] = l.title; });
+    var buckets = Object.create(null);
+    order.forEach(function (k) { buckets[k] = []; });
+    s.sections.forEach(function (sec) {
+      sec.groups.forEach(function (g) {
+        g.files.forEach(function (f) {
+          var k = f.lec === undefined ? "course" : f.lec;
+          if (!buckets[k]) { buckets[k] = []; titles[k] = titles[k] || "More files"; order.push(k); }
+          buckets[k].push({ f: f, g: g, sec: sec });
+        });
+      });
+    });
+    return order.map(function (k) {
+      var items = buckets[k].slice().sort(function (a, b) {
+        var ra = lectureRank(a.f), rb = lectureRank(b.f);
+        if (ra !== rb) return ra - rb;
+        return a.f.name.localeCompare(b.f.name, undefined, { numeric: true });
+      });
+      return { title: titles[k] || "More files", items: items };
+    });
+  }
   function viewWorkspace(s) {
     var seen = Object.create(null);
     function uniq(list) {
       return list.filter(function (it) { if (seen[it.f.id]) return false; seen[it.f.id] = 1; return true; });
     }
     var blocks = [];
+    if (s.lectures && s.lectures.length) {
+      blocks = lectureBlocks(s).map(function (b) { return { title: b.title, items: uniq(b.items) }; });
+    } else {
     s.sections.forEach(function (sec) {
       var items = [];
       sec.groups.forEach(function (g) { g.files.forEach(function (f) { items.push({ f: f, g: g, sec: sec }); }); });
       blocks.push({ title: cleanSectionTitle(sec.title) || "Files", items: uniq(items) });
     });
+    }
     (s.extras || []).forEach(function (x) {
       var items = [];
       (x.groups || []).forEach(function (g) { g.files.forEach(function (f) { items.push({ f: f, g: g, sec: { title: x.name } }); }); });
