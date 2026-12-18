@@ -772,6 +772,34 @@
       '<span class="res-main"><b>' + esc(shownName(f)) + "</b><span>" + esc(meta) + "</span></span>" +
       '<span class="res-go" aria-hidden="true">\u203a</span></a>';
   }
+
+  /* ---------- craft: reveal on entry, the countdown in the header ---------- */
+  var revealIO = null;
+  function wireReveal() {
+    if (!("IntersectionObserver" in window)) return;
+    if (!revealIO) {
+      revealIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add("in"); revealIO.unobserve(e.target); }
+        });
+      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+    }
+    var els = app.querySelectorAll(".wsec, .dash-sec, .ecard, .cont-card");
+    for (var i = 0; i < els.length; i++) {
+      els[i].classList.add("reveal");
+      revealIO.observe(els[i]);
+    }
+  }
+  function paintBarCount() {
+    var el = document.getElementById("bar-count");
+    if (!el) return;
+    var ex = nextExam();
+    if (!ex || !ex.date) { el.textContent = ""; return; }
+    var d = daysUntil(ex.date);
+    el.innerHTML = '<b>' + (d === null || d < 0 ? "\u2014" : d) + "</b> " +
+      (d === 1 ? "day" : "days") + ' <span class="bar-count-sub">' + esc(ex.course) + "</span>";
+  }
+
   function viewWorkspace(s) {
     var files = courseFiles(s);
     var byCanon = {};
@@ -793,12 +821,24 @@
     html += '<div id="subject-search-res"></div><div id="subject-rest">';
     CANON.forEach(function (c) {
       var rows = byCanon[c.id];
-      html += '<details class="wsec" ' + (rows.length ? "open" : "") + '><summary><h2 class="dash-h">' + esc(c.name) +
-        ' <span class="wsec-n">' + rows.length + "</span></h2></summary>";
+      var sheets = rows.filter(function (it) { return it.f.thumb; }).slice(0, 2);
+      html += '<section class="wsec' + (rows.length ? "" : " wsec-empty") + '">';
+      html += '<header class="wsec-head">';
+      html += '<div class="wsec-label"><span class="wsec-kicker">' + esc(c.name) + "</span>" +
+        '<span class="wsec-n">' + rows.length + (rows.length === 1 ? " file" : " files") + "</span></div>";
+      if (sheets.length) {
+        html += '<div class="sheet-stack" aria-hidden="true">';
+        sheets.forEach(function (it, i) {
+          html += '<img class="sheet-page sheet-' + (i === 0 ? "front" : "back") + '" src="./' + esc(it.f.thumb) + BUILDQ +
+            '" alt="" loading="lazy" decoding="async">';
+        });
+        html += "</div>";
+      }
+      html += "</header>";
       html += rows.length
         ? '<div class="res-grid">' + rows.map(resRow).join("") + "</div>"
         : '<p class="dash-empty">Nothing filed under ' + esc(c.name) + " in this course yet.</p>";
-      html += "</details>";
+      html += "</section>";
     });
     html += '<details class="wsec"><summary><h2 class="dash-h">The Drive folders as they are <span class="wsec-n">' + s.sections.length + "</span></h2></summary>";
     s.sections.forEach(function (sec) {
@@ -2627,6 +2667,8 @@
       viewExtra(SUBJ[parts[1]], SUBJ[parts[1]].extras[+parts[2]], +parts[2]);
     } else viewNotFound();
     syncHowto(state);
+    wireReveal();
+    paintBarCount();
     saveResume(state);
     var y = routeState(state.key).y;
     window.scrollTo(0, y);
