@@ -840,14 +840,24 @@
     for (var i = 0; i < blocks.length && !quick; i++) {
       for (var j = 0; j < blocks[i].items.length; j++) if (/quick revision/i.test(blocks[i].items[j].f.name)) { quick = blocks[i].items[j].f; break; }
     }
+    var allItems = [];
+    blocks.forEach(function (b) { allItems = allItems.concat(b.items); });
+    var HERO = [/mind map/i, /course map/i, /quick revision/i, /foundations/i];
+    var hero = null;
+    HERO.forEach(function (re) {
+      if (hero) return;
+      for (var hi = 0; hi < allItems.length; hi++) if (re.test(allItems[hi].f.name) && allItems[hi].f.thumb) { hero = allItems[hi].f; return; }
+    });
+    if (!hero) { for (var hj = 0; hj < allItems.length; hj++) if (allItems[hj].f.thumb) { hero = allItems[hj].f; break; } }
     var html = '<nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a><span class="sep">\u203a</span>' +
       '<a href="#/courses">Courses</a><span class="sep">\u203a</span><span class="here">' + esc(s.name) + "</span></nav>";
-    html += '<h1 class="page-h">' + esc(s.name) + "</h1>";
-    html += '<p class="page-sub">' + esc(s.full) + " \u00b7 " + total + " files" +
-      (ex ? " \u00b7 exam " + esc(ex.day_label) + " " + esc(ex.time_label) : "") + "</p>";
-    html += '<div class="ecard-acts" style="margin-block-end:20px">' +
-      (quick ? '<a class="btn primary" href="#/f/' + esc(quick.id) + '">Quick Revision</a>' : "") +
-      '<a class="btn" href="#/finals/papers">Papers and answers</a></div>';
+    html += '<section class="course-band">' +
+      (hero ? '<img class="course-band-img" src="./' + esc(hero.thumb) + BUILDQ + '" alt="" decoding="async">' : "") +
+      '<div class="course-band-body"><h1 class="course-band-h">' + esc(s.name) + "</h1>" +
+      '<p class="course-band-meta">' + (ex ? esc(ex.day_label) + " \u00b7 " + esc(ex.time_label) + " \u00b7 " : "") + total + " files</p>" +
+      (quick ? '<a class="btn primary course-band-act" href="#/f/' + esc(quick.id) + '">Quick Revision</a>' : "") +
+      "</div></section>";
+    html += '<p class="course-band-link"><a href="#/finals/papers">Papers and answers \u203a</a></p>';
     html += searchBox("q-sub", "Search in " + s.name, active.q);
     html += '<div id="subject-search-res"></div><div id="subject-rest">';
     blocks.forEach(function (b) {
