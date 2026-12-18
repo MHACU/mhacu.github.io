@@ -558,7 +558,7 @@
       var vids = s.items.filter(function (i) { return i.kind === "videos"; });
       totals.papers += papers.length; totals.solutions += sols.length; totals.videos += vids.length + finCatVideos(s.id).length;
       var ex = finExamOf(s.id);
-      dates += '<li><b>' + esc(s.name) + '</b><span>' + esc(s.code) + " \u00b7 " + (ex ? esc(ex.day_label) + " \u00b7 " + esc(ex.time_label) : "date not on the timetable") + "</span></li>";
+      dates += '<li><b>' + esc(s.name) + '</b><span>' + (ex ? esc(ex.day_label) + " \u00b7 " + esc(ex.time_label) : "date not on the timetable") + "</span></li>";
     });
     var html = '<h2 class="fs-h2">Finals</h2>';
     html += '<ul class="fs-dates">' + dates + "</ul>";
@@ -610,7 +610,7 @@
       any++;
       var ex = finExamOf(s.id);
       var groups = finKindGroups(s, kind);
-      html += '<section class="fs-subj"><header><b>' + esc(s.name) + '</b><span>' + esc(s.code) + (ex ? " \u00b7 " + esc(ex.day_label) : "") + " \u00b7 " + rows.length + " " + esc(label.toLowerCase()) + "</span></header>";
+      html += '<section class="fs-subj"><header><b>' + esc(s.name) + '</b><span>' + (ex ? esc(ex.day_label) + " \u00b7 " : "") + rows.length + " " + esc(label.toLowerCase()) + "</span></header>";
       html += groups.length > 1 ? groups.join("") : rows.join("");
       html += "</section>";
     });
@@ -1512,7 +1512,7 @@
     });
     var list = order.map(function (k) { return terms[k]; });
     list.sort(function (a, b) { return b.sort - a.sort || (a.label < b.label ? -1 : 1); });
-    var html = '<section class="fin-subj"><div class="fin-head"><b>' + esc(subject.name) + '</b><span class="fin-code">' + esc(subject.code) + "</span></div>";
+    var html = '<section class="fin-subj"><div class="fin-head"><b>' + esc(subject.name) + '</b></div>';
     list.forEach(function (t) {
       t.buckets.sort(function (a, b) { return finSittingKey(a.parts) - finSittingKey(b.parts); });
       var many = t.buckets.length > 1 && t.dated;
@@ -1555,7 +1555,7 @@
       /* only models with no solution belong in the practice list - a paired model is already on the page above */
       var spare = spareModels.slice();
       var drive = FIN_DRIVE[s.id];
-      hi += '<section class="fin-subj"><div class="fin-head"><b>' + esc(s.name) + '</b><span class="fin-code">' + esc(s.code) + "</span></div>";
+      hi += '<section class="fin-subj"><div class="fin-head"><b>' + esc(s.name) + '</b></div>';
       if (drive) {
         hi += '<a class="fin-drive" href="' + esc(drive.href) + '" target="_blank" rel="noopener">' +
           '<b>Solutions for the models</b><span>' + esc(drive.note) + '</span><span class="go">Open the folder \u2192</span></a>';
@@ -1577,7 +1577,7 @@
       hi += "</section>";
       exams += finExamsHTML(s, past);
       if (spare.length) {
-        prac += '<section class="fin-subj"><div class="fin-head"><b>' + esc(s.name) + '</b><span class="fin-code">' + esc(s.code) + "</span></div>" +
+        prac += '<section class="fin-subj"><div class="fin-head"><b>' + esc(s.name) + '</b></div>' +
           '<ul class="fin-list">' + spare.map(finCard).join("") + "</ul></section>";
       }
     });
