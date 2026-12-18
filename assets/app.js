@@ -564,7 +564,7 @@
     html += '<ul class="fs-dates">' + dates + "</ul>";
     html += '<div class="fs-squares fs-squares-big">' +
       fsSquareLink("#/finals/papers", totals.papers, "Papers") +
-      fsSquareLink("#/finals/solutions", totals.solutions, "Solutions") +
+      fsSquareLink("#/finals/solutions", totals.solutions, "Answers") +
       fsSquareLink("#/finals/videos", totals.videos, "Videos") +
       "</div>";
     html += '<p class="fs-note">Every paper, every solution and every video, subject by subject inside each square.</p>';
@@ -574,14 +574,14 @@
     return '<a class="fs-sq" href="' + href + '"><b>' + n + "</b><span>" + label + "</span></a>";
   }
   function viewFinalsSet(kind) {
-    var label = kind === "papers" ? "Papers" : kind === "solutions" ? "Solutions" : kind === "videos" ? "Videos" : "";
+    var label = kind === "papers" ? "Papers" : kind === "solutions" ? "Answers" : kind === "videos" ? "Videos" : "";
     if (!label) { viewNotFound(); return; }
     var html = crumbs([{ label: "Home", href: "#/" }, { label: "Finals", href: "#/finals" }, { label: label }]);
     html += '<p class="eyebrow">Finals \u00b7 ' + esc(label) + "</p>";
     html += "<h1>" + esc(label) + "</h1>";
     var tabs = '<nav class="fs-switch">' +
       '<a href="#/finals/papers"' + (kind === "papers" ? ' aria-current="page"' : "") + ">Papers</a>" +
-      '<a href="#/finals/solutions"' + (kind === "solutions" ? ' aria-current="page"' : "") + ">Solutions</a>" +
+      '<a href="#/finals/solutions"' + (kind === "solutions" ? ' aria-current="page"' : "") + ">Answers</a>" +
       '<a href="#/finals/videos"' + (kind === "videos" ? ' aria-current="page"' : "") + ">Videos</a></nav>";
     html += tabs;
     var any = 0;
