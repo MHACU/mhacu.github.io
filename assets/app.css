@@ -967,3 +967,12 @@ body>.tabbar{position:fixed;z-index:21}
   ::view-transition-old(root),::view-transition-new(root){animation:none}
   .sec-prev img{transition:none}
 }
+
+/* the countdown ticks, the reader's page lands, nothing loops */
+.bar-count.tick b{animation:tick 220ms cubic-bezier(.2,.7,.3,1)}
+@keyframes tick{0%{transform:translateY(-2px);opacity:.5}100%{transform:none;opacity:1}}
+.rpage.turned{animation:page-turn 180ms cubic-bezier(.2,.7,.3,1)}
+@keyframes page-turn{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  .bar-count.tick b,.rpage.turned{animation:none}
+}

@@ -806,8 +806,25 @@
     var ex = nextExam();
     if (!ex || !ex.date) { el.textContent = ""; return; }
     var d = daysUntil(ex.date);
+    var txt = (d === null || d < 0 ? "\u2014" : d) + "|" + ex.course;
+    var was = el.getAttribute("data-txt");
     el.innerHTML = '<b>' + (d === null || d < 0 ? "\u2014" : d) + "</b> " +
       (d === 1 ? "day" : "days") + ' <span class="bar-count-sub">' + esc(ex.course) + "</span>";
+    el.setAttribute("data-txt", txt);
+    if (was && was !== txt) {
+      el.classList.remove("tick");
+      void el.offsetWidth;
+      el.classList.add("tick");
+    }
+  }
+  /* the countdown is alive: it recomputes every minute, so it changes in front of him */
+  var barTimer = null;
+  function startBarTick() {
+    if (barTimer) return;
+    barTimer = setInterval(function () {
+      if (document.hidden) return;
+      paintBarCount();
+    }, 60000);
   }
 
   function cleanSectionTitle(t) {
@@ -889,7 +906,28 @@
     html += foot();
     app.innerHTML = html;
     wireSectionPreview();
+    countUpAll();
     wireSearch("q-sub", "subject", s);
+  }
+
+  /* numbers arrive rather than appear: one short count, once, on the home screen */
+  function countUpAll() {
+    if (!app || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    var els = app.querySelectorAll(".row-count");
+    Array.prototype.forEach.call(els, function (el) {
+      var target = parseInt(el.textContent.replace(/[^0-9]/g, ""), 10);
+      if (!target || target < 12) return;
+      var t0 = 0;
+      function step(ts) {
+        if (!t0) t0 = ts;
+        var k = Math.min(1, (ts - t0) / 420);
+        el.textContent = String(Math.round(target * (0.6 + 0.4 * k)));
+        if (k < 1) requestAnimationFrame(step);
+        else el.textContent = String(target);
+      }
+      el.textContent = "0";
+      requestAnimationFrame(step);
+    });
   }
 
   /* the desk: the sheet beside the list shows whatever row you are on */
@@ -2552,7 +2590,12 @@
       function jump(n) {
         at = Math.max(1, Math.min(total, n));
         var el = document.getElementById("rp" + at);
-        if (el) rb.scrollTo({ top: topOf(el), behavior: "smooth" });
+        if (el) {
+          rb.scrollTo({ top: topOf(el), behavior: "smooth" });
+          el.classList.remove("turned");
+          void el.offsetWidth;
+          el.classList.add("turned");
+        }
         if (cur) cur.textContent = at;
       }
       app.querySelectorAll("[data-rp]").forEach(function (b) {
@@ -2731,6 +2774,7 @@
     syncHowto(state);
     wireReveal();
     paintBarCount();
+    startBarTick();
     saveResume(state);
     var y = routeState(state.key).y;
     window.scrollTo(0, y);
