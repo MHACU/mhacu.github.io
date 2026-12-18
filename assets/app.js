@@ -77,7 +77,10 @@
 
   var ICON = {
     search: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>',
-    arrow: '<span class="arrow" aria-hidden="true">\u203a</span>'
+    arrow: '<span class="arrow" aria-hidden="true">\u203a</span>',
+    file: '<svg class="rc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>',
+    check: '<svg class="rc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.9"/></svg>',
+    play: '<svg class="rc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.6 15.4 12 10 15.4z"/></svg>'
   };
 
   function esc(s) {
@@ -552,17 +555,20 @@
     });
     var html = '<h2 class="fs-h2">Finals</h2>';
     html += '<ul class="fs-dates">' + dates + "</ul>";
-    html += '<div class="fs-rail">' +
-      fsSquareLink("#/finals/papers", totals.papers, "Papers") +
-      fsSquareLink("#/finals/solutions", totals.solutions, "Answers") +
-      fsSquareLink("#/finals/videos", totals.videos, "Videos") +
+    html += '<div class="rc-list">' +
+      fsSquareLink("#/finals/papers", totals.papers, "Papers", "file") +
+      fsSquareLink("#/finals/solutions", totals.solutions, "Answers", "check") +
+      fsSquareLink("#/finals/videos", totals.videos, "Videos", "play") +
       "</div>";
     html += '<p class="fs-note">Every paper, every solution and every video, subject by subject inside each square.</p>';
     return html;
   }
-  function fsSquareLink(href, n, label) {
-    return '<a class="fs-rail-row" href="' + href + '"><span class="fs-rail-lbl">' + label + '</span>' +
-      '<span class="fs-rail-n">' + n + "</span></a>";
+  function fsSquareLink(href, n, label, icon) {
+    return '<a class="rc" href="' + href + '">' +
+      (ICON[icon] || ICON.file) +
+      '<span class="rc-lbl" dir="auto">' + label + "</span>" +
+      '<span class="rc-n">' + n + "</span>" +
+      '<span class="rc-chev" aria-hidden="true">\u203a</span></a>';
   }
   function finKindGroups(s, kind) {
     var out = [];
