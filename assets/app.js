@@ -460,19 +460,9 @@
     var d = daysUntil(ex.date);
     var num = (d === null || d < 0) ? "\u2014" : String(d);
     var unit = (d === null || d < 0) ? "next exam" : d === 0 ? "today" : d === 1 ? "day to exam" : "days to exam";
-    var detail = ex.halls
-      ? '<span class="es-halls">Hall ' + esc(ex.halls) + (ex.students ? " \u00b7 " + ex.students + " students" : "") + '</span>'
-      : (ex.note ? '<span class="es-halls">' + esc(ex.note) + '</span>' : "");
-    return '<div class="exam-strip">' +
-      '<div class="es-top">' +
-        '<div class="es-count"><b>' + esc(num) + '</b><span>' + esc(unit) + '</span></div>' +
-        '<div class="es-body">' +
-          '<b class="es-course">' + esc(ex.course) + ' \u00b7 ' + esc(ex.code) + '</b>' +
-          '<span class="es-when">' + esc(ex.day_label) + " \u00b7 " + esc(ex.time_label) + '</span>' +
-          detail +
-        '</div>' +
-      '</div>' +
-      '</div>';
+    return '<p class="exam-line"><b>' + esc(num) + " " + esc(unit) + "</b>" +
+      '<span class="sep">\u00b7</span><span class="who">' + esc(ex.course) + "</span>" +
+      '<span class="sep">\u00b7</span><span class="when">' + esc(ex.day_label) + " \u00b7 " + esc(ex.time_label) + "</span></p>";
   }
 
   function planSitting() {
@@ -562,7 +552,7 @@
     });
     var html = '<h2 class="fs-h2">Finals</h2>';
     html += '<ul class="fs-dates">' + dates + "</ul>";
-    html += '<div class="fs-squares fs-squares-big">' +
+    html += '<div class="fs-rail">' +
       fsSquareLink("#/finals/papers", totals.papers, "Papers") +
       fsSquareLink("#/finals/solutions", totals.solutions, "Answers") +
       fsSquareLink("#/finals/videos", totals.videos, "Videos") +
@@ -571,7 +561,8 @@
     return html;
   }
   function fsSquareLink(href, n, label) {
-    return '<a class="fs-sq" href="' + href + '"><b>' + n + "</b><span>" + label + "</span></a>";
+    return '<a class="fs-rail-row" href="' + href + '"><span class="fs-rail-lbl">' + label + '</span>' +
+      '<span class="fs-rail-n">' + n + "</span></a>";
   }
   function finKindGroups(s, kind) {
     var out = [];
