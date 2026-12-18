@@ -15,6 +15,7 @@ F = "/usr/share/fonts/truetype/dejavu/"
 pdfmetrics.registerFont(TTFont("DJS", F + "DejaVuSans.ttf"))
 pdfmetrics.registerFont(TTFont("DJS-B", F + "DejaVuSans-Bold.ttf"))
 pdfmetrics.registerFont(TTFont("DJS-O", F + "DejaVuSans-Oblique.ttf"))
+pdfmetrics.registerFontFamily("DJS", normal="DJS", bold="DJS-B", italic="DJS-O", boldItalic="DJS-B")
 
 INK = colors.HexColor("#16181d")
 MUTED = colors.HexColor("#5b6270")
@@ -30,6 +31,10 @@ QUES = ParagraphStyle("q", fontName="DJS", fontSize=10.5, leading=16, textColor=
 ANS = ParagraphStyle("a", fontName="DJS", fontSize=10, leading=15, textColor=colors.HexColor("#2f3a2f"),
                      leftIndent=10, spaceBefore=1, spaceAfter=1)
 FORM = ParagraphStyle("f", fontName="DJS", fontSize=11, leading=18, textColor=INK)
+OPT = ParagraphStyle("o", fontName="DJS", fontSize=9.5, leading=14, textColor=MUTED,
+                     leftIndent=14, spaceAfter=1)
+WORK = ParagraphStyle("w", fontName="DJS-O", fontSize=9.5, leading=14, textColor=MUTED,
+                      leftIndent=14, spaceBefore=1, spaceAfter=2)
 
 
 def sheet(path, title, subtitle, blocks, footer):
@@ -76,6 +81,10 @@ def sheet(path, title, subtitle, blocks, footer):
                 ("LINEBELOW", (0, 0), (-1, -2), 0.3, RULE),
             ]))
             story.append(t)
+        elif kind == "opt":
+            story.append(Paragraph(text, OPT))
+        elif kind == "w":
+            story.append(Paragraph(text, WORK))
         elif kind == "note":
             story.append(Paragraph(text, NOTE))
         elif kind == "sp":
