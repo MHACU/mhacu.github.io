@@ -887,3 +887,13 @@ body>.tabbar{position:fixed;z-index:21}
 .ecard-acts .btn:active{transform:translateY(1px)}
 .ecard-acts .btn.primary:active{background:#8a68f5}
 @media(max-width:560px){.bar-count .bar-count-sub{display:none}}
+
+/* the sheets sit beside the list on a wide screen, not above it */
+@media(min-width:1000px){
+  .wsec{display:grid;grid-template-columns:minmax(0,1fr) 210px;grid-template-areas:"head sheets" "rows sheets";column-gap:32px;row-gap:12px;align-items:start}
+  .wsec-head{display:contents}
+  .wsec-label{grid-area:head}
+  .wsec .sheet-stack{grid-area:sheets}
+  .wsec .res-grid{grid-area:rows;margin-block:0}
+  .wsec .dash-empty{grid-area:rows}
+}
