@@ -774,7 +774,8 @@
     var thumb = f.thumb
       ? '<span class="res-thumb"><img class="res-th" src="./' + esc(f.thumb) + BUILDQ + '" alt="" loading="lazy" decoding="async"></span>'
       : "";
-    return '<a class="res-row" href="#/f/' + esc(f.id) + '">' + thumb +
+    var pv = f.thumb ? ' data-thumb="' + esc(f.thumb) + '" data-cap="' + esc(shownName(f) + (num ? " \u00b7 Sheet " + num : "")) + '"' : "";
+    return '<a class="res-row" href="#/f/' + esc(f.id) + '"' + pv + ">" + thumb +
       '<span class="res-main"><b>' + esc(shownName(f)) + "</b><span>" + esc(meta) + "</span></span>" +
       '<span class="res-go" aria-hidden="true">\u203a</span></a>';
   }
@@ -862,27 +863,51 @@
     html += searchBox("q-sub", "Search in " + s.name, active.q);
     html += '<div id="subject-search-res"></div><div id="subject-rest">';
     blocks.forEach(function (b) {
-      var sheets = b.items.filter(function (it) { return it.f.thumb; }).slice(0, 2);
+      var first = null;
+      for (var fi = 0; fi < b.items.length && !first; fi++) if (b.items[fi].f.thumb) first = b.items[fi].f;
       html += '<section class="wsec">';
       html += '<header class="wsec-head"><div class="wsec-label">' +
         '<span class="wsec-kicker">' + esc(b.title) + "</span>" +
-        '<span class="wsec-n">' + b.items.length + (b.items.length === 1 ? " file" : " files") + "</span></div>";
-      if (sheets.length) {
-        html += '<div class="sheet-stack" aria-hidden="true">';
-        sheets.forEach(function (it, k) {
-          html += '<img class="sheet-page sheet-' + (k === 0 ? "front" : "back") + '" src="./' + esc(it.f.thumb) + BUILDQ +
-            '" alt="" loading="lazy" decoding="async">';
-        });
-        html += "</div>";
-      }
-      html += "</header>";
+        '<span class="wsec-n">' + b.items.length + (b.items.length === 1 ? " file" : " files") + "</span></div></header>";
       html += '<div class="res-grid">' + b.items.map(resRow).join("") + "</div>";
+      if (first) {
+        var fnum = sheetNumber(first.name);
+        html += '<figure class="sec-prev"><img src="./' + esc(first.thumb) + BUILDQ + '" alt="" loading="lazy" decoding="async">' +
+          '<figcaption class="sec-prev-cap">' + esc(shownName(first) + (fnum ? " \u00b7 Sheet " + fnum : "")) + "</figcaption></figure>";
+      }
       html += "</section>";
     });
     html += "</div>";
     html += foot();
     app.innerHTML = html;
+    wireSectionPreview();
     wireSearch("q-sub", "subject", s);
+  }
+
+  /* the desk: the sheet beside the list shows whatever row you are on */
+  function wireSectionPreview() {
+    var secs = app.querySelectorAll(".wsec");
+    Array.prototype.forEach.call(secs, function (sec) {
+      var fig = sec.querySelector(".sec-prev");
+      if (!fig) return;
+      var img = fig.querySelector("img");
+      var cap = fig.querySelector(".sec-prev-cap");
+      if (!img) return;
+      var homeSrc = img.getAttribute("src");
+      var homeCap = cap ? cap.textContent : "";
+      function show(row) {
+        var src = row ? row.getAttribute("data-thumb") : "";
+        var next = src ? "./" + src + BUILDQ : homeSrc;
+        if (img.getAttribute("src") !== next) img.setAttribute("src", next);
+        if (cap) cap.textContent = (row && row.getAttribute("data-cap")) || homeCap;
+        fig.classList.toggle("is-live", !!row);
+      }
+      function rowOf(t) { return t && t.closest ? t.closest(".res-row") : null; }
+      sec.addEventListener("pointerover", function (e) { var r = rowOf(e.target); if (r && sec.contains(r)) show(r); });
+      sec.addEventListener("pointerout", function (e) { if (!e.relatedTarget || !sec.contains(e.relatedTarget)) show(null); });
+      sec.addEventListener("focusin", function (e) { var r = rowOf(e.target); if (r) show(r); });
+      sec.addEventListener("focusout", function () { show(null); });
+    });
   }
 
   function viewCourses() {
