@@ -36,7 +36,7 @@
   function sheetStamp() {
     if (DECOR !== "1") return "";
     var cells = curSubj
-      ? [curSubj.name, curSubj.code, curSubj.count + " files", "Sheet 1 of 1"]
+      ? [curSubj.name, curSubj.code, courseTotal(curSubj) + " files", "Sheet 1 of 1"]
       : ["Engineering hub", CAT.subjects.length + " subjects", "Sheet 1 of 1"];
     return '<div class="sheet-foot" aria-hidden="true"><div class="sheet-view"></div>' +
       '<div class="sheet-stamp">' +
@@ -616,8 +616,585 @@
     app.innerHTML = html;
   }
 
+
+  /* ---------- the dashboard ---------- */
+  function dashExamCard() {
+    var ex = nextExam();
+    if (!ex || !ex.date) return "";
+    var d = daysUntil(ex.date);
+    var days = (d === null || d < 0) ? "" : d === 0 ? "Today" : d === 1 ? "1 day left" : d + " days left";
+    var fin = null;
+    if (FIN && FIN.subjects) FIN.subjects.forEach(function (x) { if (x.id === ex.id) fin = x; });
+    var revision = null;
+    if (fin) {
+      for (var i = 0; i < fin.items.length; i++) {
+        if (fin.items[i].kind === "solutions") { revision = fin.items[i]; break; }
+      }
+      if (!revision) for (var j = 0; j < fin.items.length; j++) {
+        if (fin.items[j].kind === "models") { revision = fin.items[j]; break; }
+      }
+    }
+    var subj = SUBJ[ex.id];
+    return '<section class="dash-sec"><h2 class="dash-h">Next exam</h2>' +
+      '<div class="ecard">' +
+      '<div class="ecard-top"><span class="ecard-when">' + esc(ex.day_label) + " \u00b7 " + esc(ex.time_label) + "</span>" +
+      (days ? '<span class="ecard-days">' + esc(days) + "</span>" : "") + "</div>" +
+      '<h3 class="ecard-course">' + esc(ex.course) + "</h3>" +
+      '<div class="ecard-acts">' +
+      (subj ? '<a class="btn primary" href="#/s/' + esc(subj.id) + '">Open course</a>' : "") +
+      (revision ? '<a class="btn" href="#/f/' + esc(revision.id) + '">Open revision</a>'
+                : '<a class="btn" href="#/exams">Open revision</a>') +
+      "</div></div></section>";
+  }
+  function dashToday() {
+    var today = todayISO(), rows = [];
+    if (PLAN && PLAN.sittings) {
+      PLAN.sittings.forEach(function (r) { if (r.d === today) rows.push(r); });
+    }
+    var body = rows.length
+      ? rows.slice(0, 4).map(function (r) {
+          var inner = '<span class="row-time">' + esc(r.t || "") + "</span>" +
+            '<span class="row-main"><b>' + esc(r.k || "Study") + '</b><span>' + esc(r.s || "") + "</span></span>";
+          return r.id && fileById(r.id)
+            ? '<a class="dash-row" href="#/f/' + esc(r.id) + '">' + inner + "</a>"
+            : '<div class="dash-row">' + inner + "</div>";
+        }).join("")
+      : '<p class="dash-empty">Nothing on the timetable for today.</p>';
+    return '<section class="dash-sec"><h2 class="dash-h">Today</h2>' + body + "</section>";
+  }
+  function dashContinue() {
+    var hit = lastOpened();
+    var why = "Continue studying";
+    if (!hit) {
+      var next = planSitting();
+      if (next && next.row && next.row.id) hit = fileById(next.row.id);
+      if (hit) why = "Next on your timetable";
+    }
+    if (!hit) return "";
+    var thumb = hit.f.thumb
+      ? '<img class="cont-thumb" src="./' + esc(hit.f.thumb) + BUILDQ + '" alt="" loading="lazy" decoding="async">'
+      : "";
+    return '<section class="dash-sec"><h2 class="dash-h">' + esc(why) + "</h2>" +
+      '<a class="cont-card" href="#/f/' + esc(hit.f.id) + '">' + thumb +
+      '<span class="cont-main"><b>' + esc(shownName(hit.f)) + "</b>" +
+      "<span>" + esc(hit.s.name) + (hit.sec.title ? " \u203a " + esc(hit.sec.title) : "") + "</span></span>" +
+      '<span class="cont-go">Open</span></a></section>';
+  }
+  function dashCourses() {
+    var rows = CAT.subjects.map(function (s) {
+      return '<a class="dash-row" href="#/s/' + esc(s.id) + '">' +
+        '<span class="row-main"><b>' + esc(s.name) + "</b><span>" + esc(s.full) + "</span></span>" +
+        '<span class="row-count">' + courseTotal(s) + "</span>" +
+        '<span class="row-go" aria-hidden="true">\u203a</span></a>';
+    }).join("");
+    return '<section class="dash-sec"><div class="dash-head"><h2 class="dash-h">Your courses</h2>' +
+      '<a class="dash-more" href="#/courses">All seven</a></div>' +
+      '<div class="course-grid">' + rows + "</div></section>";
+  }
+  function dashQuick() {
+    function row(href, label, sub) {
+      return '<a class="dash-row" href="' + href + '">' +
+        '<span class="row-main"><b>' + esc(label) + "</b><span>" + esc(sub) + "</span></span>" +
+        '<span class="row-go" aria-hidden="true">\u203a</span></a>';
+    }
+    return '<section class="dash-sec"><h2 class="dash-h">Quick access</h2><div class="quick-grid">' +
+      row("#/finals/papers", "Papers", "Every mock and past paper, all seven courses") +
+      row("#/finals/solutions", "Answers", "Every worked answer and key") +
+      row("#/finals/videos", "Videos", "Every recording that belongs to revision") +
+      row("#/exams", "Exam timetable", "The seven sittings in order") +
+      row("#/library", "Library", "What you opened last") +
+      "</div></section>";
+  }
   function viewHome() {
-    var total = CAT.subjects.reduce(function (n, s) { return n + s.count; }, 0);
+    var total = CAT.subjects.reduce(function (n, s) { return n + courseTotal(s); }, 0);
+    var html = '<div class="dash">';
+    html += dashExamCard();
+    html += dashToday();
+    html += dashContinue();
+    html += dashCourses();
+    html += searchBox("q-home", "Search every course and file", active.q);
+    html += '<div id="home-search-res"></div>';
+    html += dashQuick();
+    html += "</div>";
+    html += foot();
+    app.innerHTML = html;
+    wireSearch("q-home", "home");
+  }
+
+
+  /* ---------- the one course template ---------- */
+  var CANON = [
+    { id: "map", name: "Course Map", test: /course map|mind map/i },
+    { id: "found", name: "Foundations", test: /foundations/i },
+    { id: "lect", name: "Lectures", test: /lecture/i },
+    { id: "solved", name: "Solved Sheets", test: /solved/i },
+    { id: "bank", name: "Question Bank", test: /question bank|question set|bank|quiz/i },
+    { id: "rev", name: "Revision", test: /revision|formula|keywords|mock/i },
+    { id: "extras", name: "Extras", test: /./ }
+  ];
+  function courseFiles(s) {
+    var out = [];
+    s.sections.forEach(function (sec) {
+      sec.groups.forEach(function (g) {
+        g.files.forEach(function (f) { out.push({ f: f, sec: sec, g: g }); });
+      });
+    });
+    (s.extras || []).forEach(function (x) {
+      (x.groups || []).forEach(function (g) {
+        g.files.forEach(function (f) { out.push({ f: f, sec: { title: x.name }, g: g }); });
+      });
+    });
+    (s.files_at_root || []).forEach(function (f) { out.push({ f: f, sec: { title: "Course files" }, g: { name: "" } }); });
+    return out;
+  }
+  var CANON_TEST = [
+    [/course map|mind map/i, "map"],
+    [/foundations/i, "found"],
+    [/quick revision|formula and keywords|keywords/i, "rev"],
+    [/question bank|question set|\bquiz\b|\bbank\b/i, "bank"],
+    [/solved/i, "solved"],
+    [/lecture/i, "lect"],
+    [/revision|\bmock\b/i, "rev"]
+  ];
+  function courseTotal(sub) {
+    var seen = Object.create(null), n = 0;
+    courseFiles(sub).forEach(function (it) { if (!seen[it.f.id]) { seen[it.f.id] = 1; n++; } });
+    return n;
+  }
+  function canonOf(it) {
+    var name = it.f.name || "";
+    for (var i = 0; i < CANON_TEST.length; i++) if (CANON_TEST[i][0].test(name)) return CANON_TEST[i][1];
+    return "extras";
+  }
+  function resRow(it) {
+    var f = it.f;
+    var isVid = !!(f.video || (f.kind === "video" && !/\.pdf$/i.test(f.name)));
+    var num = sheetNumber(f.name);
+    var dur = f.dur || f.duration || "";
+    var lesson = (String(f.name).match(/\bLesson\s*(\d{1,2})\b/i) || [])[1] ||
+      (String(f.name).match(/^[^-]{2,40}?\s-\s(\d{1,2})\s-/) || [])[1] || "";
+    var meta = [num ? "Sheet " + num : (lesson ? "Lesson " + lesson : ""), dur, fmtSize(f.size)].filter(Boolean).join(" \u00b7 ");
+    var thumb = f.thumb
+      ? '<span class="res-thumb"><img class="res-th" src="./' + esc(f.thumb) + BUILDQ + '" alt="" loading="lazy" decoding="async"></span>'
+      : "";
+    var pv = f.thumb ? ' data-thumb="' + esc(f.thumb) + '" data-cap="' + esc(shownName(f) + (num ? " \u00b7 Sheet " + num : "")) + '"' : "";
+    var tab = num ? "S" + num : isVid ? "VID" : /map/i.test(f.name) ? "MAP" :
+      /\.(png|jpe?g|webp|gif)$/i.test(f.name) ? "IMG" : /\.html?$/i.test(f.name) ? "DECK" : "";
+    return '<a class="res-row" href="#/f/' + esc(f.id) + '"' + pv + ">" + thumb + (tab ? '<span class="res-tab" aria-hidden="true">' + esc(tab) + "</span>" : "") +
+      (isVid ? '<img class="res-mh" src="./assets/mh-mark-ink.svg" alt="" aria-hidden="true">' : "") +
+      '<span class="res-main"><b>' + esc(shownName(f)) + "</b><span>" + esc(meta) + "</span></span>" +
+      '<span class="res-go" aria-hidden="true">\u203a</span></a>';
+  }
+
+  /* ---------- craft: reveal on entry, the countdown in the header ---------- */
+  var revealIO = null;
+  function wireReveal() {
+    if (!("IntersectionObserver" in window)) return;
+    if (!revealIO) {
+      revealIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add("in"); revealIO.unobserve(e.target); }
+        });
+      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+    }
+    var els = app.querySelectorAll(".wsec, .dash-sec, .ecard, .cont-card");
+    for (var i = 0; i < els.length; i++) {
+      els[i].classList.add("reveal");
+      revealIO.observe(els[i]);
+    }
+  }
+  function paintBarCount() {
+    var el = document.getElementById("bar-count");
+    if (!el) return;
+    var ex = nextExam();
+    if (!ex || !ex.date) { el.textContent = ""; return; }
+    var d = daysUntil(ex.date);
+    var txt = (d === null || d < 0 ? "\u2014" : d) + "|" + ex.course;
+    var was = el.getAttribute("data-txt");
+    el.innerHTML = '<b>' + (d === null || d < 0 ? "\u2014" : d) + "</b> " +
+      (d === 1 ? "day" : "days") + ' <span class="bar-count-sub">' + esc(ex.course) + "</span>";
+    el.setAttribute("data-txt", txt);
+    if (was && was !== txt) {
+      el.classList.remove("tick");
+      void el.offsetWidth;
+      el.classList.add("tick");
+    }
+  }
+  /* the countdown is alive: it recomputes every minute, so it changes in front of him */
+  var barTimer = null;
+  function startBarTick() {
+    if (barTimer) return;
+    barTimer = setInterval(function () {
+      if (document.hidden) return;
+      paintBarCount();
+    }, 60000);
+  }
+
+  function cleanSectionTitle(t) {
+    return String(t || "").replace(/^\s*\d+\s*[-.\u2013]\s*/, "").replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, " ").replace(/\s+/g, " ").trim();
+  }
+  function sheetNumber(name) {
+    var base = String(name || "");
+    var m = base.match(/\bSheet\s*\(?(\d{1,2})\)?/i) ||
+      base.match(/\bLesson\s*(\d{1,2})\b/i) ||
+      base.match(/^[^-]{2,40}?\s-\s(\d{1,2})\s-/) ||
+      base.match(/^\s*(\d{1,2})\s*[-.]/);
+    if (!m) return "";
+    var n = parseInt(m[1], 10);
+    return n < 10 ? "0" + n : String(n);
+  }
+  function viewWorkspace(s) {
+    var seen = Object.create(null);
+    function uniq(list) {
+      return list.filter(function (it) { if (seen[it.f.id]) return false; seen[it.f.id] = 1; return true; });
+    }
+    var blocks = [];
+    s.sections.forEach(function (sec) {
+      var items = [];
+      sec.groups.forEach(function (g) { g.files.forEach(function (f) { items.push({ f: f, g: g, sec: sec }); }); });
+      blocks.push({ title: cleanSectionTitle(sec.title) || "Files", items: uniq(items) });
+    });
+    (s.extras || []).forEach(function (x) {
+      var items = [];
+      (x.groups || []).forEach(function (g) { g.files.forEach(function (f) { items.push({ f: f, g: g, sec: { title: x.name } }); }); });
+      blocks.push({ title: cleanSectionTitle(x.name) || "Recordings", items: uniq(items) });
+    });
+    if (s.files_at_root && s.files_at_root.length) {
+      blocks.push({ title: "Files in this folder", items: uniq(s.files_at_root.map(function (f) { return { f: f, g: { name: "" }, sec: { title: "Files in this folder" } }; })) });
+    }
+    blocks = blocks.filter(function (b) { return b.items.length; });
+    var total = courseTotal(s);
+    var ex = finExamOf(s.id);
+    var quick = null;
+    for (var i = 0; i < blocks.length && !quick; i++) {
+      for (var j = 0; j < blocks[i].items.length; j++) if (/quick revision/i.test(blocks[i].items[j].f.name)) { quick = blocks[i].items[j].f; break; }
+    }
+    var allItems = [];
+    blocks.forEach(function (b) { allItems = allItems.concat(b.items); });
+    var HERO = [/mind map/i, /course map/i, /quick revision/i, /foundations/i];
+    var hero = null;
+    HERO.forEach(function (re) {
+      if (hero) return;
+      for (var hi = 0; hi < allItems.length; hi++) if (re.test(allItems[hi].f.name) && allItems[hi].f.thumb) { hero = allItems[hi].f; return; }
+    });
+    if (!hero) { for (var hj = 0; hj < allItems.length; hj++) if (allItems[hj].f.thumb) { hero = allItems[hj].f; break; } }
+    var html = '<nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a><span class="sep">\u203a</span>' +
+      '<a href="#/courses">Courses</a><span class="sep">\u203a</span><span class="here">' + esc(s.name) + "</span></nav>";
+    html += '<section class="course-hero">' +
+      '<div class="ch-text"><h1 class="course-band-h">' + esc(s.name) + "</h1>" +
+      '<p class="course-band-meta">' + (ex ? esc(ex.day_label) + " \u00b7 " + esc(ex.time_label) + " \u00b7 " : "") + total + " files</p>" +
+      (quick ? '<a class="btn primary course-band-act" href="#/f/' + esc(quick.id) + '">Quick Revision</a>' : "") +
+      "</div>" +
+      (hero ? '<div class="ch-paper"><img src="./' + esc(hero.thumb) + BUILDQ + '" alt="" decoding="async"></div>' : "") +
+      "</section>";
+    html += '<p class="course-band-link"><a href="#/finals/papers">Papers and answers \u203a</a></p>';
+    html += searchBox("q-sub", "Search in " + s.name, active.q);
+    html += '<div id="subject-search-res"></div><div id="subject-rest">';
+    blocks.forEach(function (b) {
+      var first = null;
+      for (var fi = 0; fi < b.items.length && !first; fi++) if (b.items[fi].f.thumb) first = b.items[fi].f;
+      html += '<section class="wsec">';
+      html += '<header class="wsec-head"><div class="wsec-label">' +
+        '<span class="wsec-kicker">' + esc(b.title) + "</span>" +
+        '<span class="wsec-n">' + b.items.length + (b.items.length === 1 ? " file" : " files") + "</span></div></header>";
+      html += '<div class="res-grid">' + b.items.map(resRow).join("") + "</div>";
+      if (first) {
+        var fnum = sheetNumber(first.name);
+        html += '<figure class="sec-prev"><img src="./' + esc(first.thumb) + BUILDQ + '" alt="" loading="lazy" decoding="async">' +
+          '<figcaption class="sec-prev-cap">' + esc(shownName(first) + (fnum ? " \u00b7 Sheet " + fnum : "")) + "</figcaption></figure>";
+      }
+      html += "</section>";
+    });
+    html += "</div>";
+    html += foot();
+    app.innerHTML = html;
+    wireSectionPreview();
+    countUpAll();
+    wireSearch("q-sub", "subject", s);
+  }
+
+  /* numbers arrive rather than appear: one short count, once, on the home screen */
+  function countUpAll() {
+    if (!app || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    var els = app.querySelectorAll(".row-count");
+    Array.prototype.forEach.call(els, function (el) {
+      var target = parseInt(el.textContent.replace(/[^0-9]/g, ""), 10);
+      if (!target || target < 12) return;
+      var t0 = 0;
+      function step(ts) {
+        if (!t0) t0 = ts;
+        var k = Math.min(1, (ts - t0) / 420);
+        el.textContent = String(Math.round(target * (0.6 + 0.4 * k)));
+        if (k < 1) requestAnimationFrame(step);
+        else el.textContent = String(target);
+      }
+      el.textContent = "0";
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* the desk: the sheet beside the list shows whatever row you are on */
+  function wireSectionPreview() {
+    var secs = app.querySelectorAll(".wsec");
+    Array.prototype.forEach.call(secs, function (sec) {
+      var fig = sec.querySelector(".sec-prev");
+      if (!fig) return;
+      var img = fig.querySelector("img");
+      var cap = fig.querySelector(".sec-prev-cap");
+      if (!img) return;
+      var homeSrc = img.getAttribute("src");
+      var homeCap = cap ? cap.textContent : "";
+      function show(row) {
+        var src = row ? row.getAttribute("data-thumb") : "";
+        var next = src ? "./" + src + BUILDQ : homeSrc;
+        if (img.getAttribute("src") !== next) {
+          img.style.opacity = "0";
+          setTimeout(function () { img.setAttribute("src", next); img.style.opacity = "1"; }, 90);
+        }
+        if (cap) cap.textContent = (row && row.getAttribute("data-cap")) || homeCap;
+        fig.classList.toggle("is-live", !!row);
+      }
+      function rowOf(t) { return t && t.closest ? t.closest(".res-row") : null; }
+      sec.addEventListener("pointerover", function (e) { var r = rowOf(e.target); if (r && sec.contains(r)) show(r); });
+      sec.addEventListener("pointerout", function (e) { if (!e.relatedTarget || !sec.contains(e.relatedTarget)) show(null); });
+      sec.addEventListener("focusin", function (e) { var r = rowOf(e.target); if (r) show(r); });
+      sec.addEventListener("focusout", function () { show(null); });
+    });
+  }
+
+
+  /* ---------- Quizzes: his own question bank, played in the site ---------- */
+  var QUIZ = { bank: null, sub: null, n: 10, list: [], i: 0, score: 0, misses: [], timer: null, left: 0, locked: false, done: false };
+
+  function quizBank() {
+    if (QUIZ.bank) return Promise.resolve(QUIZ.bank);
+    return fetch("./games/questions.json", { cache: "force-cache" })
+      .then(function (r) { if (!r.ok) throw new Error("no bank"); return r.json(); })
+      .then(function (j) { QUIZ.bank = j; return j; });
+  }
+  function quizOf(j, sub) {
+    return (j.questions || []).filter(function (q) { return q.s === sub; });
+  }
+  function quizShuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var k = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[k]; a[k] = t; }
+    return a;
+  }
+  function quizPick(sub, n) {
+    var pool = quizOf(QUIZ.bank, sub).slice();
+    /* difficulty rises: easiest first, then the harder ones */
+    pool.sort(function (a, b) { return (a.d || 1) - (b.d || 1); });
+    var easy = pool.filter(function (q) { return (q.d || 1) === 1; });
+    var mid = pool.filter(function (q) { return (q.d || 1) === 2; });
+    var hard = pool.filter(function (q) { return (q.d || 1) >= 3; });
+    var out = quizShuffle(easy).concat(quizShuffle(mid)).concat(quizShuffle(hard)).slice(0, n);
+    return out;
+  }
+  function quizCounts(j) {
+    var c = {};
+    (j.subjects || []).forEach(function (s) { c[s.id] = quizOf(j, s.id).length; });
+    return c;
+  }
+  function viewQuizzes() {
+    var html = '<p class="eyebrow">Quizzes</p>';
+    if (!QUIZ.bank) {
+      html += '<h1 class="page-h">Quizzes</h1><p class="page-sub">Opening his question bank…</p>' + foot();
+      app.innerHTML = html;
+      quizBank().then(function () { viewQuizzes(); }).catch(function () {
+        app.innerHTML = '<p class="eyebrow">Quizzes</p><h1 class="page-h">Quizzes</h1>' +
+          '<p class="page-sub">The question bank could not be opened. Nothing else on the site is affected.</p>' + foot();
+      });
+      return;
+    }
+    var counts = quizCounts(QUIZ.bank);
+
+    if (QUIZ.sub && !QUIZ.list.length && !QUIZ.done) {
+      /* how many questions */
+      var total = counts[QUIZ.sub] || 0;
+      html += '<h1 class="page-h">' + esc(SUBJ[QUIZ.sub] ? SUBJ[QUIZ.sub].name : QUIZ.sub) + "</h1>" +
+        '<p class="page-sub">' + total + ' questions in his own bank for this course. How many do you want?</p>' +
+        '<div class="quiz-counts">' +
+        [5, 10, 20, total].filter(function (n, i, a) { return n > 0 && n <= total && a.indexOf(n) === i; }).map(function (n) {
+          return '<button type="button" class="quiz-n' + (QUIZ.n === n ? " on" : "") + '" data-qn="' + n + '">' + n + "</button>";
+        }).join("") + "</div>" +
+        '<div class="quiz-acts"><button type="button" class="btn primary" data-qstart="1">Start</button>' +
+        '<button type="button" class="btn" data-qback="1">Another course</button></div>' + foot();
+      app.innerHTML = html;
+      quizWirePicker();
+      return;
+    }
+
+    if (QUIZ.list.length && !QUIZ.done) {
+      /* playing: the frame is built once, the card inside it is what changes */
+      html += '<div class="quiz-top"><span class="quiz-step" id="quiz-step"></span>' +
+        '<span class="quiz-score" id="quiz-score"></span></div>' +
+        '<div class="quiz-bar"><span id="quiz-fill" style="width:0%"></span></div>' +
+        '<div class="quiz-card" id="quiz-stage"></div>' +
+        '<p class="quiz-src" id="quiz-src"></p>' + foot();
+      app.innerHTML = html;
+      quizWirePlay();
+      quizShow();
+      return;
+    }
+
+    if (QUIZ.done) {
+      /* results */
+      var pc = Math.round((QUIZ.score / QUIZ.list.length) * 100);
+      html += '<h1 class="page-h">' + QUIZ.score + " of " + QUIZ.list.length + "</h1>" +
+        '<p class="page-sub">' + pc + "% right. " + (QUIZ.misses.length ? "The ones to look at again are below, each with the sheet it came from." : "Nothing missed.") + "</p>";
+      if (QUIZ.misses.length) {
+        html += '<div class="quiz-miss">' + QUIZ.misses.map(function (m) {
+          return '<div class="quiz-miss-row"><b>' + esc(m.q) + "</b><span>" + esc(m.answer) + "</span><i>" + esc(m.src || "") + "</i></div>";
+        }).join("") + "</div>";
+      }
+      html += '<div class="quiz-acts"><button type="button" class="btn primary" data-qagain="1">Play again</button>' +
+        '<button type="button" class="btn" data-qback="1">Another course</button></div>' + foot();
+      app.innerHTML = html;
+      quizWirePicker();
+      var ag = app.querySelector("[data-qagain]");
+      if (ag) ag.addEventListener("click", function () {
+        QUIZ.list = quizPick(QUIZ.sub, QUIZ.n);
+        QUIZ.i = 0; QUIZ.score = 0; QUIZ.misses = []; QUIZ.done = false; QUIZ.locked = false;
+        viewQuizzes();
+      });
+      return;
+    }
+
+    /* pick a course */
+    html += '<h1 class="page-h">Quizzes</h1><p class="page-sub">Pick a course. Every question comes from his own bank, with the sheet it came from under it.</p>';
+    html += '<div class="quiz-grid">' + CAT.subjects.map(function (s) {
+      var n = counts[s.id] || 0;
+      return '<button type="button" class="quiz-sub" data-qsub="' + esc(s.id) + '"' + (n ? "" : " disabled") + ">" +
+        '<span class="qs-name">' + esc(s.name) + "</span>" +
+        '<span class="qs-n">' + n + (n === 1 ? " question" : " questions") + "</span></button>";
+    }).join("") + "</div>" + foot();
+    app.innerHTML = html;
+    Array.prototype.forEach.call(app.querySelectorAll("[data-qsub]"), function (b) {
+      b.addEventListener("click", function () {
+        QUIZ.sub = b.getAttribute("data-qsub"); QUIZ.list = []; QUIZ.done = false; QUIZ.n = 10; viewQuizzes();
+      });
+    });
+  }
+  function quizWirePicker() {
+    var st = app.querySelector("[data-qstart]");
+    if (st) st.addEventListener("click", function () {
+      QUIZ.list = quizPick(QUIZ.sub, QUIZ.n);
+      if (!QUIZ.list.length) return;
+      QUIZ.i = 0; QUIZ.score = 0; QUIZ.misses = []; QUIZ.done = false; QUIZ.locked = false;
+      viewQuizzes();
+    });
+    Array.prototype.forEach.call(app.querySelectorAll("[data-qn]"), function (b) {
+      b.addEventListener("click", function () { QUIZ.n = Number(b.getAttribute("data-qn")); viewQuizzes(); });
+    });
+    Array.prototype.forEach.call(app.querySelectorAll("[data-qback]"), function (b) {
+      b.addEventListener("click", function () { QUIZ.sub = null; QUIZ.list = []; QUIZ.done = false; viewQuizzes(); });
+    });
+  }
+
+  /* one question at a time, drawn into the same frame so the page never jumps */
+  function quizShow() {
+    var q = QUIZ.list[QUIZ.i];
+    if (!q) return;
+    var step = document.getElementById("quiz-step");
+    var score = document.getElementById("quiz-score");
+    var fill = document.getElementById("quiz-fill");
+    var stage = document.getElementById("quiz-stage");
+    var src = document.getElementById("quiz-src");
+    if (step) step.textContent = "Question " + (QUIZ.i + 1) + " of " + QUIZ.list.length;
+    if (score) score.textContent = QUIZ.score + " right";
+    if (fill) fill.style.width = Math.round((QUIZ.i / QUIZ.list.length) * 100) + "%";
+    if (src) src.textContent = q.src ? "From: " + q.src : "";
+    if (!stage) return;
+    stage.innerHTML = '<p class="quiz-q" dir="auto">' + esc(q.q) + "</p>" +
+      '<div class="quiz-opts">' + q.o.map(function (o, i) {
+        return '<button type="button" class="quiz-opt" dir="auto" data-qo="' + i + '">' + esc(o) + "</button>";
+      }).join("") + "</div>" +
+      '<div class="quiz-fb" id="quiz-fb" hidden></div>';
+    Array.prototype.forEach.call(stage.querySelectorAll("[data-qo]"), function (b) {
+      b.addEventListener("click", function () { quizAnswer(Number(b.getAttribute("data-qo"))); });
+    });
+  }
+  function quizWirePlay() {
+    /* the card binds its own options in quizShow; nothing to wire here */
+  }
+  function quizAnswer(pick) {
+      var q = QUIZ.list[QUIZ.i];
+      var fb = document.getElementById("quiz-fb");
+      if (QUIZ.locked) return;
+      QUIZ.locked = true;
+      var right = pick === q.a;
+      if (right) QUIZ.score++;
+      else QUIZ.misses.push({ q: q.q, answer: q.o[q.a], src: q.src });
+      Array.prototype.forEach.call(app.querySelectorAll(".quiz-opt"), function (b, i) {
+        if (i === q.a) b.classList.add("right");
+        else if (i === pick) b.classList.add("wrong");
+        b.disabled = true;
+      });
+      if (fb) {
+        fb.hidden = false;
+        fb.className = "quiz-fb " + (right ? "good" : "bad");
+        fb.innerHTML = "<b>" + (right ? "Right." : "Not this one.") + "</b><span>" +
+          esc(right ? (q.r || "") : (q.w && q.w[pick] ? q.w[pick] : q.r || "")) + "</span>";
+      }
+      setTimeout(function () {
+        QUIZ.locked = false;
+        QUIZ.i++;
+        if (QUIZ.i >= QUIZ.list.length) { QUIZ.done = true; viewQuizzes(); return; }
+        quizShow();
+      }, right ? 900 : 2100);
+  }
+
+  function viewCourses() {
+    var html = '<p class="eyebrow">Courses</p><h1 class="page-h">Seven courses</h1>';
+    html += '<p class="page-sub">' + CAT.subjects.reduce(function (n, s) { return n + courseTotal(s); }, 0) + " files across seven courses. Every course has the same shape.</p>";
+    html += '<div class="course-grid">' + CAT.subjects.map(function (s) {
+      return '<a class="dash-row" href="#/s/' + esc(s.id) + '">' +
+        '<span class="row-main"><b>' + esc(s.name) + "</b><span>" + esc(s.full) + "</span></span>" +
+        '<span class="row-count">' + courseTotal(s) + "</span>" +
+        '<span class="row-go" aria-hidden="true">\u203a</span></a>';
+    }).join("") + "</div>";
+    html += foot();
+    app.innerHTML = html;
+  }
+
+  function viewExams() {
+    var list = examList();
+    var html = '<p class="eyebrow">Exams</p><h1 class="page-h">Exams and revision</h1>';
+    html += '<section class="dash-sec"><h2 class="dash-h">Across every course</h2>' +
+      '<a class="dash-row" href="#/finals/papers"><span class="row-main"><b>Papers</b><span>Every mock and past paper, all seven courses</span></span><span class="row-go" aria-hidden="true">\u203a</span></a>' +
+      '<a class="dash-row" href="#/finals/solutions"><span class="row-main"><b>Answers</b><span>Every worked answer and key</span></span><span class="row-go" aria-hidden="true">\u203a</span></a>' +
+      '<a class="dash-row" href="#/finals/videos"><span class="row-main"><b>Videos</b><span>Every recording that belongs to revision</span></span><span class="row-go" aria-hidden="true">\u203a</span></a>' +
+      "</section>";
+    html += '<section class="dash-sec"><h2 class="dash-h">Fall 2026 sittings</h2>' +
+      list.map(function (e) {
+        var subj = SUBJ[e.id];
+        var inner = '<span class="row-main"><b>' + esc(e.course) + "</b><span>" +
+          (e.date ? esc(e.day_label) + " \u00b7 " + esc(e.time_label) : "date not published yet") + "</span></span>";
+        return subj ? '<a class="dash-row" href="#/s/' + esc(subj.id) + '">' + inner + '<span class="row-go" aria-hidden="true">\u203a</span></a>'
+                    : '<div class="dash-row">' + inner + "</div>";
+      }).join("") + "</section>";
+    html += foot();
+    app.innerHTML = html;
+  }
+
+  function viewLibrary() {
+    var hits = recentFiles();
+    var html = '<p class="eyebrow">Library</p><h1 class="page-h">What you opened last</h1>';
+    if (!hits.length) {
+      html += '<p class="dash-empty">Nothing yet. Open any file and it appears here, newest first.</p>';
+    } else {
+      html += hits.map(function (hit) {
+        return '<a class="dash-row" href="#/f/' + esc(hit.f.id) + '">' +
+          '<span class="row-main"><b>' + esc(shownName(hit.f)) + "</b><span>" +
+          esc(hit.s.name) + (hit.sec.title ? " \u203a " + esc(hit.sec.title) : "") + "</span></span>" +
+          '<span class="row-go" aria-hidden="true">\u203a</span></a>';
+      }).join("");
+    }
+    html += foot();
+    app.innerHTML = html;
+  }
+
+  function viewHomeLegacy() {
+    var total = CAT.subjects.reduce(function (n, s) { return n + courseTotal(s); }, 0);
     var html = "";
     html += '<p class="home-line">First year \u00b7 Fall 2026 \u00b7 ' + total + " files</p>";
     html += nextExamStrip();
@@ -637,7 +1214,7 @@
       html += '<a class="subj" href="#/s/' + s.id + '">' +
         '<span class="n">' + esc(s.num) + "</span>" +
         '<span class="subject-name"><span class="nm">' + esc(s.name) + '</span><span class="cd">' + esc(s.code) + '</span></span>' +
-        '<span class="ct"><b>' + s.count + '</b> files</span>' + ICON.arrow + '</a>';
+        '<span class="ct"><b>' + courseTotal(s) + '</b> files</span>' + ICON.arrow + '</a>';
     });
     html += "</div>";
     html += "</div>";
@@ -688,7 +1265,7 @@
     html += '<h1 class="subject-title">' + esc(s.name) + ' <span class="code">' + esc(s.code) + "</span></h1>";
     html += '<p class="lede">' + esc(s.full) + "</p>";
     html += '<div class="statrow"><span><b>' + ((s.units && s.units.length) || s.sections.length) + "</b> " + (s.units && s.units.length ? "headings" : "sections") + "</span>" +
-      "<span><b>" + s.count + "</b> files</span>" +
+      "<span><b>" + courseTotal(s) + "</b> files</span>" +
       (s.updated ? "<span>Updated <b>" + esc(prettyDate(s.updated)) + "</b></span>" : "") + "</div>";
     html += canvasBand(s);
     if (s.id === "eng") {
@@ -765,7 +1342,7 @@
       href: "https://drive.google.com/drive/folders/1YL_m9I9gpU-3-0aFCmyh3Gt_ygvudmd1",
       label: "Explained solutions: the answers, worked through",
       note: "The papers here are the attempt. The solutions sit one click away because they are the correction after it.",
-      go: "Open the solutions folder in Drive \u2192"
+      go: "See the explained solutions \u2192"
     }
   };
   function viewSection(s, sec) {
@@ -849,6 +1426,19 @@
 
   function rememberLast(id) {
     try { localStorage.setItem("acu.last", JSON.stringify({ id: id, ts: Date.now() })); } catch (e) {}
+    try {
+      var list = JSON.parse(localStorage.getItem("acu.recent") || "[]");
+      if (!(list instanceof Array)) list = [];
+      list = list.filter(function (x) { return x !== id; });
+      list.unshift(id);
+      localStorage.setItem("acu.recent", JSON.stringify(list.slice(0, 8)));
+    } catch (e2) {}
+  }
+  function recentFiles() {
+    var ids = [];
+    try { ids = JSON.parse(localStorage.getItem("acu.recent") || "[]"); } catch (e) { ids = []; }
+    if (!(ids instanceof Array)) return [];
+    return ids.map(fileById).filter(Boolean);
   }
   function lastOpened() {
     var raw = null;
@@ -910,21 +1500,16 @@
 
     var readHref = "#/r/" + encodeURIComponent(f.id);
     html += '<div class="actions">' +
-      (isVideo
-        ? '<a class="btn primary" href="' + esc(f.web) + '" target="_blank" rel="noopener">' + (f.local ? "Open the file" : "Open in Drive") + '</a>'
-        : '<a class="btn primary" href="' + esc(readHref) + '">Read full screen</a>') +
-      '<a class="btn" href="' + esc(f.download) + '" target="_blank" rel="noopener" download>Download</a>' +
-      (isVideo ? "" : '<a class="btn" href="' + esc(f.web) + '" target="_blank" rel="noopener">Open in Drive</a>') + '</div>';
+      (isVideo ? "" : '<a class="btn primary" href="' + esc(readHref) + '">Read full screen</a>') +
+      '<a class="btn' + (isVideo ? " primary" : "") + '" href="' + esc(f.download) + '" target="_blank" rel="noopener" download>Download</a>' +
+      (isVideo || f.pages ? "" : '<a class="btn" href="' + esc(readHref) + '">Open here</a>') + '</div>';
     var shot;
     if (f.video) {
       shot = '<div class="player"><video controls playsinline preload="none"' +
         (f.thumb ? ' poster="./' + esc(f.thumb) + BUILDQ + '"' : '') + '>' +
         '<source src="' + esc(mediaSrc(f.video)) + '" type="video/mp4">Your browser cannot play this video.</video></div>';
     } else if (f.kind === "video") {
-      shot = '<a class="filmlink" href="https://drive.google.com/file/d/' + esc(f.id) + '/view" target="_blank" rel="noopener">' +
-        '<span class="fl-play" aria-hidden="true">\u25b6</span>' +
-        '<span class="fl-t">Open the video</span>' +
-        '<span class="fl-d">It plays in Drive, on its own page, when you press it.</span></a>';
+      shot = '<div class="embed16"><iframe src="https://drive.google.com/file/d/' + esc(f.id) + '/preview" loading="lazy" allow="autoplay; fullscreen" allowfullscreen title="' + esc(shownName(f)) + '"></iframe></div>';
     } else if (f.pages) {
       shot = '<a class="pv-entry" href="' + esc(readHref) + '" aria-label="Read ' + esc(f.name) + ' full screen">' +
         '<img class="pv-cover" src="./pages/' + encodeURIComponent(f.id) + '/page-001.jpg' + BUILDQ + '" alt="" loading="lazy">' +
@@ -943,18 +1528,19 @@
     }
     html += '<div class="frame">' +
       '<div class="pv-head"><span class="live" aria-hidden="true"></span>' +
-      '<span class="lbl">Preview</span><span class="nm">' + shownHtml(f) + "</span></div>" +
+      '<span class="lbl">' + (isVideo ? "Video" : "Preview") + '</span><span class="nm">' + shownHtml(f) + "</span>" +
+      '<img class="pv-mh" src="./assets/mh-mark-ink.svg" alt="" aria-hidden="true"></div>' +
       shot +
       '<div class="pv-cap">' +
       (f.video
         ? "Played from this site \u00b7 " + (Math.round((f.size || 0) / 1048576 * 10) / 10) + " MB"
         : f.kind === "video"
-        ? "Played from Drive \u00b7 this recording is not copied onto the site"
+        ? "Plays here, inside the page \u00b7 the recording itself stays in the Drive"
         : f.pages
         ? f.pages + (f.pages === 1 ? " page" : " pages") + " \u00b7 served from this site \u00b7 tap to read full screen"
         : f.thumb
           ? (f.kind === "video" ? "Opening frame" : "First page") + " \u00b7 served from this site"
-          : "This file is not stored on this site \u00b7 opens in Drive") +
+          : "Opens here, inside the site") +
       "</div></div>";
     html += foot();
     app.innerHTML = html;
@@ -1329,9 +1915,7 @@
       html += '<div class="fin-video">' + (it.video
         ? '<video controls playsinline preload="none" poster="./thumbs/' + esc(it.id) + '.jpg' + BUILDQ + '"' +
           '><source src="' + esc(mediaSrc(it.video)) + '" type="video/mp4">Your browser cannot play this video.</video>'
-        : '<a class="filmlink" href="https://drive.google.com/file/d/' + esc(it.id) + '/view" target="_blank" rel="noopener">' +
-          '<span class="fl-play" aria-hidden="true">\u25b6</span><span class="fl-t">Open the video</span>' +
-          '<span class="fl-d">It plays in Drive when you press it.</span></a>') +
+        : '<div class="embed16"><iframe src="https://drive.google.com/file/d/' + esc(it.id) + '/preview" loading="lazy" allow="autoplay; fullscreen" allowfullscreen title="' + esc(shownName(it)) + '"></iframe></div>') +
         (it.video ? '<span class="fin-cap">Plays on this site when you press play</span>' : "") + "</div>";
     }
     return html + "</li>";
@@ -1963,6 +2547,7 @@
   }
   function foot() {
     return '<footer class="foot"><div class="foot-block">' +
+      '<img class="foot-mh" src="./assets/mh-mark-ink.svg" alt="MH">' +
       '<span class="foot-rule" aria-hidden="true"></span>' +
       '<p class="foot-line">' + esc(footLine()) + '</p>' +
       '<p class="foot-extra"><a href="#/more">Extra <span class="fx-sub">GPA \u00b7 Games</span></a></p></div></footer>' + sheetStamp();
@@ -2113,7 +2698,7 @@
     CHEM_AC.rows.forEach(function (r) { var it = chemFind(r.prefix); if (it) html += chemRow(it, r.note + " \u00b7 " + shownName(it.f)); });
     var sol = chemFind(CHEM_AC.pages.file);
     if (sol) {
-      html += '<a class="c-row c-row-deep" href="https://drive.google.com/file/d/' + esc(sol.f.id) + '/view#page=' + CHEM_AC.pages.page + '" target="_blank" rel="noopener">' +
+      html += '<a class="c-row c-row-deep" href="#/r/' + esc(sol.f.id) + '">' +
         '<span class="c-main"><span class="c-title">Solutions \u00b7 ' + esc(CHEM_AC.pages.span) + "</span>" +
         '<span class="c-meta">' + esc(shownName(sol.f)) + " \u00b7 opens on the page, not at the start</span></span>" +
         '<span class="c-badge">PDF</span></a>';
@@ -2169,6 +2754,7 @@
     var html = '<div class="reader" role="dialog" aria-modal="true" aria-label="' + esc(title) + '">' +
       '<div class="rhead"><button type="button" class="rclose" data-rclose aria-label="Close the reader">&#10005;</button>' +
       '<span class="rtitle">' + esc(title) + '</span>' +
+      '<img class="reader-mh" src="./assets/mh-mark-ink.svg" alt="MH" aria-hidden="true">' +
       '<a class="rdl" href="' + esc(f.download) + '" target="_blank" rel="noopener" download aria-label="Download">&#8595;</a></div>' +
       '<div class="rbody" id="rbody">' + body + '</div>' + bar + '</div>';
     app.innerHTML = html;
@@ -2189,7 +2775,12 @@
       function jump(n) {
         at = Math.max(1, Math.min(total, n));
         var el = document.getElementById("rp" + at);
-        if (el) rb.scrollTo({ top: topOf(el), behavior: "smooth" });
+        if (el) {
+          rb.scrollTo({ top: topOf(el), behavior: "smooth" });
+          el.classList.remove("turned");
+          void el.offsetWidth;
+          el.classList.add("turned");
+        }
         if (cur) cur.textContent = at;
       }
       app.querySelectorAll("[data-rp]").forEach(function (b) {
@@ -2336,8 +2927,16 @@
         : parts[0] === "x" && SUBJ[parts[1]] ? "section" : "empty";
       document.documentElement.setAttribute("data-page", pageName);
     }
-    setTab(parts[0] === 'timetable' ? 'timetable' : parts[0] === 'gpa' ? 'gpa' : parts[0] === 'finals' ? 'finals' : parts[0] === 'games' ? 'games' : 'home');
+    setTab(!parts.length ? 'home'
+      : (parts[0] === 's' || parts[0] === 'courses' || parts[0] === 'x' || parts[0] === 'chem' || parts[0] === 'english' || parts[0] === 'videos' || parts[0] === 'f' || parts[0] === 'r') ? 'courses'
+      : parts[0] === 'quizzes' ? 'quizzes'
+      : (parts[0] === 'exams' || parts[0] === 'finals' || parts[0] === 'timetable' || parts[0] === 'gpa') ? 'exams'
+      : parts[0] === 'library' ? 'library' : 'home');
     if (!parts.length) viewHome();
+    else if (parts[0] === 'courses' && parts.length === 1) viewCourses();
+    else if (parts[0] === 'quizzes' && parts.length === 1) viewQuizzes();
+    else if (parts[0] === 'exams' && parts.length === 1) viewExams();
+    else if (parts[0] === 'library' && parts.length === 1) viewLibrary();
     else if (parts[0] === 'timetable' && parts.length === 1) viewTimetable();
     else if (parts[0] === 'gpa' && parts.length === 1) viewGpa();
     else if (parts[0] === 'games' && parts.length === 1) viewGames();
@@ -2353,13 +2952,16 @@
       var sub = SUBJ[parts[1]];
       var sec = sub.sections.find(function(x) { return x.id === parts[2]; }) ||
         (SHELF_SUBJECTS[sub.id] ? shelvesFor(sub).find(function(x) { return x.id === parts[2]; }) : null);
-      if (parts.length === 2) viewSubject(sub);
+      if (parts.length === 2) viewWorkspace(sub);
       else if (parts.length === 3 && sec) viewSection(sub, sec);
       else viewNotFound();
     } else if (parts[0] === 'x' && SUBJ[parts[1]] && SUBJ[parts[1]].extras[+parts[2]] && parts.length === 3) {
       viewExtra(SUBJ[parts[1]], SUBJ[parts[1]].extras[+parts[2]], +parts[2]);
     } else viewNotFound();
     syncHowto(state);
+    wireReveal();
+    paintBarCount();
+    startBarTick();
     saveResume(state);
     var y = routeState(state.key).y;
     window.scrollTo(0, y);
@@ -2384,20 +2986,35 @@
   }
 
   function setTab(name) {
-    var tabs = document.querySelectorAll(".tabs a");
-    var bar = document.querySelector(".tabs");
+    var tabs = document.querySelectorAll("[data-tab]");
     for (var i = 0; i < tabs.length; i++) {
-      var on = tabs[i].getAttribute("data-tab") === name;
-      tabs[i].setAttribute("aria-current", on ? "true" : "false");
-      if (on && bar) {
-        if (bar.scrollWidth <= bar.clientWidth + 1) { bar.scrollLeft = 0; }
-        else {
-          var target = tabs[i].offsetLeft - (bar.clientWidth - tabs[i].offsetWidth) / 2;
-          bar.scrollLeft = Math.max(0, target);
-        }
-      }
+      tabs[i].setAttribute("aria-current", tabs[i].getAttribute("data-tab") === name ? "true" : "false");
     }
   }
+  /* the theme is a real setting, kept on the device; dark is the default */
+  (function () {
+    var KEY = "acu.theme";
+    function apply(t) {
+      document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+    }
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    apply(saved || "dark");
+    var btn = document.getElementById("theme-toggle");
+    if (btn) btn.addEventListener("click", function () {
+      var next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+      apply(next);
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+    });
+    var searchBtn = document.getElementById("bar-search");
+    if (searchBtn) searchBtn.addEventListener("click", function () {
+      if (location.hash !== "#/" && location.hash !== "") location.hash = "#/";
+      setTimeout(function () {
+        var box = document.getElementById("q-home");
+        if (box) { box.focus(); box.scrollIntoView({ block: "center", behavior: "smooth" }); }
+      }, 260);
+    });
+  })();
 
   app.addEventListener('click', function(e) {
     var chip = e.target.closest('[data-fin]');
