@@ -1968,7 +1968,7 @@
   function chemSubject() { return SUBJ.chem; }
   function chemFiles() {
     var s = chemSubject(), out = [];
-    s.sections.forEach(function (sec) { sec.groups.forEach(function (g) { g.files.forEach(function (f) { out.push({ f: f, s: s, sec: sec }); }); }); });
+    s.sections.forEach(function (sec) { sec.groups.forEach(function (g) { g.files.forEach(function (f) { out.push({ f: f, s: s, sec: sec, g: g }); }); }); });
     return out;
   }
   function chemFind(prefix) {
