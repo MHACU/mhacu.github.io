@@ -2533,6 +2533,9 @@
   }
 
   /* One fixed line per page, picked from the path so it never changes between visits. */
+  /* Not rendered: every line in this list was written by the agent, not by him,
+     so it is out of the build until he approves specific lines. Kept here so
+     nothing is lost. */
   var FOOT_LINES = [
     "You don't have to understand it all tonight. There's always a next page.",
     "Confusion is what learning feels like from the inside.",
@@ -2561,7 +2564,6 @@
     return '<footer class="foot"><div class="foot-block">' +
       '<img class="foot-mh" src="./assets/mh-mark-ink.svg" alt="MH">' +
       '<span class="foot-rule" aria-hidden="true"></span>' +
-      '<p class="foot-line">' + esc(footLine()) + '</p>' +
       '<p class="foot-extra"><a href="#/more">Extra <span class="fx-sub">GPA \u00b7 Games</span></a></p></div></footer>' + sheetStamp();
   }
 
