@@ -864,6 +864,7 @@
      then solutions, then the recording. The key on each file says which
      lecture it belongs to; the rank below decides the order inside it. */
   function lectureRank(f) {
+    if (typeof f.lrank === "number") return f.lrank;
     var n = f.name || "";
     if (f.kind === "video") return 4;
     if (/\b(solution|answers?|solved|model answer|worked)\b/i.test(n)) return 3;
@@ -877,15 +878,14 @@
     (s.lectures || []).forEach(function (l) { titles[l.k] = l.title; });
     var buckets = Object.create(null);
     order.forEach(function (k) { buckets[k] = []; });
-    s.sections.forEach(function (sec) {
-      sec.groups.forEach(function (g) {
-        g.files.forEach(function (f) {
-          var k = f.lec === undefined ? "course" : f.lec;
-          if (!buckets[k]) { buckets[k] = []; titles[k] = titles[k] || "More files"; order.push(k); }
-          buckets[k].push({ f: f, g: g, sec: sec });
-        });
-      });
-    });
+    function put(f, g, sec) {
+      var k = f.lec === undefined ? "course" : f.lec;
+      if (!buckets[k]) { buckets[k] = []; titles[k] = titles[k] || "More files"; order.push(k); }
+      buckets[k].push({ f: f, g: g, sec: sec });
+    }
+    s.sections.forEach(function (sec) { sec.groups.forEach(function (g) { g.files.forEach(function (f) { put(f, g, sec); }); }); });
+    (s.extras || []).forEach(function (x) { (x.groups || []).forEach(function (g) { g.files.forEach(function (f) { put(f, g, { title: x.name }); }); }); });
+    (s.files_at_root || []).forEach(function (f) { put(f, { name: "" }, { title: "Course files" }); });
     return order.map(function (k) {
       var items = buckets[k].slice().sort(function (a, b) {
         var ra = lectureRank(a.f), rb = lectureRank(b.f);
