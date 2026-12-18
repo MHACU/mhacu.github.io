@@ -770,12 +770,13 @@
     var f = it.f;
     var isVid = !!(f.video || (f.kind === "video" && !/\.pdf$/i.test(f.name)));
     var num = sheetNumber(f.name);
-    var meta = [num ? "Sheet " + num : (isVid ? "Video" : ""), fmtSize(f.size)].filter(Boolean).join(" \u00b7 ");
+    var meta = fmtSize(f.size);
     var thumb = f.thumb
       ? '<span class="res-thumb"><img class="res-th" src="./' + esc(f.thumb) + BUILDQ + '" alt="" loading="lazy" decoding="async"></span>'
       : "";
     var pv = f.thumb ? ' data-thumb="' + esc(f.thumb) + '" data-cap="' + esc(shownName(f) + (num ? " \u00b7 Sheet " + num : "")) + '"' : "";
-    return '<a class="res-row" href="#/f/' + esc(f.id) + '"' + pv + ">" + thumb +
+    var tab = num ? "Sheet " + num : isVid ? "Video" : "";
+    return '<a class="res-row" href="#/f/' + esc(f.id) + '"' + pv + ">" + thumb + (tab ? '<span class="res-tab" aria-hidden="true">' + esc(tab) + "</span>" : "") +
       '<span class="res-main"><b>' + esc(shownName(f)) + "</b><span>" + esc(meta) + "</span></span>" +
       '<span class="res-go" aria-hidden="true">\u203a</span></a>';
   }
@@ -812,8 +813,13 @@
   }
   function sheetNumber(name) {
     var base = String(name || "");
-    var m = base.match(/\bSheet\s*\(?(\d+)\)?/i) || base.match(/^\s*\d+\s*-\s*[^-]*-\s*(\d+)\s*-/) || base.match(/^\s*(\d+)\s*-/);
-    return m ? m[1] : "";
+    var m = base.match(/\bSheet\s*\(?(\d{1,2})\)?/i) ||
+      base.match(/\bLesson\s*(\d{1,2})\b/i) ||
+      base.match(/^[^-]{2,40}?\s-\s(\d{1,2})\s-/) ||
+      base.match(/^\s*(\d{1,2})\s*[-.]/);
+    if (!m) return "";
+    var n = parseInt(m[1], 10);
+    return n < 10 ? "0" + n : String(n);
   }
   function viewWorkspace(s) {
     var seen = Object.create(null);
