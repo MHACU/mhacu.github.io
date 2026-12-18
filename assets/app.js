@@ -625,6 +625,8 @@
     var out = [];
     function rowsOf(kinds) { return s.items.filter(function (i) { return kinds.indexOf(i.kind) >= 0; }).map(finRowLink); }
     if (kind === "papers") {
+      var mods = FIN_MODELS[s.id] || [];
+      if (mods.length) out.push(finGroup("Model papers", ['<ul class="fin-list">' + mods.map(finModelRow).join("") + "</ul>"], mods.length));
       out.push(finGroup("Mock exams", rowsOf(["models", "papers"]), rowsOf(["models", "papers"]).length));
       out.push(finGroup("Practice and revision sheets", rowsOf(["practice"]), rowsOf(["practice"]).length));
     } else if (kind === "solutions") {
@@ -2104,11 +2106,13 @@
       { name: "Math \u00b7 Mock final", paper: "1NDU7-2saP_fyQOE3vvFf2ypJLAmaInGQ", cat: true, pending: "Its worked solutions are being built." }
     ],
     eng: [
-      { name: "English \u00b7 Model 1", paper: "1pFqyY3r6nDdUbwau0WoVLjqyXiw3WTAz", sheet: "1F6AHyApNRD_b9itXpFsqQPqhqiz_Y4OR", key: "1k0GUc6uKZ7G4PyvfsJniRBufTtpaS12R", sol: "12aHzSKNAVVmK3MPv4poiHCHr4YoXyzTe" },
-      { name: "English \u00b7 Model 2", paper: "1I2oAAHTFttNE6Xgla6kqjRwOl623HsEM", sheet: "145EDR_dBGhPhoz4kN8pLuRtnDMKviwIu", key: "1OWl-4iw1fMOJDOPVwUwurDQNJgdLWZKy", sol: "12aHzSKNAVVmK3MPv4poiHCHr4YoXyzTe" },
-      { name: "English \u00b7 Model 3", paper: "1cSpALzTaKGy_OZrINZofO9C7RAd6TSgB", sheet: "1iarEpNEkb1voCWaHxusDdz6n5V4Tlu-y", key: "1Eh56V8vEHUIc7MyXIU4Bfb54U7DFGwvZ", sol: "12aHzSKNAVVmK3MPv4poiHCHr4YoXyzTe" }
+      { name: "English \u00b7 Model 1", paper: "1SGwh9j4ib3LClW_ldj-zdDj5kpBLMqfV", cat: true, key: "1k0GUc6uKZ7G4PyvfsJniRBufTtpaS12R", sol: "1wOpc-0YD0O0wIjXrRxZKidOiEC7hmf3W" },
+      { name: "English \u00b7 Model 2", paper: "17TmTyz-VGtUWdu2R1erI1wRd6aJp4ORJ", cat: true, key: "1OWl-4iw1fMOJDOPVwUwurDQNJgdLWZKy", sol: "1nx7NBuFAlhwJtZiQb-sCyxnaJ7H4q-1a" },
+      { name: "English \u00b7 Model 3", paper: "1ym2Gv4rhM1IRxNXz_ItniaUFNCmoNyV6", cat: true, key: "1Eh56V8vEHUIc7MyXIU4Bfb54U7DFGwvZ", sol: "1Cdp1sQIO8NDtWP8-jqU20ptwX3_dix0P" }
     ]
   };
+  function finDocHref(id) { return fileById(id) ? "#/f/" + encodeURIComponent(id) : dv(id); }
+  function finDocTgt(id) { return fileById(id) ? "" : ' target="_blank" rel="noopener"'; }
   function finModelRow(m) {
     var h = '<li class="fin-pair"><div class="fin-row"><span class="fin-t">' + esc(m.name) + "</span>" +
       '<span class="fin-badge b-models">Model</span></div>';
@@ -2123,11 +2127,11 @@
     }
     if (m.key) {
       h += '<div class="fin-sol"><span class="soltag">Solution \u00b7 \u0627\u0644\u062d\u0644</span>' +
-        '<a href="' + esc(dv(m.key)) + '" target="_blank" rel="noopener">Answer key</a></div>';
+        '<a href="' + esc(finDocHref(m.key)) + '"' + finDocTgt(m.key) + '>Answer key</a></div>';
     }
     if (m.sol) {
       h += '<div class="fin-sol deep"><span class="fin-deep">Deeper route</span>' +
-        '<a href="' + esc(dv(m.sol)) + '" target="_blank" rel="noopener">Full worked solutions</a></div>';
+        '<a href="' + esc(finDocHref(m.sol)) + '"' + finDocTgt(m.sol) + '>Full worked solutions</a></div>';
     }
     return h + "</li>";
   }

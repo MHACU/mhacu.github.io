@@ -107,6 +107,23 @@ def sheet(path, title, subtitle, blocks, footer):
                 ("VALIGN", (0, 0), (-1, -1), "TOP"),
             ]))
             story.append(t)
+        elif kind == "qopt":
+            stem, opts = text
+            rows = [[Paragraph(stem, QUES), ""],
+                    [Paragraph(opts[0], FORM), Paragraph(opts[1], FORM)],
+                    [Paragraph(opts[2], FORM), Paragraph(opts[3], FORM)]]
+            t = Table(rows, colWidths=[doc.width * 0.5, doc.width * 0.5])
+            t.setStyle(TableStyle([
+                ("SPAN", (0, 0), (1, 0)),
+                ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                ("RIGHTPADDING", (0, 0), (0, -1), 10),
+                ("TOPPADDING", (0, 0), (-1, -1), 1),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 1),
+                ("BOTTOMPADDING", (0, 0), (-1, 0), 2),
+                ("TOPPADDING", (0, 1), (-1, 1), 2),
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+            ]))
+            story.append(KeepTogether(t))
         elif kind == "sp":
             story.append(Spacer(1, float(text) * mm))
         elif kind == "pair":
