@@ -578,8 +578,12 @@
 
   /* ---------- subject ---------- */
   function viewSubject(s) {
+    var chemBanner = s.id === "chem"
+      ? '<a class="c-banner" href="#/chem"><b>Chemistry, in the order you study it</b><span>The explanation in teaching order, then the problems with their solutions, air conditioning first.</span></a>'
+      : "";
     var html = crumbs([{ label: "Home", href: "#/" }, { label: s.name }]) + backLink("#/", "subjects");
     html += '<p class="eyebrow"><span class="dot"></span>Subject ' + esc(s.num) + "</p>";
+    html += chemBanner;
     html += '<h1 class="subject-title">' + esc(s.name) + ' <span class="code">' + esc(s.code) + "</span></h1>";
     html += '<p class="lede">' + esc(s.full) + "</p>";
     html += '<div class="statrow"><span><b>' + ((s.units && s.units.length) || s.sections.length) + "</b> " + (s.units && s.units.length ? "headings" : "sections") + "</span>" +
@@ -1922,6 +1926,114 @@
     app.innerHTML = html;
   }
 
+  /* ================= Chemistry study page ================= */
+  /* Every row is found in the catalogue by name, so nothing is invented: a row
+     whose file is not in the library says so instead of linking nowhere. */
+  var CHEM_STEPS = [
+    { n: "49", title: "Unit 1 \u00b7 the lesson", film: "49 - Chemistry - Video", docs: ["Chemistry - 01 - Lubrication and Lubricants"] },
+    { n: "47", title: "Unit 1 \u00b7 the tests and the properties", film: "47 - Chemistry - Unit 1 - The tests", docs: ["Chemistry - 02 - Lubrication and lubricants - Part 02"] },
+    { n: "48", title: "Unit 1 \u00b7 what a lubricant is", film: "Chemistry - Unit 01 - What a lubricant is", docs: ["Chemistry - 01 - Lubrication and lubricants - Part 01"] },
+    { n: "45", title: "Unit 1 \u00b7 greases and practice", film: "Chemistry - Unit 01 - Greases", docs: ["Chemistry - 10 - Lubricant (slides)", "Chemistry - 09 - Lubricant 2 (slides)"] },
+    { n: "52", title: "Unit 2 \u00b7 from the kiln to the indices", film: "52 - Chemistry - Unit 2 - From the kiln", docs: ["Chemistry - 03 - Building materials mortar and cement - Part 01"] },
+    { n: "53", title: "Unit 2 \u00b7 mortar and cement", film: "53 - Chemistry - Unit 2 - Mortar", docs: ["Chemistry - 04 - Building materials mortar and cement - Part 02"] },
+    { n: "55", title: "Unit 2 \u00b7 the tests and the other cements", film: "Chemistry - Unit 02 - The tests", docs: ["Chemistry - 02 - Building Materials - Mortar and Cement"] },
+    { n: "56", title: "Unit 3 \u00b7 gases 01 \u00b7 variables and laws", film: "", docs: ["Chemistry - 02 - Ideal Gases, Gas Laws", "Chemistry - 05 - Ideal gases - Part 01"] },
+    { n: "57", title: "Unit 3 \u00b7 gases 02 \u00b7 mixtures, water vapour and air", film: "", docs: ["Chemistry - 04 - Ideal Gases, Daltons Law", "Chemistry - 05 - Humidity and Relative Humidity", "Chemistry - 06 - Ideal gases - Part 02"] },
+    { n: "58", title: "Unit 3 \u00b7 gases 03 \u00b7 Graham and real gases", film: "", docs: ["Chemistry - 07 - Ideal gases - Part 03", "Chemistry - 06 - Real Gases", "Chemistry - 09 - Real Gases - Vander"] },
+    { n: "59", title: "Unit 4 \u00b7 01 \u00b7 heat and combustion", film: "Chemistry - Unit 04 - Thermochemistry", docs: ["07 - Thermochemistry and Combustion", "Chemistry - 04 - Thermochemistry and Combustion"] },
+    { n: "60", title: "Unit 4 \u00b7 02 \u00b7 combustion heat and Hess", film: "", docs: ["10 - Thermochemistry and Combustion"] },
+    { n: "61", title: "Unit 4 \u00b7 03 \u00b7 material balance with air", film: "", docs: ["10 - Thermochemistry and Combustion"] }
+  ];
+  var CHEM_AC = {
+    film: "57",
+    pages: { file: "Chemistry (BSE008n) - Solved Sheets - typeset PDF", page: 33, span: "pages 33 to 37, problems 61 to 64" },
+    rows: [
+      { prefix: "Chemistry - 08 - Ideal gases - Part 04 - Air Conditioning", note: "The explanation: the air-conditioning lecture" },
+      { prefix: "Chemistry - 08 - Section 05 - Ideal Gases (Air conditioning)", note: "The problems themselves, unsolved" }
+    ]
+  };
+  var CHEM_PROBLEMS = [
+    { prefix: "50 - Chemistry - Video", note: "Six Unit 1 problems solved in full" },
+    { prefix: "51 - Chemistry - Video", note: "The ten-question Unit 1 test, with the reason under each option" },
+    { prefix: "54 - Chemistry - Unit 2 - The example", note: "The worked cement example" },
+    { prefix: "Chemistry (BSE008n) - Solved Sheets - typeset PDF", note: "306 solved items, typeset" },
+    { prefix: "Extra - Solved sheets and practice index", note: "The index into those solutions" }
+  ];
+  var CHEM_MISSING = [
+    "No solved-problems film exists for the Unit 2, Unit 3 or Unit 4 sheets, and none for any past paper. Unit 1 is the only unit with one.",
+    "The air-conditioning problems have no film of their own: two of the four are in the last minutes of film 57, and two exist only in the solved PDF.",
+    "No film covers Sheet 1, Sheet 2, Sheet 3, the thermochemistry sheet, the two cement quizzes or the eight past papers.",
+    "Films 56, 57, 58, 60 and 61 (gases 01 to 03, combustion heat and Hess, material balance) are not in the library yet, so those steps show their lecture notes only."
+  ];
+  function chemSubject() { return SUBJ.chem; }
+  function chemFiles() {
+    var s = chemSubject(), out = [];
+    s.sections.forEach(function (sec) { sec.groups.forEach(function (g) { g.files.forEach(function (f) { out.push({ f: f, s: s, sec: sec }); }); }); });
+    return out;
+  }
+  function chemFind(prefix) {
+    if (!prefix) return null;
+    var hit = chemFiles().filter(function (it) { return it.f.name.indexOf(prefix) === 0; });
+    if (hit.length) return hit[0];
+    hit = chemFiles().filter(function (it) { return it.f.name.indexOf(prefix) >= 0; });
+    return hit.length ? hit[0] : null;
+  }
+  function chemRow(it, label) {
+    return '<a class="c-row" href="#/f/' + encodeURIComponent(it.f.id) + '">' +
+      '<span class="c-main"><span class="c-title">' + esc(label || shownName(it.f)) + "</span>" +
+      '<span class="c-meta">' + esc(it.f.date ? prettyDate(it.f.date) : "") + "</span></span>" +
+      '<span class="c-badge">' + esc(it.f.label || (isVid(it.f) ? "MP4" : "PDF")) + "</span></a>";
+  }
+  function chemMissingRow(text) {
+    return '<div class="c-row c-row-missing"><span class="c-main"><span class="c-title">' + esc(text) + "</span></span></div>";
+  }
+  function viewChem() {
+    var s = chemSubject();
+    var html = crumbs([{ label: "Home", href: "#/" }, { label: "Chemistry" }]);
+    html += '<p class="eyebrow">BSE008n \u00b7 Chemistry</p>';
+    html += "<h1>Chemistry, in the order you study it</h1>";
+    html += '<p class="lede">The explanation first, all of it, in teaching order. Then the problems that matter, air conditioning first, each with its solution underneath. Where something is missing, the page says so.</p>';
+    html += '<nav class="c-jump"><a href="#/chem-e">Explanation</a><a href="#/chem-p">Problems</a><a href="#/chem-m">What is missing</a></nav>';
+
+    html += '<h2 class="c-h2" id="chem-e">1 \u00b7 Explanation, in teaching order</h2>';
+    CHEM_STEPS.forEach(function (st) {
+      html += '<section class="c-step"><div class="c-step-head"><span class="c-n">' + esc(st.n) + "</span><b>" + esc(st.title) + "</b></div>";
+      var film = st.film ? chemFind(st.film) : null;
+      if (film) html += chemRow(film, "Film " + st.n + " \u00b7 " + st.title);
+      else html += chemMissingRow("Film " + st.n + " is not in the library yet \u2014 the notes below cover this step.");
+      st.docs.forEach(function (p) { var it = chemFind(p); if (it) html += chemRow(it); });
+      html += "</section>";
+    });
+
+    html += '<h2 class="c-h2" id="chem-p">2 \u00b7 The problems, air conditioning first</h2>';
+    html += '<section class="c-step c-step-ac"><div class="c-step-head"><span class="c-n">AC</span><b>Air conditioning and psychrometry</b></div>';
+    html += chemMissingRow("The air-conditioning film, 57, is not in the library yet. Two of the four problems are in its last minutes; all four are in the solved PDF, pages 33 to 37.");
+    CHEM_AC.rows.forEach(function (r) { var it = chemFind(r.prefix); if (it) html += chemRow(it, r.note + " \u00b7 " + shownName(it.f)); });
+    var sol = chemFind(CHEM_AC.pages.file);
+    if (sol) {
+      html += '<a class="c-row c-row-deep" href="https://drive.google.com/file/d/' + esc(sol.f.id) + '/view#page=' + CHEM_AC.pages.page + '" target="_blank" rel="noopener">' +
+        '<span class="c-main"><span class="c-title">Solutions \u00b7 ' + esc(CHEM_AC.pages.span) + "</span>" +
+        '<span class="c-meta">' + esc(shownName(sol.f)) + " \u00b7 opens on the page, not at the start</span></span>" +
+        '<span class="c-badge">PDF</span></a>';
+    }
+    html += "</section>";
+    CHEM_PROBLEMS.forEach(function (p) {
+      var it = chemFind(p.prefix);
+      if (it) html += chemRow(it, p.note + " \u00b7 " + shownName(it.f));
+    });
+    html += '<p class="c-note">Film 46 is a shorter cut of the same ten questions as 51, and 62 is the short version of 59 to 61, so neither is listed here.</p>';
+    var blanks = chemFiles().filter(function (it) { return it.sec.id === "02" && it.g.name === "02 - Unsolved Questions" && /SHEET|Sheet|Section|Ideal gas|quiz/i.test(it.f.name); });
+    if (blanks.length) {
+      html += '<h3 class="c-h3">The blank sheets \u00b7 unsolved, to attempt</h3>';
+      blanks.forEach(function (it) { html += chemRow(it); });
+    }
+
+    html += '<h2 class="c-h2" id="chem-m">3 \u00b7 What is missing</h2><ul class="c-missing">' +
+      CHEM_MISSING.map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("") + "</ul>";
+    html += foot();
+    app.innerHTML = html;
+  }
+
   function viewNotFound() {
     app.innerHTML = crumbs([{ label: "Home", href: "#/" }, { label: "Not found" }]) +
       '<div class="empty">That page is not here. <a href="#/">Back to the hub</a>.</div>' + foot();
@@ -2051,6 +2163,7 @@
     else if (parts[0] === 'games' && parts.length === 1) viewGames();
     else if (parts[0] === 'finals' && parts.length === 1) viewFinals();
     else if (parts[0] === 'more' && parts.length === 1) viewMore();
+    else if (parts[0] === 'chem' && parts.length === 1) viewChem();
     else if (parts[0] === 'videos' && parts.length === 1) viewAllVideos();
     else if (parts[0] === 'english' && parts.length === 1) viewEnglish();
     else if (parts[0] === 'f' && parts.length === 2) viewFile(parts[1]);
