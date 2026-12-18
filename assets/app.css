@@ -1102,7 +1102,7 @@ body>.tabbar{position:fixed;z-index:21}
 .fx-open:hover{text-decoration:underline}
 
 /* the all-videos list carries the frame it plays */
-.frow{display:flex;align-items:center;gap:12px}
-.fshot{flex:0 0 auto;width:96px;height:54px;border-radius:5px;object-fit:cover;background:var(--raised);box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.frow{grid-template-columns:96px minmax(0,1fr) auto;grid-template-areas:"shot name badge" "shot path badge" "shot date badge";column-gap:12px}
+.fshot{grid-area:shot;width:96px;height:54px;align-self:center;object-fit:cover;border-radius:5px;background:var(--raised);box-shadow:0 0 0 1px rgba(255,255,255,.08)}
 :root[data-theme="light"] .fshot{box-shadow:0 0 0 1px rgba(17,24,39,.10)}
-.fmain{min-width:0;flex:1}
+@media(max-width:520px){.frow{grid-template-columns:64px minmax(0,1fr) auto}.fshot{width:64px;height:36px}}
