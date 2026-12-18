@@ -94,10 +94,10 @@
   /* ---------- data ---------- */
   function load() {
     return Promise.all([
-      fetch("./catalogue.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("Catalogue unavailable"); return r.json(); }),
-      fetch("./data/timetable.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("Timetable unavailable"); return r.json(); }),
-      fetch("./data/finals.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
-      fetch("./data/plan.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      fetch("./catalogue.json" + BUILDQ, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("Catalogue unavailable"); return r.json(); }),
+      fetch("./data/timetable.json" + BUILDQ, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("Timetable unavailable"); return r.json(); }),
+      fetch("./data/finals.json" + BUILDQ, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+      fetch("./data/plan.json" + BUILDQ, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     ]).then(function (res) {
       CAT = res[0]; TT = res[1]; FIN = res[2]; PLAN = res[3];
       /* he calls them videos, not films: no wording he can read says film */
@@ -859,17 +859,57 @@
     var n = parseInt(m[1], 10);
     return n < 10 ? "0" + n : String(n);
   }
+  /* Lecture order: a course that carries lecture keys is read lecture first,
+     then everything belonging to that lecture: the explanation, then sheets,
+     then solutions, then the recording. The key on each file says which
+     lecture it belongs to; the rank below decides the order inside it. */
+  function lectureRank(f) {
+    if (typeof f.lrank === "number") return f.lrank;
+    var n = f.name || "";
+    if (f.kind === "video") return 4;
+    if (/\b(solution|answers?|solved|model answer|worked)\b/i.test(n)) return 3;
+    if (/\b(sheet|quiz|practice|problems?|exercises?)\b/i.test(n)) return 2;
+    if (/\b(explanation|lecture|lesson|notes?|slides?|introduction|summary)\b/i.test(n)) return 1;
+    return 5;
+  }
+  function lectureBlocks(s) {
+    var order = (s.lectures || []).map(function (l) { return l.k; });
+    var titles = Object.create(null);
+    (s.lectures || []).forEach(function (l) { titles[l.k] = l.title; });
+    var buckets = Object.create(null);
+    order.forEach(function (k) { buckets[k] = []; });
+    function put(f, g, sec) {
+      var k = f.lec === undefined ? "course" : f.lec;
+      if (!buckets[k]) { buckets[k] = []; titles[k] = titles[k] || "More files"; order.push(k); }
+      buckets[k].push({ f: f, g: g, sec: sec });
+    }
+    s.sections.forEach(function (sec) { sec.groups.forEach(function (g) { g.files.forEach(function (f) { put(f, g, sec); }); }); });
+    (s.extras || []).forEach(function (x) { (x.groups || []).forEach(function (g) { g.files.forEach(function (f) { put(f, g, { title: x.name }); }); }); });
+    (s.files_at_root || []).forEach(function (f) { put(f, { name: "" }, { title: "Course files" }); });
+    return order.map(function (k) {
+      var items = buckets[k].slice().sort(function (a, b) {
+        var ra = lectureRank(a.f), rb = lectureRank(b.f);
+        if (ra !== rb) return ra - rb;
+        return a.f.name.localeCompare(b.f.name, undefined, { numeric: true });
+      });
+      return { title: titles[k] || "More files", items: items };
+    });
+  }
   function viewWorkspace(s) {
     var seen = Object.create(null);
     function uniq(list) {
       return list.filter(function (it) { if (seen[it.f.id]) return false; seen[it.f.id] = 1; return true; });
     }
     var blocks = [];
+    if (s.lectures && s.lectures.length) {
+      blocks = lectureBlocks(s).map(function (b) { return { title: b.title, items: uniq(b.items) }; });
+    } else {
     s.sections.forEach(function (sec) {
       var items = [];
       sec.groups.forEach(function (g) { g.files.forEach(function (f) { items.push({ f: f, g: g, sec: sec }); }); });
       blocks.push({ title: cleanSectionTitle(sec.title) || "Files", items: uniq(items) });
     });
+    }
     (s.extras || []).forEach(function (x) {
       var items = [];
       (x.groups || []).forEach(function (g) { g.files.forEach(function (f) { items.push({ f: f, g: g, sec: { title: x.name } }); }); });
@@ -901,7 +941,7 @@
       '<p class="course-band-meta">' + (ex ? esc(ex.day_label) + " \u00b7 " + esc(ex.time_label) + " \u00b7 " : "") + total + " files</p>" +
       (quick ? '<a class="btn primary course-band-act" href="#/f/' + esc(quick.id) + '">Quick Revision</a>' : "") +
       "</div>" +
-      (hero ? '<div class="ch-paper"><img src="./' + esc(hero.thumb) + BUILDQ + '" alt="" decoding="async"></div>' : "") +
+      (hero ? '<div class="ch-paper"><img src="./' + esc(hero.thumb) + BUILDQ + '" alt="" decoding="async" onerror="this.parentNode.remove()"></div>' : "") +
       "</section>";
     html += '<p class="course-band-link"><a href="#/finals/papers">Papers and answers \u203a</a></p>';
     html += searchBox("q-sub", "Search in " + s.name, active.q);
@@ -978,14 +1018,77 @@
   /* ---------- Quizzes: his own question bank, played in the site ---------- */
   var QUIZ = { bank: null, sub: null, n: 10, list: [], i: 0, score: 0, misses: [], timer: null, left: 0, locked: false, done: false };
 
+  /* The right answer sat first in 364 of 475 questions, which let him score
+     without reading. Options are shuffled once, from a seed taken from the
+     question's own id, so the order is the same on every visit and device and
+     never moves under him mid-question. A second pass keeps the right answer
+     from landing in the same position three questions running. */
+  function quizSeed(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = (h * 16777619) >>> 0; }
+    return h >>> 0;
+  }
+  function quizPermute(q, salt) {
+    var o = q.o, w = q.w || [], n = o.length, a = q.a;
+    var idx = [], i;
+    for (i = 0; i < n; i++) idx.push(i);
+    var rnd = ((quizSeed(String(q.i || q.q || "")) + salt * 2654435761) >>> 0) || 1;
+    for (i = n - 1; i > 0; i--) {
+      rnd = (rnd * 1664525 + 1013904223) >>> 0;
+      var j = rnd % (i + 1);
+      var t = idx[i]; idx[i] = idx[j]; idx[j] = t;
+    }
+    if (salt) { var k = salt % n; idx = idx.slice(k).concat(idx.slice(0, k)); }
+    return {
+      o: idx.map(function (i2) { return o[i2]; }),
+      w: idx.map(function (i2) { return w[i2] || ""; }),
+      a: idx.indexOf(a)
+    };
+  }
+  function shuffleBank(j) {
+    var bySub = Object.create(null);
+    (j.questions || []).forEach(function (q) {
+      if (!q.o || q.o.length < 2 || quizArabic(q)) return;
+      (bySub[q.s] = bySub[q.s] || []).push(q);
+    });
+    Object.keys(bySub).forEach(function (s) {
+      var list = bySub[s].slice().sort(function (a, b) {
+        return ((a.d || 1) - (b.d || 1)) || String(a.i).localeCompare(String(b.i));
+      });
+      var posRun = null, run = 0;
+      list.forEach(function (q) {
+        var salt = 0, p = quizPermute(q, 0);
+        while (posRun === p.a && run >= 2 && salt < 8) { salt++; p = quizPermute(q, salt); }
+        if (posRun === p.a && run >= 2) {
+          /* no seed broke the run: move the right answer one place on */
+          var n2 = p.o.length, to = (p.a + 1) % n2, t2 = p.o[p.a];
+          p.o[p.a] = p.o[to]; p.o[to] = t2;
+          var w2 = p.w[p.a]; p.w[p.a] = p.w[to]; p.w[to] = w2;
+          p.a = to;
+        }
+        if (posRun === p.a) run++; else { posRun = p.a; run = 1; }
+        q.o = p.o; q.w = p.w; q.a = p.a;
+      });
+    });
+    return j;
+  }
   function quizBank() {
     if (QUIZ.bank) return Promise.resolve(QUIZ.bank);
-    return fetch("./games/questions.json", { cache: "force-cache" })
+    return fetch("./games/questions.json" + BUILDQ, { cache: "force-cache" })
       .then(function (r) { if (!r.ok) throw new Error("no bank"); return r.json(); })
-      .then(function (j) { QUIZ.bank = j; return j; });
+      .then(function (j) { QUIZ.bank = shuffleBank(j); return QUIZ.bank; });
+  }
+  /* The question block is English only. 117 of his 475 questions carry an
+     Arabic stem (all 72 of Drawing's) or Arabic options; they stay in the file
+     but out of the play pool until he decides what to do with them. */
+  function quizArabic(q) {
+    var AR = /[\u0600-\u06ff]/;
+    if (AR.test(q.q || "")) return true;
+    for (var i = 0; i < (q.o || []).length; i++) if (AR.test(q.o[i] || "")) return true;
+    return false;
   }
   function quizOf(j, sub) {
-    return (j.questions || []).filter(function (q) { return q.s === sub; });
+    return (j.questions || []).filter(function (q) { return q.s === sub && !quizArabic(q); });
   }
   function quizShuffle(a) {
     for (var i = a.length - 1; i > 0; i--) { var k = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[k]; a[k] = t; }
@@ -1116,8 +1219,11 @@
     if (fill) fill.style.width = Math.round((QUIZ.i / QUIZ.list.length) * 100) + "%";
     if (src) src.textContent = q.src ? "From: " + q.src : "";
     if (!stage) return;
+    /* true/false questions carry no options in his bank, so they get their
+       own two buttons; without this they rendered with nothing to tap */
+    var opts = (q.o && q.o.length) ? q.o : ["True", "False"];
     stage.innerHTML = '<p class="quiz-q" dir="auto">' + esc(q.q) + "</p>" +
-      '<div class="quiz-opts">' + q.o.map(function (o, i) {
+      '<div class="quiz-opts' + (q.o && q.o.length ? "" : " quiz-tf") + '">' + opts.map(function (o, i) {
         return '<button type="button" class="quiz-opt" dir="auto" data-qo="' + i + '">' + esc(o) + "</button>";
       }).join("") + "</div>" +
       '<div class="quiz-fb" id="quiz-fb" hidden></div>';
@@ -1144,8 +1250,9 @@
       if (fb) {
         fb.hidden = false;
         fb.className = "quiz-fb " + (right ? "good" : "bad");
-        fb.innerHTML = "<b>" + (right ? "Right." : "Not this one.") + "</b><span>" +
-          esc(right ? (q.r || "") : (q.w && q.w[pick] ? q.w[pick] : q.r || "")) + "</span>";
+        fb.innerHTML = "<b>" + (right ? "Correct" : "Wrong") + "</b><span dir=\"auto\">" +
+          esc(right ? (q.r || "")
+                   : ((q.r || "") + (q.w && q.w[pick] ? " " + q.w[pick] : ""))) + "</span>";
       }
       setTimeout(function () {
         QUIZ.locked = false;
@@ -1672,7 +1779,7 @@
   /* ---------- English ---------- */
   function loadEnglish() {
     if (ENG) return Promise.resolve(ENG);
-    return fetch("./english/words.json", { cache: "force-cache" })
+    return fetch("./english/words.json" + BUILDQ, { cache: "force-cache" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { ENG = d; return d; })
       .catch(function () { return null; });
