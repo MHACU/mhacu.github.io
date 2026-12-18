@@ -1982,7 +1982,7 @@
     return '<a class="c-row" href="#/f/' + encodeURIComponent(it.f.id) + '">' +
       '<span class="c-main"><span class="c-title">' + esc(label || shownName(it.f)) + "</span>" +
       '<span class="c-meta">' + esc(it.f.date ? prettyDate(it.f.date) : "") + "</span></span>" +
-      '<span class="c-badge">' + esc(it.f.label || (isVid(it.f) ? "MP4" : "PDF")) + "</span></a>";
+      '<span class="c-badge">' + esc(it.f.label || (isVideoFile(it.f, it.g && it.g.name) ? "MP4" : "PDF")) + "</span></a>";
   }
   function chemMissingRow(text) {
     return '<div class="c-row c-row-missing"><span class="c-main"><span class="c-title">' + esc(text) + "</span></span></div>";
