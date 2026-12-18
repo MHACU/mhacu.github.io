@@ -797,7 +797,7 @@ body{background-image:none!important;background:var(--ground);color:var(--ink)}
 .foot-mh{height:24px;width:auto;display:block;opacity:1;margin-block-end:8px;filter:brightness(0) invert(1)}
 :root[data-theme="light"] .foot-mh{filter:none}
 .reader-mh{height:48px;width:auto;opacity:1;margin-inline-start:auto;margin-inline-end:8px;filter:brightness(0) invert(1)}
-.film-mh{height:48px;width:auto;display:block;margin-block-end:6px;filter:brightness(0) invert(1)}
+.film-mh{height:48px;width:auto;display:block;margin-block-end:10px;filter:brightness(0) invert(1)}
 :root[data-theme="light"] .film-mh{filter:none}
 @media(max-width:420px){.acu-logo{height:26px}.brand-mh{height:36px}}
 

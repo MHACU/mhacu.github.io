@@ -1281,7 +1281,7 @@
       (isVideo || f.pages ? "" : '<a class="btn" href="' + esc(f.web) + '" target="_blank" rel="noopener">Open in Drive</a>') + '</div>';
     var shot;
     if (f.video) {
-      shot = '<div class="player"><video controls playsinline preload="none"' +
+      shot = '<div class="player"><img class="film-mh" src="./assets/mh-mark-ink.svg" alt="" aria-hidden="true"><video controls playsinline preload="none"' +
         (f.thumb ? ' poster="./' + esc(f.thumb) + BUILDQ + '"' : '') + '>' +
         '<source src="' + esc(mediaSrc(f.video)) + '" type="video/mp4">Your browser cannot play this video.</video></div>';
     } else if (f.kind === "video") {
