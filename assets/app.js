@@ -2794,9 +2794,25 @@
       var want = pageParam();
       if (want > 1) {
         at = Math.max(1, Math.min(total, want));
-        var startEl = document.getElementById("rp" + at);
-        if (startEl) rb.scrollTop = topOf(startEl);
-        if (cur) cur.textContent = at;
+        /* page images have no height until they load, so re-seat the page
+           once they arrive, and stop as soon as he scrolls himself */
+        var settleOn = true;
+        function settle() {
+          if (!settleOn) return;
+          var el2 = document.getElementById("rp" + at);
+          if (el2) rb.scrollTop = topOf(el2);
+          if (cur) cur.textContent = at;
+        }
+        ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) {
+          rb.addEventListener(ev, function () { settleOn = false; }, { passive: true });
+        });
+        settle();
+        Array.prototype.forEach.call(rb.querySelectorAll("img"), function (im) {
+          if (!im.complete) im.addEventListener("load", settle, { once: true });
+        });
+        window.addEventListener("load", settle, { once: true });
+        setTimeout(settle, 400);
+        setTimeout(settle, 1200);
       }
       var ticking = false;
       rb.addEventListener("scroll", function () {
