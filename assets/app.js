@@ -1104,19 +1104,21 @@
     if (fill) fill.style.width = Math.round((QUIZ.i / QUIZ.list.length) * 100) + "%";
     if (src) src.textContent = q.src ? "From: " + q.src : "";
     if (!stage) return;
-    stage.innerHTML = '<p class="quiz-q">' + esc(q.q) + "</p>" +
+    stage.innerHTML = '<p class="quiz-q" dir="auto">' + esc(q.q) + "</p>" +
       '<div class="quiz-opts">' + q.o.map(function (o, i) {
-        return '<button type="button" class="quiz-opt" data-qo="' + i + '">' + esc(o) + "</button>";
+        return '<button type="button" class="quiz-opt" dir="auto" data-qo="' + i + '">' + esc(o) + "</button>";
       }).join("") + "</div>" +
       '<div class="quiz-fb" id="quiz-fb" hidden></div>';
     Array.prototype.forEach.call(stage.querySelectorAll("[data-qo]"), function (b) {
-      b.addEventListener("click", function () { answer(Number(b.getAttribute("data-qo"))); });
+      b.addEventListener("click", function () { quizAnswer(Number(b.getAttribute("data-qo"))); });
     });
   }
   function quizWirePlay() {
-    var q = QUIZ.list[QUIZ.i];
-    var fb = document.getElementById("quiz-fb");
-    function answer(pick) {
+    /* the card binds its own options in quizShow; nothing to wire here */
+  }
+  function quizAnswer(pick) {
+      var q = QUIZ.list[QUIZ.i];
+      var fb = document.getElementById("quiz-fb");
       if (QUIZ.locked) return;
       QUIZ.locked = true;
       var right = pick === q.a;
@@ -1139,9 +1141,6 @@
         if (QUIZ.i >= QUIZ.list.length) { QUIZ.done = true; viewQuizzes(); return; }
         quizShow();
       }, right ? 900 : 2100);
-    }
-    var ag = app.querySelector("[data-qagain]");
-    if (ag) ag.addEventListener("click", function () { QUIZ.list = quizPick(QUIZ.sub, QUIZ.n); QUIZ.i = 0; QUIZ.score = 0; QUIZ.misses = []; QUIZ.done = false; viewQuizzes(); });
   }
 
   function viewCourses() {
