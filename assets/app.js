@@ -2107,9 +2107,10 @@
       { name: "Math \u00b7 Mock final", paper: "1NDU7-2saP_fyQOE3vvFf2ypJLAmaInGQ", cat: true, pending: "Its worked solutions are being built." }
     ],
     eng: [
-      { name: "English \u00b7 Model 1", paper: "1SGwh9j4ib3LClW_ldj-zdDj5kpBLMqfV", cat: true, key: "1k0GUc6uKZ7G4PyvfsJniRBufTtpaS12R", sol: "1wOpc-0YD0O0wIjXrRxZKidOiEC7hmf3W" },
-      { name: "English \u00b7 Model 2", paper: "17TmTyz-VGtUWdu2R1erI1wRd6aJp4ORJ", cat: true, key: "1OWl-4iw1fMOJDOPVwUwurDQNJgdLWZKy", sol: "1nx7NBuFAlhwJtZiQb-sCyxnaJ7H4q-1a" },
-      { name: "English \u00b7 Model 3", paper: "1ym2Gv4rhM1IRxNXz_ItniaUFNCmoNyV6", cat: true, key: "1Eh56V8vEHUIc7MyXIU4Bfb54U7DFGwvZ", sol: "1Cdp1sQIO8NDtWP8-jqU20ptwX3_dix0P" }
+      { name: "English \u00b7 Model 1", paper: "1SGwh9j4ib3LClW_ldj-zdDj5kpBLMqfV", cat: true, sol: "1wOpc-0YD0O0wIjXrRxZKidOiEC7hmf3W" },
+      { name: "English \u00b7 Model 2", paper: "17TmTyz-VGtUWdu2R1erI1wRd6aJp4ORJ", cat: true, sol: "1nx7NBuFAlhwJtZiQb-sCyxnaJ7H4q-1a" },
+      { name: "English \u00b7 Model 3", paper: "1ym2Gv4rhM1IRxNXz_ItniaUFNCmoNyV6", cat: true, sol: "1Cdp1sQIO8NDtWP8-jqU20ptwX3_dix0P" },
+      { name: "English \u00b7 Model 4", paper: "1H6A3QMEqtp5kcpgwG79aDhwCT0kxHFYu", cat: true, sol: "1SRP_j0_jEoHTRitO4YAIRu4Ioqxfvn58" }
     ]
   };
   function finDocHref(id) { return fileById(id) ? "#/f/" + encodeURIComponent(id) : dv(id); }
@@ -2131,8 +2132,8 @@
         '<a href="' + esc(finDocHref(m.key)) + '"' + finDocTgt(m.key) + '>Answer key</a></div>';
     }
     if (m.sol) {
-      h += '<div class="fin-sol deep"><span class="fin-deep">Deeper route</span>' +
-        '<a href="' + esc(finDocHref(m.sol)) + '"' + finDocTgt(m.sol) + '>Full worked solutions</a></div>';
+      h += '<div class="fin-sol deep"><span class="fin-deep">Solved</span>' +
+        '<a href="' + esc(finDocHref(m.sol)) + '"' + finDocTgt(m.sol) + '>Solved \u00b7 every option explained</a></div>';
     }
     return h + "</li>";
   }
