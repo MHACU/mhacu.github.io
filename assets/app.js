@@ -525,7 +525,7 @@
     if (!s) return [];
     var out = [];
     s.sections.forEach(function (sec) { sec.groups.forEach(function (g) { g.files.forEach(function (f) {
-      if (isVideoFile(f, g.name) && /revision|solved|final|mock|exam|paper|sheet/i.test(f.name)) out.push({ f: f, s: s, sec: sec, cat: true });
+      if (isVideoFile(f, g.name) && /\.(mp4|mov|m4v|webm)$/i.test(f.name) && !/correction|corrections note/i.test(f.name) && /revision|solved|final|mock|exam|paper|sheet/i.test(f.name)) out.push({ f: f, s: s, sec: sec, cat: true });
     }); }); });
     return out;
   }
