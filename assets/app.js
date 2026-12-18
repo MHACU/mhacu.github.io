@@ -527,7 +527,11 @@
   function markFile(id, on) { var p = prog(); if (on) p.files[id] = 1; else delete p.files[id]; saveProg(p); }
   function markUnit(k, on) { var p = prog(); if (on) p.units[k] = 1; else delete p.units[k]; saveProg(p); }
   function unitKey(sid, n) { return sid + ":" + n; }
-  function unitList(s) { return (s.units || []).map(function (u, i) { return { i: i, name: u.name, ids: u.ids.slice() }; }); }
+  function unitList(s) {
+    var map = fileMapOf(s);
+    return (s.units || []).map(function (u, i) { return { i: i, name: u.name, ids: u.ids.slice() }; })
+      .filter(function (u) { return u.ids.some(function (id) { return !!map[id]; }); });
+  }
   function fileMapOf(s) {
     var m = {};
     s.sections.forEach(function (sec) { sec.groups.forEach(function (g) { g.files.forEach(function (f) { m[f.id] = { f: f, s: s, sec: sec, g: g }; }); }); });
@@ -593,7 +597,7 @@
       "</a>";
   }
   function viewUnit(s, n) {
-    var u = unitList(s)[n];
+    var u = unitList(s).filter(function (x) { return x.i === n; })[0];
     if (!u) { viewNotFound(); return; }
     var map = fileMapOf(s), items = unitItems(s, u, map), st = unitStat(s, u), buckets = bucketUnit(items);
     var prev = n > 0 ? unitList(s)[n - 1] : null, next = n + 1 < unitList(s).length ? unitList(s)[n + 1] : null;
