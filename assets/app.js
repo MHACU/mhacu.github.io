@@ -94,10 +94,10 @@
   /* ---------- data ---------- */
   function load() {
     return Promise.all([
-      fetch("./catalogue.json" + BUILDQ, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("Catalogue unavailable"); return r.json(); }),
-      fetch("./data/timetable.json" + BUILDQ, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("Timetable unavailable"); return r.json(); }),
-      fetch("./data/finals.json" + BUILDQ, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
-      fetch("./data/plan.json" + BUILDQ, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      fetch("./catalogue." + BUILD + ".json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("Catalogue unavailable"); return r.json(); }),
+      fetch("./data/timetable." + BUILD + ".json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("Timetable unavailable"); return r.json(); }),
+      fetch("./data/finals." + BUILD + ".json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+      fetch("./data/plan." + BUILD + ".json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     ]).then(function (res) {
       CAT = res[0]; TT = res[1]; FIN = res[2]; PLAN = res[3];
       /* he calls them videos, not films: no wording he can read says film */
@@ -1074,7 +1074,7 @@
   }
   function quizBank() {
     if (QUIZ.bank) return Promise.resolve(QUIZ.bank);
-    return fetch("./games/questions.json" + BUILDQ, { cache: "force-cache" })
+    return fetch("./games/questions." + BUILD + ".json", { cache: "force-cache" })
       .then(function (r) { if (!r.ok) throw new Error("no bank"); return r.json(); })
       .then(function (j) { QUIZ.bank = shuffleBank(j); return QUIZ.bank; });
   }
@@ -1779,7 +1779,7 @@
   /* ---------- English ---------- */
   function loadEnglish() {
     if (ENG) return Promise.resolve(ENG);
-    return fetch("./english/words.json" + BUILDQ, { cache: "force-cache" })
+    return fetch("./english/words." + BUILD + ".json", { cache: "force-cache" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { ENG = d; return d; })
       .catch(function () { return null; });
@@ -2310,7 +2310,7 @@
   var GQ = null, GTOPIC = {}, GSUBJ = [];
   function loadQuiz() {
     if (GQ) return Promise.resolve(GQ);
-    return fetch("./games/questions.json", { cache: "force-cache" })
+    return fetch("./games/questions." + BUILD + ".json", { cache: "force-cache" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         if (!d) return null;
