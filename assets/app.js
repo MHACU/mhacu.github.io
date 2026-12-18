@@ -2731,6 +2731,11 @@
     }
     return '<div class="rpages" data-pages="' + f.pages + '">' + imgs + "</div>";
   }
+  /* A citation can point at a page: ?p=42 opens the reader on page 42. */
+  function pageParam() {
+    var m = /[?&]p=(\d+)/.exec(location.search) || /[?&]p=(\d+)/.exec(location.hash);
+    return m ? Number(m[1]) : 0;
+  }
   function viewReader(id) {
     var hit = fileById(id);
     if (!hit) { viewNotFound(); return; }
@@ -2786,6 +2791,13 @@
       app.querySelectorAll("[data-rp]").forEach(function (b) {
         b.addEventListener("click", function () { jump(at + Number(b.getAttribute("data-rp"))); });
       });
+      var want = pageParam();
+      if (want > 1) {
+        at = Math.max(1, Math.min(total, want));
+        var startEl = document.getElementById("rp" + at);
+        if (startEl) rb.scrollTop = topOf(startEl);
+        if (cur) cur.textContent = at;
+      }
       var ticking = false;
       rb.addEventListener("scroll", function () {
         if (ticking) return;
