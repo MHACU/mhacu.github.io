@@ -558,13 +558,18 @@
       '<button type="button" class="fs-x" aria-expanded="false" aria-label="Show what is inside this row"><span aria-hidden="true">\u203a</span></button>' +
       "</div>" + finInside(f) + "</div>";
   }
+  function finBadge(f, fallback) {
+    var e = f && f.ext ? String(f.ext).toUpperCase() : "";
+    if (e) return e;
+    return fallback || "FILE";
+  }
   function finRowLink(it) {
     var id = it.id, title = shownName(it);
     var rec = fileById(id);
-    return finRowShell(rec ? rec.f : it, "#/f/" + encodeURIComponent(id), title, it.label ? "PDF" : "MP4");
+    return finRowShell(rec ? rec.f : it, "#/f/" + encodeURIComponent(id), title, finBadge(rec ? rec.f : it, it.label ? "PDF" : "MP4"));
   }
   function finRowCat(it) {
-    return finRowShell(it.f, "#/f/" + encodeURIComponent(it.f.id), shownName(it.f), "MP4");
+    return finRowShell(it.f, "#/f/" + encodeURIComponent(it.f.id), shownName(it.f), finBadge(it.f, "MP4"));
   }
   function wireFinalsInside() {
     Array.prototype.forEach.call(app.querySelectorAll(".fs-x"), function (b) {
