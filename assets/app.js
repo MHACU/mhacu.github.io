@@ -941,7 +941,7 @@
       '<p class="course-band-meta">' + (ex ? esc(ex.day_label) + " \u00b7 " + esc(ex.time_label) + " \u00b7 " : "") + total + " files</p>" +
       (quick ? '<a class="btn primary course-band-act" href="#/f/' + esc(quick.id) + '">Quick Revision</a>' : "") +
       "</div>" +
-      (hero ? '<div class="ch-paper"><img src="./' + esc(hero.thumb) + BUILDQ + '" alt="" decoding="async"></div>' : "") +
+      (hero ? '<div class="ch-paper"><img src="./' + esc(hero.thumb) + BUILDQ + '" alt="" decoding="async" onerror="this.parentNode.remove()"></div>' : "") +
       "</section>";
     html += '<p class="course-band-link"><a href="#/finals/papers">Papers and answers \u203a</a></p>';
     html += searchBox("q-sub", "Search in " + s.name, active.q);
