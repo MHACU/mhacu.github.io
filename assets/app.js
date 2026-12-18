@@ -1048,7 +1048,7 @@
   function shuffleBank(j) {
     var bySub = Object.create(null);
     (j.questions || []).forEach(function (q) {
-      if (!q.o || q.o.length < 2) return;
+      if (!q.o || q.o.length < 2 || quizArabic(q)) return;
       (bySub[q.s] = bySub[q.s] || []).push(q);
     });
     Object.keys(bySub).forEach(function (s) {
@@ -1059,6 +1059,13 @@
       list.forEach(function (q) {
         var salt = 0, p = quizPermute(q, 0);
         while (posRun === p.a && run >= 2 && salt < 8) { salt++; p = quizPermute(q, salt); }
+        if (posRun === p.a && run >= 2) {
+          /* no seed broke the run: move the right answer one place on */
+          var n2 = p.o.length, to = (p.a + 1) % n2, t2 = p.o[p.a];
+          p.o[p.a] = p.o[to]; p.o[to] = t2;
+          var w2 = p.w[p.a]; p.w[p.a] = p.w[to]; p.w[to] = w2;
+          p.a = to;
+        }
         if (posRun === p.a) run++; else { posRun = p.a; run = 1; }
         q.o = p.o; q.w = p.w; q.a = p.a;
       });
@@ -1071,8 +1078,17 @@
       .then(function (r) { if (!r.ok) throw new Error("no bank"); return r.json(); })
       .then(function (j) { QUIZ.bank = shuffleBank(j); return QUIZ.bank; });
   }
+  /* The question block is English only. 117 of his 475 questions carry an
+     Arabic stem (all 72 of Drawing's) or Arabic options; they stay in the file
+     but out of the play pool until he decides what to do with them. */
+  function quizArabic(q) {
+    var AR = /[\u0600-\u06ff]/;
+    if (AR.test(q.q || "")) return true;
+    for (var i = 0; i < (q.o || []).length; i++) if (AR.test(q.o[i] || "")) return true;
+    return false;
+  }
   function quizOf(j, sub) {
-    return (j.questions || []).filter(function (q) { return q.s === sub; });
+    return (j.questions || []).filter(function (q) { return q.s === sub && !quizArabic(q); });
   }
   function quizShuffle(a) {
     for (var i = a.length - 1; i > 0; i--) { var k = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[k]; a[k] = t; }
