@@ -1022,20 +1022,15 @@
     }
 
     if (QUIZ.list.length && !QUIZ.done) {
-      /* playing */
-      var q = QUIZ.list[QUIZ.i];
-      var pct = Math.round((QUIZ.i / QUIZ.list.length) * 100);
-      html += '<div class="quiz-top"><span class="quiz-step">Question ' + (QUIZ.i + 1) + " of " + QUIZ.list.length + "</span>" +
-        '<span class="quiz-score">' + QUIZ.score + " right</span></div>" +
-        '<div class="quiz-bar"><span style="width:' + pct + '%"></span></div>' +
-        '<div class="quiz-card"><p class="quiz-q">' + esc(q.q) + "</p>" +
-        '<div class="quiz-opts">' + q.o.map(function (o, i) {
-          return '<button type="button" class="quiz-opt" data-qo="' + i + '">' + esc(o) + "</button>";
-        }).join("") + "</div>" +
-        '<div class="quiz-fb" id="quiz-fb" hidden></div></div>' +
-        '<p class="quiz-src">From: ' + esc(q.src || "his own material") + "</p>" + foot();
+      /* playing: the frame is built once, the card inside it is what changes */
+      html += '<div class="quiz-top"><span class="quiz-step" id="quiz-step"></span>' +
+        '<span class="quiz-score" id="quiz-score"></span></div>' +
+        '<div class="quiz-bar"><span id="quiz-fill" style="width:0%"></span></div>' +
+        '<div class="quiz-card" id="quiz-stage"></div>' +
+        '<p class="quiz-src" id="quiz-src"></p>' + foot();
       app.innerHTML = html;
       quizWirePlay();
+      quizShow();
       return;
     }
 
@@ -1069,6 +1064,29 @@
       });
     });
   }
+  /* one question at a time, drawn into the same frame so the page never jumps */
+  function quizShow() {
+    var q = QUIZ.list[QUIZ.i];
+    if (!q) return;
+    var step = document.getElementById("quiz-step");
+    var score = document.getElementById("quiz-score");
+    var fill = document.getElementById("quiz-fill");
+    var stage = document.getElementById("quiz-stage");
+    var src = document.getElementById("quiz-src");
+    if (step) step.textContent = "Question " + (QUIZ.i + 1) + " of " + QUIZ.list.length;
+    if (score) score.textContent = QUIZ.score + " right";
+    if (fill) fill.style.width = Math.round((QUIZ.i / QUIZ.list.length) * 100) + "%";
+    if (src) src.textContent = q.src ? "From: " + q.src : "";
+    if (!stage) return;
+    stage.innerHTML = '<p class="quiz-q">' + esc(q.q) + "</p>" +
+      '<div class="quiz-opts">' + q.o.map(function (o, i) {
+        return '<button type="button" class="quiz-opt" data-qo="' + i + '">' + esc(o) + "</button>";
+      }).join("") + "</div>" +
+      '<div class="quiz-fb" id="quiz-fb" hidden></div>';
+    Array.prototype.forEach.call(stage.querySelectorAll("[data-qo]"), function (b) {
+      b.addEventListener("click", function () { answer(Number(b.getAttribute("data-qo"))); });
+    });
+  }
   function quizWirePlay() {
     var q = QUIZ.list[QUIZ.i];
     var fb = document.getElementById("quiz-fb");
@@ -1092,13 +1110,10 @@
       setTimeout(function () {
         QUIZ.locked = false;
         QUIZ.i++;
-        if (QUIZ.i >= QUIZ.list.length) { QUIZ.done = true; }
-        viewQuizzes();
+        if (QUIZ.i >= QUIZ.list.length) { QUIZ.done = true; viewQuizzes(); return; }
+        quizShow();
       }, right ? 900 : 2100);
     }
-    Array.prototype.forEach.call(app.querySelectorAll("[data-qo]"), function (b) {
-      b.addEventListener("click", function () { answer(Number(b.getAttribute("data-qo"))); });
-    });
     var st = app.querySelector("[data-qstart]");
     if (st) st.addEventListener("click", function () { QUIZ.list = quizPick(QUIZ.sub, QUIZ.n); QUIZ.i = 0; QUIZ.score = 0; QUIZ.misses = []; QUIZ.done = false; viewQuizzes(); });
     Array.prototype.forEach.call(app.querySelectorAll("[data-qn]"), function (b) {
