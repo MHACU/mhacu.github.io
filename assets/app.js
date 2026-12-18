@@ -2924,19 +2924,22 @@
         b.addEventListener("click", function () { jump(at + Number(b.getAttribute("data-rp"))); });
       });
       var want = pageParam();
+      var seatLock = false;
       if (want > 1) {
+        seatLock = true;
         at = Math.max(1, Math.min(total, want));
         /* page images have no height until they load, so re-seat the page
            once they arrive, and stop as soon as he scrolls himself */
         var settleOn = true;
         function settle() {
           if (!settleOn) return;
+          at = Math.max(1, Math.min(total, want));
           var el2 = document.getElementById("rp" + at);
           if (el2) rb.scrollTop = topOf(el2);
           if (cur) cur.textContent = at;
         }
         ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) {
-          rb.addEventListener(ev, function () { settleOn = false; }, { passive: true });
+          rb.addEventListener(ev, function () { settleOn = false; seatLock = false; }, { passive: true });
         });
         settle();
         Array.prototype.forEach.call(rb.querySelectorAll("img"), function (im) {
@@ -2945,6 +2948,7 @@
         window.addEventListener("load", settle, { once: true });
         setTimeout(settle, 400);
         setTimeout(settle, 1200);
+        setTimeout(function () { seatLock = false; }, 1800);
       }
       var ticking = false;
       rb.addEventListener("scroll", function () {
@@ -2952,6 +2956,9 @@
         ticking = true;
         requestAnimationFrame(function () {
           ticking = false;
+          /* while a ?p= link is being seated, the page under the finger is not
+             the page he asked for; do not let the scroll recount overwrite it */
+          if (seatLock) return;
           var mid = rb.scrollTop + rb.clientHeight * 0.35, n = 1;
           for (var i = 1; i <= total; i++) {
             var el = document.getElementById("rp" + i);
