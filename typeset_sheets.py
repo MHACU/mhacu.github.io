@@ -7,7 +7,7 @@ from reportlab.lib.units import mm
 from reportlab.lib import colors
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import (BaseDocTemplate, Frame, PageTemplate, Paragraph,
-                                Spacer, Table, TableStyle, KeepTogether)
+                                Spacer, Table, TableStyle, KeepTogether, Image, PageBreak)
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 
@@ -87,6 +87,26 @@ def sheet(path, title, subtitle, blocks, footer):
             story.append(Paragraph(text, WORK))
         elif kind == "note":
             story.append(Paragraph(text, NOTE))
+        elif kind == "pb":
+            story.append(PageBreak())
+        elif kind == "img":
+            story.append(Image(text[0], width=doc.width * text[1]))
+        elif kind == "qfig":
+            html, path, frac = text
+            im = Image(path)
+            w = doc.width * frac
+            h = im.imageHeight * w / im.imageWidth
+            t = Table([[Paragraph(html, QUES), Image(path, width=w, height=h)]],
+                      colWidths=[doc.width - w - 6 * mm, w + 6 * mm])
+            t.setStyle(TableStyle([
+                ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                ("RIGHTPADDING", (0, 0), (0, 0), 6),
+                ("RIGHTPADDING", (1, 0), (1, 0), 0),
+                ("TOPPADDING", (0, 0), (-1, -1), 2),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+            ]))
+            story.append(t)
         elif kind == "sp":
             story.append(Spacer(1, float(text) * mm))
         elif kind == "pair":
