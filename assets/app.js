@@ -83,6 +83,17 @@
     play: '<svg class="rc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.6 15.4 12 10 15.4z"/></svg>'
   };
 
+  // An option starts with a capital, the rest of the casing is left exactly as
+  // he wrote it: "isolate the particle and draw the FBD" -> "Isolate the ... FBD".
+  function capFirst(s) {
+    s = String(s == null ? "" : s);
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charAt(i);
+      if (/[a-z]/.test(c)) return s.slice(0, i) + c.toUpperCase() + s.slice(i + 1);
+      if (/[A-Z]/.test(c)) return s;
+    }
+    return s;
+  }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -1224,7 +1235,7 @@
     var opts = (q.o && q.o.length) ? q.o : ["True", "False"];
     stage.innerHTML = '<p class="quiz-q" dir="auto">' + esc(q.q) + "</p>" +
       '<div class="quiz-opts' + (q.o && q.o.length ? "" : " quiz-tf") + '">' + opts.map(function (o, i) {
-        return '<button type="button" class="quiz-opt" dir="auto" data-qo="' + i + '">' + esc(o) + "</button>";
+        return '<button type="button" class="quiz-opt" dir="auto" data-qo="' + i + '">' + esc(capFirst(o)) + "</button>";
       }).join("") + "</div>" +
       '<div class="quiz-fb" id="quiz-fb" hidden></div>';
     Array.prototype.forEach.call(stage.querySelectorAll("[data-qo]"), function (b) {
@@ -2443,7 +2454,7 @@
         h += '<p class="q-stem">' + esc(q.q) + "</p>";
         h += '<div class="q-opts">';
         opts.forEach(function (o, i) {
-          h += '<button type="button" class="q-opt" data-i="' + i + '"><span class="q-key">' + String.fromCharCode(65 + i) + "</span>" + esc(o) + "</button>";
+          h += '<button type="button" class="q-opt" data-i="' + i + '"><span class="q-key">' + String.fromCharCode(65 + i) + "</span>" + esc(capFirst(o)) + "</button>";
         });
         h += "</div><div class=\"q-fb\" id=\"q-fb\" aria-live=\"polite\"></div>";
         h += '<div class="q-actions"><button type="button" class="btn primary" id="q-next" hidden>Next</button></div></div>';
