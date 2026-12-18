@@ -664,12 +664,21 @@
   }
   function dashContinue() {
     var hit = lastOpened();
+    var why = "Continue studying";
+    if (!hit) {
+      var next = planSitting();
+      if (next && next.row && next.row.id) hit = fileById(next.row.id);
+      if (hit) why = "Next on your timetable";
+    }
     if (!hit) return "";
-    return '<section class="dash-sec"><h2 class="dash-h">Continue studying</h2>' +
-      '<a class="dash-row" href="#/f/' + esc(hit.f.id) + '">' +
-      '<span class="row-main"><b>' + esc(shownName(hit.f)) + "</b>" +
+    var thumb = hit.f.thumb
+      ? '<img class="cont-thumb" src="./' + esc(hit.f.thumb) + BUILDQ + '" alt="" loading="lazy" decoding="async">'
+      : "";
+    return '<section class="dash-sec"><h2 class="dash-h">' + esc(why) + "</h2>" +
+      '<a class="cont-card" href="#/f/' + esc(hit.f.id) + '">' + thumb +
+      '<span class="cont-main"><b>' + esc(shownName(hit.f)) + "</b>" +
       "<span>" + esc(hit.s.name) + (hit.sec.title ? " \u203a " + esc(hit.sec.title) : "") + "</span></span>" +
-      '<span class="row-go" aria-hidden="true">\u203a</span></a></section>';
+      '<span class="cont-go">Open</span></a></section>';
   }
   function dashCourses() {
     var rows = CAT.subjects.map(function (s) {
