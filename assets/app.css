@@ -851,8 +851,9 @@ body>.tabbar{position:fixed;z-index:21}
   .wsec-head:hover .sheet-front{transform:translateY(-2px)}
 }
 @media(min-width:1000px){
-  .sheet-stack{width:260px;height:366px}
-  .wsec-head{gap:32px}
+  .sheet-stack{width:210px;height:296px}
+  .wsec-head{gap:32px;align-items:flex-start}
+  .sheet-back{transform:rotate(-2.6deg) translate(-14px,7px)}
 }
 @media(max-width:999px){
   .sheet-stack{width:96px;height:136px}
