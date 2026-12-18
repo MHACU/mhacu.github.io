@@ -924,3 +924,9 @@ body>.tabbar{position:fixed;z-index:21}
   .course-hero{grid-template-columns:minmax(0,1fr) 240px;align-items:start;gap:28px;padding:22px 24px}
   .ch-paper img{width:240px;height:240px}
 }
+
+/* the hero text sits level with the sheet, not stranded at the top */
+@media(min-width:1000px){
+  .course-hero{align-items:center}
+  .ch-text{padding-block:6px}
+}
