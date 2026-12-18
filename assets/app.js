@@ -541,6 +541,13 @@
     if (!rows.length) return '<div class="fs-group"><h4>' + title + ' <span>0</span></h4><p class="fs-none">None in the library yet.</p></div>';
     return '<div class="fs-group"><h4>' + title + ' <span>' + n + "</span></h4>" + rows.join("") + "</div>";
   }
+  function fsSquare(id, n, label) {
+    return '<button type="button" class="fs-sq" data-open="' + id + '"><b>' + n + "</b><span>" + label + "</span></button>";
+  }
+  function fsDetails(id, label, rows) {
+    var body = rows.length ? rows.join("") : '<p class="fs-none">None in the library yet.</p>';
+    return '<details class="fs-det" id="' + id + '"><summary>' + label + " <span>" + rows.length + "</span></summary>" + body + "</details>";
+  }
   function finalsSetsBlock() {
     if (!FIN || !FIN.subjects) return "";
     var html = '<h2 class="fs-h2">Finals sets, subject by subject</h2>';
@@ -553,10 +560,18 @@
       var ex = finExamOf(s.id);
       var when = ex ? esc(ex.day_label) + " \u00b7 " + esc(ex.time_label) : "date not on the timetable";
       html += '<section class="fs-subj"><header><b>' + esc(s.name) + "</b><span>" + esc(s.code) + " \u00b7 " + when + "</span></header>";
-      html += finGroup("Papers", papers.map(finRowLink), papers.length);
-      html += finGroup("Solutions", sols.map(finRowLink), sols.length);
       var vrows = vids.map(finRowLink).concat(catVids.map(finRowCat));
-      html += finGroup("Videos", vrows, vrows.length);
+      var key = "fs-" + s.id;
+      html += '<div class="fs-squares">' +
+        fsSquare(key + "-papers", papers.length, "Papers") +
+        fsSquare(key + "-solutions", sols.length, "Solutions") +
+        fsSquare(key + "-videos", vrows.length, "Videos") +
+        "</div>";
+      html += '<div class="fs-lists">' +
+        fsDetails(key + "-papers", "Papers", papers.map(finRowLink)) +
+        fsDetails(key + "-solutions", "Solutions", sols.map(finRowLink)) +
+        fsDetails(key + "-videos", "Videos", vrows) +
+        "</div>";
       html += "</section>";
     });
     html += '<p class="fs-note">Only English has videos inside its finals material. The other subjects\u2019 revision videos are pulled in from the library where they exist.</p>';
@@ -591,6 +606,14 @@
 
     html += foot();
     app.innerHTML = html;
+    [].slice.call(document.querySelectorAll(".fs-sq")).forEach(function (b) {
+      b.addEventListener("click", function () {
+        var d = document.getElementById(b.getAttribute("data-open"));
+        if (!d) return;
+        d.open = true;
+        d.scrollIntoView({ block: "start", behavior: "smooth" });
+      });
+    });
     wireSearch("q-home", "home");
     wireIntro();
   }
