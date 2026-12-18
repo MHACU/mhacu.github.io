@@ -457,8 +457,6 @@
       if (!item) return "";
       return '<a href="#/f/' + esc(item.id) + '"><b>' + esc(label) + '</b><span>' + shownHtml(item) + '</span></a>';
     }
-    var links = link(model, "Model paper") + link(sol, "Solutions") + link(vid, "Video");
-    if (!links) return "";
     var d = daysUntil(ex.date);
     var num = (d === null || d < 0) ? "\u2014" : String(d);
     var unit = (d === null || d < 0) ? "next exam" : d === 0 ? "today" : d === 1 ? "day to exam" : "days to exam";
@@ -474,7 +472,7 @@
           detail +
         '</div>' +
       '</div>' +
-      '<div class="es-links">' + links + '</div></div>';
+      '</div>';
   }
 
   function planSitting() {
@@ -516,11 +514,61 @@
     return '<div class="plan-strip">' + inner + '</div>';
   }
 
+  /* finals sets: every paper, every solution and every video, per subject */
+  function finExamOf(id) {
+    var list = (TT && TT.exams) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function finCatVideos(sid) {
+    var s = SUBJ[sid];
+    if (!s) return [];
+    var out = [];
+    s.sections.forEach(function (sec) { sec.groups.forEach(function (g) { g.files.forEach(function (f) {
+      if (isVideoFile(f, g.name) && /revision|solved|final|mock|exam|paper|sheet/i.test(f.name)) out.push({ f: f, s: s, sec: sec, cat: true });
+    }); }); });
+    return out;
+  }
+  function finRowLink(it) {
+    var id = it.id, title = shownName(it);
+    var href = "#/f/" + encodeURIComponent(id);
+    return '<a class="fs-row" href="' + esc(href) + '"><span class="fs-t">' + esc(title) + '</span><span class="fs-b">' + esc(it.label ? "PDF" : "MP4") + "</span></a>";
+  }
+  function finRowCat(it) {
+    return '<a class="fs-row" href="#/f/' + encodeURIComponent(it.f.id) + '"><span class="fs-t">' + esc(shownName(it.f)) + '</span><span class="fs-b">MP4</span></a>';
+  }
+  function finGroup(title, rows, n) {
+    if (!rows.length) return '<div class="fs-group"><h4>' + title + ' <span>0</span></h4><p class="fs-none">None in the library yet.</p></div>';
+    return '<div class="fs-group"><h4>' + title + ' <span>' + n + "</span></h4>" + rows.join("") + "</div>";
+  }
+  function finalsSetsBlock() {
+    if (!FIN || !FIN.subjects) return "";
+    var html = '<h2 class="fs-h2">Finals sets, subject by subject</h2>';
+    FIN.subjects.forEach(function (s) {
+      var papers = s.items.filter(function (i) { return i.kind === "models" || i.kind === "papers" || i.kind === "practice"; });
+      var sols = s.items.filter(function (i) { return i.kind === "solutions"; });
+      var vids = s.items.filter(function (i) { return i.kind === "videos"; });
+      var catVids = finCatVideos(s.id);
+      if (!papers.length && !sols.length && !vids.length && !catVids.length) return;
+      var ex = finExamOf(s.id);
+      var when = ex ? esc(ex.day_label) + " \u00b7 " + esc(ex.time_label) : "date not on the timetable";
+      html += '<section class="fs-subj"><header><b>' + esc(s.name) + "</b><span>" + esc(s.code) + " \u00b7 " + when + "</span></header>";
+      html += finGroup("Papers", papers.map(finRowLink), papers.length);
+      html += finGroup("Solutions", sols.map(finRowLink), sols.length);
+      var vrows = vids.map(finRowLink).concat(catVids.map(finRowCat));
+      html += finGroup("Videos", vrows, vrows.length);
+      html += "</section>";
+    });
+    html += '<p class="fs-note">Only English has videos inside its finals material. The other subjects\u2019 revision videos are pulled in from the library where they exist.</p>';
+    return html;
+  }
+
   function viewHome() {
     var total = CAT.subjects.reduce(function (n, s) { return n + s.count; }, 0);
     var html = "";
     html += '<p class="home-line">First year \u00b7 Fall 2026 \u00b7 ' + total + " files</p>";
     html += nextExamStrip();
+    html += finalsSetsBlock();
     html += planStrip();
     html += introBlock();
     html += searchBox("q-home", "Search subjects and files", active.q);
