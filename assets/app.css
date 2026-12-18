@@ -549,3 +549,17 @@ a.plan-strip:hover{border-color:var(--accent)}
 /* finals: two page images of one exam read as two lines, never a dot alone on a line */
 .fin-list li .part{display:block}
 .fin-list li .part + .part{margin-top:2px}
+
+/* look experiment: a hero band at the top of the home page */
+.x-hero{position:relative;overflow:hidden;margin:0 0 18px;padding:26px 20px 22px;border-radius:22px;background:#0f1b2d;color:#fff;box-shadow:0 12px 30px rgba(15,27,45,.18)}
+.x-hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+.x-hero>*{position:relative}
+.x-hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.x-kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.x-sig{height:26px;width:auto;opacity:.92}
+.x-hero-h{margin:16px 0 10px;font-size:38px;line-height:1.02;letter-spacing:-.02em;font-weight:800;color:#fff}
+.x-hero-p{margin:0;max-width:44ch;font-size:15px;line-height:1.45;color:rgba(255,255,255,.78)}
+.x-hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.x-btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.28);color:#fff;font-weight:600;font-size:14px;text-decoration:none}
+.x-btn.x-primary{background:#f0a32c;border-color:#f0a32c;color:#1b1200}
+@media(min-width:760px){.x-hero{padding:44px 40px 40px;border-radius:28px}.x-hero-h{font-size:62px}.x-hero-p{font-size:17px}}

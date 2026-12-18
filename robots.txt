@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://mhacu.pages.dev/sitemap.xml

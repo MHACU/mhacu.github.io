@@ -519,7 +519,13 @@
   function viewHome() {
     var total = CAT.subjects.reduce(function (n, s) { return n + s.count; }, 0);
     var html = "";
-    html += '<p class="home-line">First year \u00b7 Fall 2026 \u00b7 ' + total + " files</p>";
+    html += '<section class="x-hero">' +
+      '<div class="x-hero-top"><span class="x-kicker">Ahram Canadian University \u00b7 Fall 2026</span>' +
+      '<img class="x-sig" src="./assets/mh-signature-small-36-48px-white.svg" alt="" width="72" height="47"></div>' +
+      '<h1 class="x-hero-h">First year,<br>one place.</h1>' +
+      '<p class="x-hero-p">' + CAT.subjects.length + ' subjects, ' + total + ' files, and every video, paper and worked solution, in one hub.</p>' +
+      '<div class="x-hero-cta"><a class="x-btn x-primary" href="#/finals">Finals material</a><a class="x-btn" href="#/videos">All videos</a></div>' +
+      '</section>';
     html += nextExamStrip();
     html += planStrip();
     html += introBlock();
@@ -1882,6 +1888,52 @@
     app.innerHTML = html;
   }
 
+  /* per-page title and description for the browser tab and for share previews */
+  function setMeta(sel, val) {
+    var el = document.querySelector(sel);
+    if (el) el.setAttribute("content", val);
+  }
+  function updateMeta(state) {
+    var parts = state.path.split("/").filter(Boolean);
+    var title = "ACU \u2014 Engineering Hub";
+    var desc = "First-year engineering at Ahram Canadian University: seven subjects, 606 files, 82 videos, model papers and worked solutions.";
+    if (parts[0] === "s" && SUBJ[parts[1]]) {
+      var s = SUBJ[parts[1]];
+      if (parts.length === 2) {
+        title = s.name + " (" + s.code + ") \u2014 ACU Engineering Hub";
+        desc = s.name + ": " + s.count + " files across " + s.sections.length + " sections, with the videos, papers and worked solutions.";
+      } else {
+        var sec = s.sections.find(function (x) { return x.id === parts[2]; }) ||
+          (SHELF_SUBJECTS[s.id] ? shelvesFor(s).find(function (x) { return x.id === parts[2]; }) : null);
+        if (sec) {
+          title = sec.title + " \u00b7 " + s.name + " \u2014 ACU Engineering Hub";
+          desc = sec.title + " for " + s.name + " (" + s.code + "), from the first-year engineering hub.";
+        }
+      }
+    } else if (parts[0] === "f" && parts[1]) {
+      var hit = fileById(parts[1]);
+      if (hit) {
+        title = headingName(hit.f) + " \u2014 " + hit.s.name + " \u00b7 ACU";
+        desc = headingName(hit.f) + ", " + hit.s.name + " (" + hit.s.code + "). Opens in the hub.";
+      }
+    } else if (parts[0] === "finals") {
+      title = "Finals material \u2014 ACU Engineering Hub";
+      desc = "Every final exam by term, then the models with their papers and worked solutions.";
+    } else if (parts[0] === "videos") {
+      title = "All videos \u2014 ACU Engineering Hub";
+      desc = "Every video on the site in one flat list, newest first.";
+    } else if (parts[0] === "timetable") {
+      title = "Timetable \u2014 ACU Engineering Hub";
+      desc = "The exam timetable for first-year engineering.";
+    }
+    document.title = title;
+    setMeta('meta[name="description"]', desc);
+    setMeta('meta[property="og:title"]', title);
+    setMeta('meta[property="og:description"]', desc);
+    setMeta('meta[name="twitter:title"]', title);
+    setMeta('meta[name="twitter:description"]', desc);
+  }
+
   /* only the rows that really are videos: a PDF filed in a group called
      "Lectures & Videos" is not one */
   function isRealVideo(f) {
@@ -2064,6 +2116,7 @@
     } else if (parts[0] === 'x' && SUBJ[parts[1]] && SUBJ[parts[1]].extras[+parts[2]] && parts.length === 3) {
       viewExtra(SUBJ[parts[1]], SUBJ[parts[1]].extras[+parts[2]], +parts[2]);
     } else viewNotFound();
+    updateMeta(state);
     syncHowto(state);
     saveResume(state);
     var y = routeState(state.key).y;

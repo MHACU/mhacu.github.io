@@ -1,0 +1,28 @@
+{
+ "name": "ACU Engineering Hub",
+ "short_name": "ACU Hub",
+ "description": "First-year engineering at Ahram Canadian University, in one hub.",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#0f1b2d",
+ "theme_color": "#0f1b2d",
+ "icons": [
+  {
+   "src": "./assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "./assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "./assets/icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}
