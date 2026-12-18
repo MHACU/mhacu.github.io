@@ -738,9 +738,18 @@
     (s.files_at_root || []).forEach(function (f) { out.push({ f: f, sec: { title: "Course files" }, g: { name: "" } }); });
     return out;
   }
+  var CANON_TEST = [
+    [/course map|mind map/i, "map"],
+    [/foundations/i, "found"],
+    [/quick revision|formula and keywords|keywords/i, "rev"],
+    [/question bank|question set|\bquiz\b|\bbank\b/i, "bank"],
+    [/solved/i, "solved"],
+    [/lecture/i, "lect"],
+    [/revision|\bmock\b/i, "rev"]
+  ];
   function canonOf(it) {
     var name = it.f.name || "";
-    for (var i = 0; i < CANON.length; i++) if (CANON[i].test.test(name)) return CANON[i].id;
+    for (var i = 0; i < CANON_TEST.length; i++) if (CANON_TEST[i][0].test(name)) return CANON_TEST[i][1];
     return "extras";
   }
   function resRow(it) {
