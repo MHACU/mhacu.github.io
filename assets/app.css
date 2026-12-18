@@ -700,9 +700,11 @@ body{background-image:none!important;background:var(--ground);color:var(--ink)}
 .bar-btn{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:var(--r-ctl);background:var(--raised);color:var(--ink);font-size:17px;cursor:pointer}
 .bar-btn:active{background:var(--wash)}
 .side{display:none}
-.tabbar{position:fixed;inset-inline:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-top:1px solid var(--line);padding-block:6px calc(6px + env(safe-area-inset-bottom))}
+.tabbar{position:fixed;inset-inline:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-top:1px solid var(--line);padding-block:6px calc(6px + env(safe-area-inset-bottom))}
 .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px;justify-content:center;font-size:11px;font-weight:500;text-decoration:none;color:var(--muted)}
 .tabbar a span{font-size:17px;line-height:1}
+.tabbar a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;padding-inline:2px}
+@media(max-width:360px){.tabbar a{font-size:10px}.tabbar a span{font-size:16px}}
 .tabbar a[aria-current="true"]{color:var(--accent);font-weight:600}
 .wrap{max-width:760px;margin:0 auto;padding:16px 16px calc(84px + env(safe-area-inset-bottom))}
 @media(min-width:900px){
@@ -802,6 +804,16 @@ body{background-image:none!important;background:var(--ground);color:var(--ink)}
 .film-mh{height:48px;width:auto;display:block;margin-block-end:10px;filter:brightness(0) invert(1)}
 :root[data-theme="light"] .film-mh{filter:none}
 @media(max-width:420px){.acu-logo{height:26px}.brand-mh{height:36px}}
+/* 360 px phones: the top bar must not push the layout wider than the screen,
+   or the fixed tabbar stretches with it and the last tab is clipped */
+@media(max-width:380px){
+  .bar{padding:8px 8px;gap:8px}
+  .acu-logo{height:24px}.brand-mh{height:30px}
+  .brand-label b{font-size:14px}
+  .bar-count{font-size:12px}
+  .bar-tools{gap:6px;margin-inline-start:8px}
+  .bar-btn{width:38px;height:38px;font-size:16px}
+}
 
 /* continue studying: the real page of the document he is on */
 .cont-card{display:flex;align-items:center;gap:14px;padding:12px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--raised);color:var(--ink);text-decoration:none}
@@ -945,8 +957,11 @@ body>.tabbar{position:fixed;z-index:21}
 .res-tab{position:absolute;left:8px;top:50%;transform:translateY(-50%);min-width:30px;padding:3px 3px 2px;
   border:1px solid var(--line);border-radius:5px;background:var(--raised);color:var(--muted);
   font-size:10px;font-weight:600;letter-spacing:.04em;line-height:1.15;text-align:center;
-  font-variant-numeric:tabular-nums;text-transform:none;white-space:nowrap}
-.res-row:hover .res-tab,.res-row:focus-visible .res-tab{color:var(--ink);border-color:rgba(155,123,255,.55)}
+  font-variant-numeric:tabular-nums;text-transform:none;white-space:nowrap;
+  transition:transform 160ms var(--ease),color 160ms var(--ease),border-color 160ms var(--ease)}
+.res-row:hover .res-tab,.res-row:focus-visible .res-tab{
+  color:var(--ink);border-color:rgba(155,123,255,.55);
+  transform:translateY(-50%) translateX(2px)}
 @media(min-width:1100px){.res-row{padding-left:50px}.res-tab{min-width:32px;font-size:10.5px}}
 
 /* a video plays inside the page; the site never hands him off to Drive */
@@ -968,14 +983,51 @@ body>.tabbar{position:fixed;z-index:21}
   .sec-prev img{transition:none}
 }
 
-/* the countdown ticks, the reader's page lands, nothing loops */
-.bar-count.tick b{animation:tick 220ms cubic-bezier(.2,.7,.3,1)}
-@keyframes tick{0%{transform:translateY(-2px);opacity:.5}100%{transform:none;opacity:1}}
+/* the reader's page lands when he turns it; nothing loops */
 .rpage.turned{animation:page-turn 180ms cubic-bezier(.2,.7,.3,1)}
 @keyframes page-turn{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){
-  .bar-count.tick b,.rpage.turned{animation:none}
+  .rpage.turned{animation:none}
 }
+
+/* ---- text arrival and landing: transform + opacity only, under 200 ms ---- */
+@keyframes txt-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes txt-drop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@keyframes txt-slide{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+@keyframes num-land{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes tick-in{0%{opacity:.4;transform:translateY(-3px)}100%{opacity:1;transform:none}}
+@keyframes dot-in{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+
+/* page headings arrive once, on route render */
+.eyebrow{animation:txt-drop 160ms var(--ease) both}
+.page-h,.course-band-h,.viewer-title{animation:txt-rise 180ms var(--ease) both}
+.viewer-meta{animation:txt-drop 140ms var(--ease) 40ms both}
+
+/* the next-exam card heading: waits for the card's own reveal, not for insert */
+.reveal.in .ecard-course{animation:txt-rise 180ms var(--ease) 40ms both}
+
+/* section headings inside .reveal */
+.reveal .dash-h{opacity:0;transform:translateX(-6px)}
+.reveal.in .dash-h{opacity:1;transform:none;
+  transition:opacity 160ms var(--ease),transform 160ms var(--ease)}
+
+/* file counts landing once, only where a .reveal ancestor exists.
+   The Courses screen's .course-grid has no .reveal ancestor on purpose:
+   wrapping it later would hide seven file counts until the observer fires. */
+.reveal .row-count,.reveal .wsec-n{opacity:0;transform:translateY(4px)}
+.reveal.in .row-count,.reveal.in .wsec-n,
+.row-count.is-land,.wsec-n.is-land{opacity:1;transform:none;
+  transition:opacity 160ms var(--ease) 60ms,transform 160ms var(--ease) 60ms}
+
+/* the countdown: transient class, added only when the value actually changed */
+.ecard-days.is-tick,.bar-count b.is-tick{display:inline-block;
+  animation:tick-in 160ms var(--ease) both}
+
+/* sticky preview caption, matched to .sec-prev img at 90 ms */
+.sec-prev-cap.is-swap{animation:num-land 90ms cubic-bezier(.2,.7,.3,1) both}
+
+/* file viewer live dot: one entrance, never pulses */
+.pv-head .live{animation:dot-in 180ms var(--ease) both}
 
 /* his mark signs the preview card instead of crowding the frame */
 .pv-mh{height:40px;width:auto;margin-inline-start:auto;opacity:1;filter:brightness(0) invert(1)}

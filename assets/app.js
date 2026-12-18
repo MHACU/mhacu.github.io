@@ -810,25 +810,41 @@
     if (!ex || !ex.date) { el.textContent = ""; return; }
     var d = daysUntil(ex.date);
     var txt = (d === null || d < 0 ? "\u2014" : d) + "|" + ex.course;
-    var was = el.getAttribute("data-txt");
     el.innerHTML = '<b>' + (d === null || d < 0 ? "\u2014" : d) + "</b> " +
       (d === 1 ? "day" : "days") + ' <span class="bar-count-sub">' + esc(ex.course) + "</span>";
     el.setAttribute("data-txt", txt);
-    if (was && was !== txt) {
-      el.classList.remove("tick");
-      void el.offsetWidth;
-      el.classList.add("tick");
-    }
   }
-  /* the countdown is alive: it recomputes every minute, so it changes in front of him */
-  var barTimer = null;
-  function startBarTick() {
-    if (barTimer) return;
-    barTimer = setInterval(function () {
-      if (document.hidden) return;
-      paintBarCount();
-    }, 60000);
+  /* ---- the countdown: 60 s, minute-aligned, recomputed from the clock ---- */
+  var cdTimer = null;
+
+  /* one wording, shared by the card and the bar */
+  function daysLabel(d) {
+    if (d === null || d < 0) return "";
+    return d === 0 ? "Today" : d === 1 ? "1 day left" : d + " days left";
   }
+
+  function syncCountdown() {
+    var ex = nextExam();
+    if (!ex || !ex.date) return;
+    var d = daysUntil(ex.date);
+    var barEl = document.querySelector(".bar-count b");
+    var cardEl = document.querySelector(".ecard-days");
+    if (barEl) pulseText(barEl, String(d === null || d < 0 ? "\u2014" : d));
+    if (cardEl) pulseText(cardEl, daysLabel(d));
+  }
+
+  function scheduleCountdown() {
+    if (cdTimer) clearTimeout(cdTimer);
+    syncCountdown();
+    var msToNextMin = 60000 - (Date.now() % 60000) + 50;
+    cdTimer = setTimeout(scheduleCountdown, msToNextMin);
+  }
+
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) scheduleCountdown();
+  });
+  window.addEventListener("pageshow", scheduleCountdown);
+  window.addEventListener("focus", scheduleCountdown);
 
   function cleanSectionTitle(t) {
     return String(t || "").replace(/^\s*\d+\s*[-.\u2013]\s*/, "").replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, " ").replace(/\s+/g, " ").trim();
@@ -909,28 +925,24 @@
     html += foot();
     app.innerHTML = html;
     wireSectionPreview();
-    countUpAll();
     wireSearch("q-sub", "subject", s);
   }
 
-  /* numbers arrive rather than appear: one short count, once, on the home screen */
-  function countUpAll() {
-    if (!app || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
-    var els = app.querySelectorAll(".row-count");
-    Array.prototype.forEach.call(els, function (el) {
-      var target = parseInt(el.textContent.replace(/[^0-9]/g, ""), 10);
-      if (!target || target < 12) return;
-      var t0 = 0;
-      function step(ts) {
-        if (!t0) t0 = ts;
-        var k = Math.min(1, (ts - t0) / 420);
-        el.textContent = String(Math.round(target * (0.6 + 0.4 * k)));
-        if (k < 1) requestAnimationFrame(step);
-        else el.textContent = String(target);
-      }
-      el.textContent = "0";
-      requestAnimationFrame(step);
-    });
+  /* ---- text motion helpers ---- */
+  function pulseText(el, nextText) {
+    if (!el || el.textContent === nextText) return;
+    el.textContent = nextText;
+    el.classList.remove("is-tick");
+    void el.offsetWidth;
+    el.classList.add("is-tick");
+  }
+
+  function swapPrevCap(capEl, nextText) {
+    if (!capEl || capEl.textContent === nextText) return;
+    capEl.textContent = nextText;
+    capEl.classList.remove("is-swap");
+    void capEl.offsetWidth;
+    capEl.classList.add("is-swap");
   }
 
   /* the desk: the sheet beside the list shows whatever row you are on */
@@ -951,7 +963,7 @@
           img.style.opacity = "0";
           setTimeout(function () { img.setAttribute("src", next); img.style.opacity = "1"; }, 90);
         }
-        if (cap) cap.textContent = (row && row.getAttribute("data-cap")) || homeCap;
+        if (cap) swapPrevCap(cap, (row && row.getAttribute("data-cap")) || homeCap);
         fig.classList.toggle("is-live", !!row);
       }
       function rowOf(t) { return t && t.closest ? t.closest(".res-row") : null; }
@@ -2521,6 +2533,9 @@
   }
 
   /* One fixed line per page, picked from the path so it never changes between visits. */
+  /* Not rendered: every line in this list was written by the agent, not by him,
+     so it is out of the build until he approves specific lines. Kept here so
+     nothing is lost. */
   var FOOT_LINES = [
     "You don't have to understand it all tonight. There's always a next page.",
     "Confusion is what learning feels like from the inside.",
@@ -2549,7 +2564,6 @@
     return '<footer class="foot"><div class="foot-block">' +
       '<img class="foot-mh" src="./assets/mh-mark-ink.svg" alt="MH">' +
       '<span class="foot-rule" aria-hidden="true"></span>' +
-      '<p class="foot-line">' + esc(footLine()) + '</p>' +
       '<p class="foot-extra"><a href="#/more">Extra <span class="fx-sub">GPA \u00b7 Games</span></a></p></div></footer>' + sheetStamp();
   }
 
@@ -2731,6 +2745,11 @@
     }
     return '<div class="rpages" data-pages="' + f.pages + '">' + imgs + "</div>";
   }
+  /* A citation can point at a page: ?p=42 opens the reader on page 42. */
+  function pageParam() {
+    var m = /[?&]p=(\d+)/.exec(location.search) || /[?&]p=(\d+)/.exec(location.hash);
+    return m ? Number(m[1]) : 0;
+  }
   function viewReader(id) {
     var hit = fileById(id);
     if (!hit) { viewNotFound(); return; }
@@ -2786,6 +2805,29 @@
       app.querySelectorAll("[data-rp]").forEach(function (b) {
         b.addEventListener("click", function () { jump(at + Number(b.getAttribute("data-rp"))); });
       });
+      var want = pageParam();
+      if (want > 1) {
+        at = Math.max(1, Math.min(total, want));
+        /* page images have no height until they load, so re-seat the page
+           once they arrive, and stop as soon as he scrolls himself */
+        var settleOn = true;
+        function settle() {
+          if (!settleOn) return;
+          var el2 = document.getElementById("rp" + at);
+          if (el2) rb.scrollTop = topOf(el2);
+          if (cur) cur.textContent = at;
+        }
+        ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) {
+          rb.addEventListener(ev, function () { settleOn = false; }, { passive: true });
+        });
+        settle();
+        Array.prototype.forEach.call(rb.querySelectorAll("img"), function (im) {
+          if (!im.complete) im.addEventListener("load", settle, { once: true });
+        });
+        window.addEventListener("load", settle, { once: true });
+        setTimeout(settle, 400);
+        setTimeout(settle, 1200);
+      }
       var ticking = false;
       rb.addEventListener("scroll", function () {
         if (ticking) return;
@@ -2961,7 +3003,7 @@
     syncHowto(state);
     wireReveal();
     paintBarCount();
-    startBarTick();
+    scheduleCountdown();
     saveResume(state);
     var y = routeState(state.key).y;
     window.scrollTo(0, y);
