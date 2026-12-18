@@ -637,7 +637,7 @@
     var subj = SUBJ[ex.id];
     return '<section class="dash-sec"><h2 class="dash-h">Next exam</h2>' +
       '<div class="ecard">' +
-      '<div class="ecard-top"><span class="ecard-when">' + esc(ex.day_label) + " \\u00b7 " + esc(ex.time_label) + "</span>" +
+      '<div class="ecard-top"><span class="ecard-when">' + esc(ex.day_label) + " \u00b7 " + esc(ex.time_label) + "</span>" +
       (days ? '<span class="ecard-days">' + esc(days) + "</span>" : "") + "</div>" +
       '<h3 class="ecard-course">' + esc(ex.course) + "</h3>" +
       '<div class="ecard-acts">' +
@@ -668,15 +668,15 @@
     return '<section class="dash-sec"><h2 class="dash-h">Continue studying</h2>' +
       '<a class="dash-row" href="#/f/' + esc(hit.f.id) + '">' +
       '<span class="row-main"><b>' + esc(shownName(hit.f)) + "</b>" +
-      "<span>" + esc(hit.s.name) + (hit.sec.title ? " \\u203a " + esc(hit.sec.title) : "") + "</span></span>" +
-      '<span class="row-go" aria-hidden="true">\\u203a</span></a></section>';
+      "<span>" + esc(hit.s.name) + (hit.sec.title ? " \u203a " + esc(hit.sec.title) : "") + "</span></span>" +
+      '<span class="row-go" aria-hidden="true">\u203a</span></a></section>';
   }
   function dashCourses() {
     var rows = CAT.subjects.map(function (s) {
       return '<a class="dash-row" href="#/s/' + esc(s.id) + '">' +
         '<span class="row-main"><b>' + esc(s.name) + "</b><span>" + esc(s.full) + "</span></span>" +
         '<span class="row-count">' + s.count + "</span>" +
-        '<span class="row-go" aria-hidden="true">\\u203a</span></a>';
+        '<span class="row-go" aria-hidden="true">\u203a</span></a>';
     }).join("");
     return '<section class="dash-sec"><div class="dash-head"><h2 class="dash-h">Your courses</h2>' +
       '<a class="dash-more" href="#/courses">All seven</a></div>' + rows + "</section>";
@@ -736,7 +736,7 @@
       list.map(function (e) {
         var subj = SUBJ[e.id];
         var inner = '<span class="row-main"><b>' + esc(e.course) + "</b><span>" +
-          (e.date ? esc(e.day_label) + " \\u00b7 " + esc(e.time_label) : "date not published yet") + "</span></span>";
+          (e.date ? esc(e.day_label) + " \u00b7 " + esc(e.time_label) : "date not published yet") + "</span></span>";
         return subj ? '<a class="dash-row" href="#/s/' + esc(subj.id) + '">' + inner + '<span class="row-go" aria-hidden="true">\u203a</span></a>'
                     : '<div class="dash-row">' + inner + "</div>";
       }).join("") + "</section>";
