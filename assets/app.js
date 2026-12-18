@@ -778,6 +778,7 @@
     var tab = num ? "S" + num : isVid ? "VID" : /map/i.test(f.name) ? "MAP" :
       /\.(png|jpe?g|webp|gif)$/i.test(f.name) ? "IMG" : /\.html?$/i.test(f.name) ? "DECK" : "";
     return '<a class="res-row" href="#/f/' + esc(f.id) + '"' + pv + ">" + thumb + (tab ? '<span class="res-tab" aria-hidden="true">' + esc(tab) + "</span>" : "") +
+      (isVid ? '<img class="res-mh" src="./assets/mh-mark-ink.svg" alt="" aria-hidden="true">' : "") +
       '<span class="res-main"><b>' + esc(shownName(f)) + "</b><span>" + esc(meta) + "</span></span>" +
       '<span class="res-go" aria-hidden="true">\u203a</span></a>';
   }
@@ -1116,7 +1117,7 @@
       href: "https://drive.google.com/drive/folders/1YL_m9I9gpU-3-0aFCmyh3Gt_ygvudmd1",
       label: "Explained solutions: the answers, worked through",
       note: "The papers here are the attempt. The solutions sit one click away because they are the correction after it.",
-      go: "Open the solutions folder in Drive \u2192"
+      go: "See the explained solutions \u2192"
     }
   };
   function viewSection(s, sec) {
@@ -1274,22 +1275,16 @@
 
     var readHref = "#/r/" + encodeURIComponent(f.id);
     html += '<div class="actions">' +
-      (isVideo
-        ? '<a class="btn primary" href="' + esc(f.web) + '" target="_blank" rel="noopener">' + (f.local ? "Open the file" : "Open in Drive") + '</a>'
-        : '<a class="btn primary" href="' + esc(readHref) + '">Read full screen</a>') +
-      '<a class="btn" href="' + esc(f.download) + '" target="_blank" rel="noopener" download>Download</a>' +
-      (isVideo || f.pages ? "" : '<a class="btn" href="' + esc(f.web) + '" target="_blank" rel="noopener">Open in Drive</a>') + '</div>';
+      (isVideo ? "" : '<a class="btn primary" href="' + esc(readHref) + '">Read full screen</a>') +
+      '<a class="btn' + (isVideo ? " primary" : "") + '" href="' + esc(f.download) + '" target="_blank" rel="noopener" download>Download</a>' +
+      (isVideo || f.pages ? "" : '<a class="btn" href="' + esc(readHref) + '">Open here</a>') + '</div>';
     var shot;
     if (f.video) {
       shot = '<div class="player"><img class="film-mh" src="./assets/mh-mark-ink.svg" alt="" aria-hidden="true"><video controls playsinline preload="none"' +
         (f.thumb ? ' poster="./' + esc(f.thumb) + BUILDQ + '"' : '') + '>' +
         '<source src="' + esc(mediaSrc(f.video)) + '" type="video/mp4">Your browser cannot play this video.</video></div>';
     } else if (f.kind === "video") {
-      shot = '<a class="filmlink" href="https://drive.google.com/file/d/' + esc(f.id) + '/view" target="_blank" rel="noopener">' +
-        '<img class="film-mh" src="./assets/mh-mark-ink.svg" alt="" aria-hidden="true">' +
-        '<span class="fl-play" aria-hidden="true">\u25b6</span>' +
-        '<span class="fl-t">Open the video</span>' +
-        '<span class="fl-d">It plays in Drive, on its own page, when you press it.</span></a>';
+      shot = '<div class="embed16"><iframe src="https://drive.google.com/file/d/' + esc(f.id) + '/preview" loading="lazy" allow="autoplay; fullscreen" allowfullscreen title="' + esc(shownName(f)) + '"></iframe></div>';
     } else if (f.pages) {
       shot = '<a class="pv-entry" href="' + esc(readHref) + '" aria-label="Read ' + esc(f.name) + ' full screen">' +
         '<img class="pv-cover" src="./pages/' + encodeURIComponent(f.id) + '/page-001.jpg' + BUILDQ + '" alt="" loading="lazy">' +
@@ -1314,12 +1309,12 @@
       (f.video
         ? "Played from this site \u00b7 " + (Math.round((f.size || 0) / 1048576 * 10) / 10) + " MB"
         : f.kind === "video"
-        ? "Played from Drive \u00b7 this recording is not copied onto the site"
+        ? "Plays here, inside the page \u00b7 the recording itself stays in the Drive"
         : f.pages
         ? f.pages + (f.pages === 1 ? " page" : " pages") + " \u00b7 served from this site \u00b7 tap to read full screen"
         : f.thumb
           ? (f.kind === "video" ? "Opening frame" : "First page") + " \u00b7 served from this site"
-          : "This file is not stored on this site \u00b7 opens in Drive") +
+          : "Opens here, inside the site") +
       "</div></div>";
     html += foot();
     app.innerHTML = html;
@@ -1694,9 +1689,7 @@
       html += '<div class="fin-video">' + (it.video
         ? '<video controls playsinline preload="none" poster="./thumbs/' + esc(it.id) + '.jpg' + BUILDQ + '"' +
           '><source src="' + esc(mediaSrc(it.video)) + '" type="video/mp4">Your browser cannot play this video.</video>'
-        : '<a class="filmlink" href="https://drive.google.com/file/d/' + esc(it.id) + '/view" target="_blank" rel="noopener">' +
-          '<span class="fl-play" aria-hidden="true">\u25b6</span><span class="fl-t">Open the video</span>' +
-          '<span class="fl-d">It plays in Drive when you press it.</span></a>') +
+        : '<div class="embed16"><iframe src="https://drive.google.com/file/d/' + esc(it.id) + '/preview" loading="lazy" allow="autoplay; fullscreen" allowfullscreen title="' + esc(shownName(it)) + '"></iframe></div>') +
         (it.video ? '<span class="fin-cap">Plays on this site when you press play</span>' : "") + "</div>";
     }
     return html + "</li>";
@@ -2479,7 +2472,7 @@
     CHEM_AC.rows.forEach(function (r) { var it = chemFind(r.prefix); if (it) html += chemRow(it, r.note + " \u00b7 " + shownName(it.f)); });
     var sol = chemFind(CHEM_AC.pages.file);
     if (sol) {
-      html += '<a class="c-row c-row-deep" href="https://drive.google.com/file/d/' + esc(sol.f.id) + '/view#page=' + CHEM_AC.pages.page + '" target="_blank" rel="noopener">' +
+      html += '<a class="c-row c-row-deep" href="#/r/' + esc(sol.f.id) + '">' +
         '<span class="c-main"><span class="c-title">Solutions \u00b7 ' + esc(CHEM_AC.pages.span) + "</span>" +
         '<span class="c-meta">' + esc(shownName(sol.f)) + " \u00b7 opens on the page, not at the start</span></span>" +
         '<span class="c-badge">PDF</span></a>';

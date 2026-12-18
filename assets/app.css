@@ -946,3 +946,10 @@ body>.tabbar{position:fixed;z-index:21}
   font-variant-numeric:tabular-nums;text-transform:none;white-space:nowrap}
 .res-row:hover .res-tab,.res-row:focus-visible .res-tab{color:var(--ink);border-color:rgba(155,123,255,.55)}
 @media(min-width:1100px){.res-row{padding-left:50px}.res-tab{min-width:32px;font-size:10.5px}}
+
+/* a video plays inside the page; the site never hands him off to Drive */
+.embed16{position:relative;width:100%;max-width:860px;aspect-ratio:16/9;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;margin-block:8px}
+.embed16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.res-mh{height:48px;width:auto;flex:0 0 auto;margin-inline-start:auto;margin-inline-end:6px;opacity:1;filter:brightness(0) invert(1)}
+:root[data-theme="light"] .res-mh{filter:none}
+@media(max-width:640px){.res-mh{height:28px}}
