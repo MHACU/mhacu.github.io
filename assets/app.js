@@ -1882,6 +1882,11 @@
     app.innerHTML = html;
   }
 
+  /* only the rows that really are videos: a PDF filed in a group called
+     "Lectures & Videos" is not one */
+  function isRealVideo(f) {
+    return f.kind === "video" || !!f.video || /\.(mp4|mov|m4v|webm)$/i.test(String(f.name || ""));
+  }
   /* one flat list of every video on the site, newest first, nothing to open */
   function viewAllVideos() {
     var items = [];
@@ -1889,7 +1894,7 @@
       s.sections.forEach(function (sec) {
         sec.groups.forEach(function (g) {
           g.files.forEach(function (f) {
-            if (isVideoFile(f, g.name)) items.push({ f: f, s: s, sec: sec });
+            if (isRealVideo(f)) items.push({ f: f, s: s, sec: sec });
           });
         });
       });
