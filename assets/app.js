@@ -770,7 +770,10 @@
     var f = it.f;
     var isVid = !!(f.video || (f.kind === "video" && !/\.pdf$/i.test(f.name)));
     var num = sheetNumber(f.name);
-    var meta = fmtSize(f.size);
+    var dur = f.dur || f.duration || "";
+    var lesson = (String(f.name).match(/\bLesson\s*(\d{1,2})\b/i) || [])[1] ||
+      (String(f.name).match(/^[^-]{2,40}?\s-\s(\d{1,2})\s-/) || [])[1] || "";
+    var meta = [num ? "Sheet " + num : (lesson ? "Lesson " + lesson : ""), dur, fmtSize(f.size)].filter(Boolean).join(" \u00b7 ");
     var thumb = f.thumb
       ? '<span class="res-thumb"><img class="res-th" src="./' + esc(f.thumb) + BUILDQ + '" alt="" loading="lazy" decoding="async"></span>'
       : "";
@@ -1321,7 +1324,7 @@
       (isVideo || f.pages ? "" : '<a class="btn" href="' + esc(readHref) + '">Open here</a>') + '</div>';
     var shot;
     if (f.video) {
-      shot = '<div class="player"><img class="film-mh" src="./assets/mh-mark-ink.svg" alt="" aria-hidden="true"><video controls playsinline preload="none"' +
+      shot = '<div class="player"><video controls playsinline preload="none"' +
         (f.thumb ? ' poster="./' + esc(f.thumb) + BUILDQ + '"' : '') + '>' +
         '<source src="' + esc(mediaSrc(f.video)) + '" type="video/mp4">Your browser cannot play this video.</video></div>';
     } else if (f.kind === "video") {
@@ -1344,7 +1347,8 @@
     }
     html += '<div class="frame">' +
       '<div class="pv-head"><span class="live" aria-hidden="true"></span>' +
-      '<span class="lbl">Preview</span><span class="nm">' + shownHtml(f) + "</span></div>" +
+      '<span class="lbl">' + (isVideo ? "Video" : "Preview") + '</span><span class="nm">' + shownHtml(f) + "</span>" +
+      '<img class="pv-mh" src="./assets/mh-mark-ink.svg" alt="" aria-hidden="true"></div>' +
       shot +
       '<div class="pv-cap">' +
       (f.video

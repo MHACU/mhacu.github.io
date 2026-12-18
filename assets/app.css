@@ -976,3 +976,10 @@ body>.tabbar{position:fixed;z-index:21}
 @media(prefers-reduced-motion:reduce){
   .bar-count.tick b,.rpage.turned{animation:none}
 }
+
+/* his mark signs the preview card instead of crowding the frame */
+.pv-mh{height:40px;width:auto;margin-inline-start:auto;opacity:1;filter:brightness(0) invert(1)}
+:root[data-theme="light"] .pv-mh{filter:none}
+.player{border-radius:var(--r-card);border:1px solid var(--line);background:#000}
+.player video{display:block;width:100%;height:auto;max-height:calc(100dvh - 240px);background:#000}
+@media(max-width:640px){.pv-mh{height:28px}}
