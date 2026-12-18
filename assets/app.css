@@ -790,14 +790,16 @@ body{background-image:none!important;background:var(--ground);color:var(--ink)}
   .res-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
-/* the two marks: the university's own logo, and his signature */
+/* the two marks: the university's own logo, and his signature, at full strength */
 .acu-logo{height:30px;width:auto;display:block;flex:0 0 auto}
-.brand-mh{height:17px;width:auto;display:block;opacity:.62;filter:invert(1)}
-:root[data-theme="light"] .brand-mh{filter:none;opacity:.55}
-.foot-mh{height:14px;width:auto;display:block;opacity:.4;margin-block-end:8px;filter:invert(1)}
-:root[data-theme="light"] .foot-mh{filter:none;opacity:.35}
-.reader-mh{height:14px;width:auto;opacity:.45;margin-inline-start:auto;margin-inline-end:8px}
-@media(max-width:420px){.acu-logo{height:26px}.brand-mh{height:15px}}
+.brand-mh{height:48px;width:auto;display:block;flex:0 0 auto;opacity:1;filter:brightness(0) invert(1)}
+:root[data-theme="light"] .brand-mh{filter:none}
+.foot-mh{height:24px;width:auto;display:block;opacity:1;margin-block-end:8px;filter:brightness(0) invert(1)}
+:root[data-theme="light"] .foot-mh{filter:none}
+.reader-mh{height:48px;width:auto;opacity:1;margin-inline-start:auto;margin-inline-end:8px;filter:brightness(0) invert(1)}
+.film-mh{height:48px;width:auto;display:block;margin-block-end:6px;filter:brightness(0) invert(1)}
+:root[data-theme="light"] .film-mh{filter:none}
+@media(max-width:420px){.acu-logo{height:26px}.brand-mh{height:36px}}
 
 /* continue studying: the real page of the document he is on */
 .cont-card{display:flex;align-items:center;gap:14px;padding:12px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--raised);color:var(--ink);text-decoration:none}

@@ -1286,6 +1286,7 @@
         '<source src="' + esc(mediaSrc(f.video)) + '" type="video/mp4">Your browser cannot play this video.</video></div>';
     } else if (f.kind === "video") {
       shot = '<a class="filmlink" href="https://drive.google.com/file/d/' + esc(f.id) + '/view" target="_blank" rel="noopener">' +
+        '<img class="film-mh" src="./assets/mh-mark-ink.svg" alt="" aria-hidden="true">' +
         '<span class="fl-play" aria-hidden="true">\u25b6</span>' +
         '<span class="fl-t">Open the video</span>' +
         '<span class="fl-d">It plays in Drive, on its own page, when you press it.</span></a>';
@@ -2327,7 +2328,7 @@
   }
   function foot() {
     return '<footer class="foot"><div class="foot-block">' +
-      '<img class="foot-mh" src="./assets/mh-signature-small-36-48px-ink.svg" alt="MH">' +
+      '<img class="foot-mh" src="./assets/mh-mark-ink.svg" alt="MH">' +
       '<span class="foot-rule" aria-hidden="true"></span>' +
       '<p class="foot-line">' + esc(footLine()) + '</p>' +
       '<p class="foot-extra"><a href="#/more">Extra <span class="fx-sub">GPA \u00b7 Games</span></a></p></div></footer>' + sheetStamp();
@@ -2534,7 +2535,7 @@
     var html = '<div class="reader" role="dialog" aria-modal="true" aria-label="' + esc(title) + '">' +
       '<div class="rhead"><button type="button" class="rclose" data-rclose aria-label="Close the reader">&#10005;</button>' +
       '<span class="rtitle">' + esc(title) + '</span>' +
-      '<img class="reader-mh" src="./assets/mh-signature-small-36-48px-white.svg" alt="MH" aria-hidden="true">' +
+      '<img class="reader-mh" src="./assets/mh-mark-ink.svg" alt="MH" aria-hidden="true">' +
       '<a class="rdl" href="' + esc(f.download) + '" target="_blank" rel="noopener" download aria-label="Download">&#8595;</a></div>' +
       '<div class="rbody" id="rbody">' + body + '</div>' + bar + '</div>';
     app.innerHTML = html;
