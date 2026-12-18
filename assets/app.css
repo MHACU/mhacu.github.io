@@ -953,3 +953,15 @@ body>.tabbar{position:fixed;z-index:21}
 .res-mh{height:48px;width:auto;flex:0 0 auto;margin-inline-start:auto;margin-inline-end:6px;opacity:1;filter:brightness(0) invert(1)}
 :root[data-theme="light"] .res-mh{filter:none}
 @media(max-width:640px){.res-mh{height:28px}}
+
+/* one motion system: the same short transition on every route change, nothing loops */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:180ms;animation-timing-function:cubic-bezier(.2,.7,.3,1)}
+::view-transition-new(root){animation-name:route-in}
+@keyframes route-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sec-prev img{transition:opacity 90ms cubic-bezier(.2,.7,.3,1)}
+.bar-count b{transition:color 160ms cubic-bezier(.2,.7,.3,1)}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
+  .sec-prev img{transition:none}
+}

@@ -906,7 +906,10 @@
       function show(row) {
         var src = row ? row.getAttribute("data-thumb") : "";
         var next = src ? "./" + src + BUILDQ : homeSrc;
-        if (img.getAttribute("src") !== next) img.setAttribute("src", next);
+        if (img.getAttribute("src") !== next) {
+          img.style.opacity = "0";
+          setTimeout(function () { img.setAttribute("src", next); img.style.opacity = "1"; }, 90);
+        }
         if (cap) cap.textContent = (row && row.getAttribute("data-cap")) || homeCap;
         fig.classList.toggle("is-live", !!row);
       }
