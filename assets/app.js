@@ -36,7 +36,7 @@
   function sheetStamp() {
     if (DECOR !== "1") return "";
     var cells = curSubj
-      ? [curSubj.name, curSubj.code, curSubj.count + " files", "Sheet 1 of 1"]
+      ? [curSubj.name, curSubj.code, courseTotal(curSubj) + " files", "Sheet 1 of 1"]
       : ["Engineering hub", CAT.subjects.length + " subjects", "Sheet 1 of 1"];
     return '<div class="sheet-foot" aria-hidden="true"><div class="sheet-view"></div>' +
       '<div class="sheet-stamp">' +
@@ -1013,7 +1013,7 @@
   }
 
   function viewHomeLegacy() {
-    var total = CAT.subjects.reduce(function (n, s) { return n + s.count; }, 0);
+    var total = CAT.subjects.reduce(function (n, s) { return n + courseTotal(s); }, 0);
     var html = "";
     html += '<p class="home-line">First year \u00b7 Fall 2026 \u00b7 ' + total + " files</p>";
     html += nextExamStrip();
@@ -1033,7 +1033,7 @@
       html += '<a class="subj" href="#/s/' + s.id + '">' +
         '<span class="n">' + esc(s.num) + "</span>" +
         '<span class="subject-name"><span class="nm">' + esc(s.name) + '</span><span class="cd">' + esc(s.code) + '</span></span>' +
-        '<span class="ct"><b>' + s.count + '</b> files</span>' + ICON.arrow + '</a>';
+        '<span class="ct"><b>' + courseTotal(s) + '</b> files</span>' + ICON.arrow + '</a>';
     });
     html += "</div>";
     html += "</div>";
@@ -1084,7 +1084,7 @@
     html += '<h1 class="subject-title">' + esc(s.name) + ' <span class="code">' + esc(s.code) + "</span></h1>";
     html += '<p class="lede">' + esc(s.full) + "</p>";
     html += '<div class="statrow"><span><b>' + ((s.units && s.units.length) || s.sections.length) + "</b> " + (s.units && s.units.length ? "headings" : "sections") + "</span>" +
-      "<span><b>" + s.count + "</b> files</span>" +
+      "<span><b>" + courseTotal(s) + "</b> files</span>" +
       (s.updated ? "<span>Updated <b>" + esc(prettyDate(s.updated)) + "</b></span>" : "") + "</div>";
     html += canvasBand(s);
     if (s.id === "eng") {
