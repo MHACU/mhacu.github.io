@@ -551,3 +551,29 @@ a.plan-strip:hover{border-color:var(--accent)}
 /* finals: two page images of one exam read as two lines, never a dot alone on a line */
 .fin-list li .part{display:block}
 .fin-list li .part + .part{margin-top:2px}
+
+/* ===== Chemistry study page ===== */
+.c-banner{display:grid;gap:3px;margin:12px 0 16px;padding:14px 16px;border:1px solid var(--accent);border-radius:16px;background:rgba(11,124,140,.07);text-decoration:none;color:inherit}
+.c-banner b{font-size:15px}
+.c-banner span{font-size:13px;color:var(--muted)}
+.c-jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.c-jump a{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--surface);font-size:13px;text-decoration:none;color:inherit}
+.c-h2{font-size:15px;letter-spacing:.02em;margin:26px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+.c-h3{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+.c-step{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:10px 12px;margin:0 0 10px}
+.c-step-ac{border-color:var(--exam-edge);background:#FBF7EF}
+.c-step-head{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.c-step-head b{font-size:14px}
+.c-n{font-size:11px;font-variant-numeric:tabular-nums;color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:1px 6px;background:var(--raised)}
+.c-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}
+.c-row:first-of-type{border-top:0}
+.c-main{display:grid;gap:2px;min-width:0}
+.c-title{font-size:14px}
+.c-meta{font-size:12px;color:var(--muted)}
+.c-badge{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 8px;background:var(--raised)}
+.c-row-missing{grid-template-columns:1fr;opacity:.75}
+.c-row-missing .c-title{font-size:13px;color:var(--exam);font-style:italic}
+.c-row-deep{border-top:1px dashed var(--exam-edge)}
+.c-note{font-size:12px;color:var(--muted);margin:10px 0}
+.c-missing{margin:6px 0 0;padding-left:20px;font-size:13.5px;line-height:1.5}
+.c-missing li{margin:6px 0}
