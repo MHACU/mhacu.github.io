@@ -550,32 +550,56 @@
   }
   function finalsSetsBlock() {
     if (!FIN || !FIN.subjects) return "";
-    var html = '<h2 class="fs-h2">Finals sets, subject by subject</h2>';
+    var totals = { papers: 0, solutions: 0, videos: 0 };
+    var dates = "";
     FIN.subjects.forEach(function (s) {
       var papers = s.items.filter(function (i) { return i.kind === "models" || i.kind === "papers" || i.kind === "practice"; });
       var sols = s.items.filter(function (i) { return i.kind === "solutions"; });
       var vids = s.items.filter(function (i) { return i.kind === "videos"; });
-      var catVids = finCatVideos(s.id);
-      if (!papers.length && !sols.length && !vids.length && !catVids.length) return;
+      totals.papers += papers.length; totals.solutions += sols.length; totals.videos += vids.length + finCatVideos(s.id).length;
       var ex = finExamOf(s.id);
-      var when = ex ? esc(ex.day_label) + " \u00b7 " + esc(ex.time_label) : "date not on the timetable";
-      html += '<section class="fs-subj"><header><b>' + esc(s.name) + "</b><span>" + esc(s.code) + " \u00b7 " + when + "</span></header>";
-      var vrows = vids.map(finRowLink).concat(catVids.map(finRowCat));
-      var key = "fs-" + s.id;
-      html += '<div class="fs-squares">' +
-        fsSquare(key + "-papers", papers.length, "Papers") +
-        fsSquare(key + "-solutions", sols.length, "Solutions") +
-        fsSquare(key + "-videos", vrows.length, "Videos") +
-        "</div>";
-      html += '<div class="fs-lists">' +
-        fsDetails(key + "-papers", "Papers", papers.map(finRowLink)) +
-        fsDetails(key + "-solutions", "Solutions", sols.map(finRowLink)) +
-        fsDetails(key + "-videos", "Videos", vrows) +
-        "</div>";
+      dates += '<li><b>' + esc(s.name) + '</b><span>' + esc(s.code) + " \u00b7 " + (ex ? esc(ex.day_label) + " \u00b7 " + esc(ex.time_label) : "date not on the timetable") + "</span></li>";
+    });
+    var html = '<h2 class="fs-h2">Finals</h2>';
+    html += '<ul class="fs-dates">' + dates + "</ul>";
+    html += '<div class="fs-squares fs-squares-big">' +
+      fsSquareLink("#/finals/papers", totals.papers, "Papers") +
+      fsSquareLink("#/finals/solutions", totals.solutions, "Solutions") +
+      fsSquareLink("#/finals/videos", totals.videos, "Videos") +
+      "</div>";
+    html += '<p class="fs-note">Every paper, every solution and every video, subject by subject inside each square.</p>';
+    return html;
+  }
+  function fsSquareLink(href, n, label) {
+    return '<a class="fs-sq" href="' + href + '"><b>' + n + "</b><span>" + label + "</span></a>";
+  }
+  function viewFinalsSet(kind) {
+    var label = kind === "papers" ? "Papers" : kind === "solutions" ? "Solutions" : kind === "videos" ? "Videos" : "";
+    if (!label) { viewNotFound(); return; }
+    var html = crumbs([{ label: "Home", href: "#/" }, { label: "Finals", href: "#/finals" }, { label: label }]);
+    html += '<p class="eyebrow">Finals \u00b7 ' + esc(label) + "</p>";
+    html += "<h1>" + esc(label) + "</h1>";
+    var tabs = '<nav class="fs-switch">' +
+      '<a href="#/finals/papers"' + (kind === "papers" ? ' aria-current="page"' : "") + ">Papers</a>" +
+      '<a href="#/finals/solutions"' + (kind === "solutions" ? ' aria-current="page"' : "") + ">Solutions</a>" +
+      '<a href="#/finals/videos"' + (kind === "videos" ? ' aria-current="page"' : "") + ">Videos</a></nav>";
+    html += tabs;
+    var any = 0;
+    FIN.subjects.forEach(function (s) {
+      var rows = [];
+      if (kind === "papers") rows = s.items.filter(function (i) { return i.kind === "models" || i.kind === "papers" || i.kind === "practice"; }).map(finRowLink);
+      else if (kind === "solutions") rows = s.items.filter(function (i) { return i.kind === "solutions"; }).map(finRowLink);
+      else rows = s.items.filter(function (i) { return i.kind === "videos"; }).map(finRowLink).concat(finCatVideos(s.id).map(finRowCat));
+      if (!rows.length) return;
+      any++;
+      var ex = finExamOf(s.id);
+      html += '<section class="fs-subj"><header><b>' + esc(s.name) + '</b><span>' + esc(s.code) + (ex ? " \u00b7 " + esc(ex.day_label) : "") + " \u00b7 " + rows.length + " " + esc(label.toLowerCase()) + "</span></header>";
+      html += rows.join("");
       html += "</section>";
     });
-    html += '<p class="fs-note">Only English has videos inside its finals material. The other subjects\u2019 revision videos are pulled in from the library where they exist.</p>';
-    return html;
+    if (!any) html += '<p class="fs-none">Nothing in the library for this yet.</p>';
+    html += foot();
+    app.innerHTML = html;
   }
 
   function viewHome() {
@@ -606,14 +630,6 @@
 
     html += foot();
     app.innerHTML = html;
-    [].slice.call(document.querySelectorAll(".fs-sq")).forEach(function (b) {
-      b.addEventListener("click", function () {
-        var d = document.getElementById(b.getAttribute("data-open"));
-        if (!d) return;
-        d.open = true;
-        d.scrollIntoView({ block: "start", behavior: "smooth" });
-      });
-    });
     wireSearch("q-home", "home");
     wireIntro();
   }
@@ -2233,6 +2249,7 @@
     else if (parts[0] === 'gpa' && parts.length === 1) viewGpa();
     else if (parts[0] === 'games' && parts.length === 1) viewGames();
     else if (parts[0] === 'finals' && parts.length === 1) viewFinals();
+    else if (parts[0] === 'finals' && parts.length === 2) viewFinalsSet(parts[1]);
     else if (parts[0] === 'more' && parts.length === 1) viewMore();
     else if (parts[0] === 'chem' && parts.length === 1) viewChem();
     else if (parts[0] === 'videos' && parts.length === 1) viewAllVideos();
