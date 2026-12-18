@@ -10,7 +10,7 @@
   /* Decor variant: opt-in through ?decor=1 so the plain build stays byte-identical. */
   var DECOR = (location.search.match(/[?&]decor=([0-3])(?:&|$)/) || [])[1];
   if (DECOR === undefined) DECOR = "3";   /* the Canvas build is the default; ?decor=0 gives the plain one */
-  if (DECOR) {
+  if (DECOR && DECOR !== "0") {
     document.documentElement.setAttribute("data-decor", DECOR);
     var decorSheets = DECOR === "3" ? ["./assets/canvas.css"]
       : ["./assets/decor.css"].concat(DECOR === "2" ? ["./assets/decor-b.css"] : []);
@@ -29,7 +29,7 @@
   }
   var curSubj = null;
   function setMotif(id) {
-    if (!DECOR) return;
+    if (!DECOR || DECOR === "0") return;
     curSubj = SUBJ[id] || null;
     document.documentElement.setAttribute("data-motif", id || "hub");
   }
