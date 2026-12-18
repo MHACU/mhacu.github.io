@@ -517,7 +517,7 @@
   }
 
   /* ================= platform: direction, progress, units ================= */
-  var DIRECTION = (location.search.match(/[?&]d=(today|map|library)(?:&|$)/) || [])[1] || "today";
+  var DIRECTION = (location.search.match(/[?&]d=(today|map|library)(?:&|$)/) || [])[1] || "map";
   var PROG_KEY = "acu.progress.v1";
   function prog() {
     try { var p = JSON.parse(localStorage.getItem(PROG_KEY) || "null"); if (p && p.files && p.units) return p; } catch (e) {}
