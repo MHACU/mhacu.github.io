@@ -2188,10 +2188,11 @@
     });
     if (f.pages && rb) {
       var total = f.pages, at = 1;
+      function topOf(el) { return el.getBoundingClientRect().top - rb.getBoundingClientRect().top + rb.scrollTop; }
       function jump(n) {
         at = Math.max(1, Math.min(total, n));
         var el = document.getElementById("rp" + at);
-        if (el) rb.scrollTo({ top: el.offsetTop - rb.offsetTop, behavior: "smooth" });
+        if (el) rb.scrollTo({ top: topOf(el), behavior: "smooth" });
         if (cur) cur.textContent = at;
       }
       app.querySelectorAll("[data-rp]").forEach(function (b) {
@@ -2206,7 +2207,7 @@
           var mid = rb.scrollTop + rb.clientHeight * 0.35, n = 1;
           for (var i = 1; i <= total; i++) {
             var el = document.getElementById("rp" + i);
-            if (el && el.offsetTop - rb.offsetTop <= mid) n = i;
+            if (el && topOf(el) <= mid) n = i;
           }
           at = n;
           if (cur) cur.textContent = n;
