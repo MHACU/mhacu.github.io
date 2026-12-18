@@ -1278,7 +1278,7 @@
         ? '<a class="btn primary" href="' + esc(f.web) + '" target="_blank" rel="noopener">' + (f.local ? "Open the file" : "Open in Drive") + '</a>'
         : '<a class="btn primary" href="' + esc(readHref) + '">Read full screen</a>') +
       '<a class="btn" href="' + esc(f.download) + '" target="_blank" rel="noopener" download>Download</a>' +
-      (isVideo ? "" : '<a class="btn" href="' + esc(f.web) + '" target="_blank" rel="noopener">Open in Drive</a>') + '</div>';
+      (isVideo || f.pages ? "" : '<a class="btn" href="' + esc(f.web) + '" target="_blank" rel="noopener">Open in Drive</a>') + '</div>';
     var shot;
     if (f.video) {
       shot = '<div class="player"><video controls playsinline preload="none"' +
