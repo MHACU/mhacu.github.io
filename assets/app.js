@@ -1455,6 +1455,9 @@
         hi += '<a class="fin-drive" href="' + esc(drive.href) + '" target="_blank" rel="noopener">' +
           '<b>Solutions for the models</b><span>' + esc(drive.note) + '</span><span class="go">Open the folder \u2192</span></a>';
       }
+      if (vids.length) {
+        hi += '<p class="fin-sub">The answers on video \u00b7 \u0627\u0644\u062d\u0644</p><ul class="fin-list">' + vids.map(finCard).join("") + "</ul>";
+      }
       if (!models.length && !fixed.length) {
         hi += '<p class="fin-note">No model paper for this course is in the Drive yet. The past papers below are what exists.</p>';
       } else if (rows) {
@@ -1465,9 +1468,6 @@
           leftover.map(function (sl) {
             return '<li><a href="#/f/' + esc(sl.id) + '">' + shownHtml(sl) + '</a><span class="fin-badge b-solutions">Solution</span></li>';
           }).join("") + "</ul>";
-      }
-      if (vids.length) {
-        hi += '<p class="fin-sub">The answers on video \u00b7 \u0627\u0644\u062d\u0644</p><ul class="fin-list">' + vids.map(finCard).join("") + "</ul>";
       }
       hi += "</section>";
       exams += finExamsHTML(s, past);
