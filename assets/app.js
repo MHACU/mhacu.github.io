@@ -851,12 +851,13 @@
     if (!hero) { for (var hj = 0; hj < allItems.length; hj++) if (allItems[hj].f.thumb) { hero = allItems[hj].f; break; } }
     var html = '<nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a><span class="sep">\u203a</span>' +
       '<a href="#/courses">Courses</a><span class="sep">\u203a</span><span class="here">' + esc(s.name) + "</span></nav>";
-    html += '<section class="course-band">' +
-      (hero ? '<img class="course-band-img" src="./' + esc(hero.thumb) + BUILDQ + '" alt="" decoding="async">' : "") +
-      '<div class="course-band-body"><h1 class="course-band-h">' + esc(s.name) + "</h1>" +
+    html += '<section class="course-hero">' +
+      '<div class="ch-text"><h1 class="course-band-h">' + esc(s.name) + "</h1>" +
       '<p class="course-band-meta">' + (ex ? esc(ex.day_label) + " \u00b7 " + esc(ex.time_label) + " \u00b7 " : "") + total + " files</p>" +
       (quick ? '<a class="btn primary course-band-act" href="#/f/' + esc(quick.id) + '">Quick Revision</a>' : "") +
-      "</div></section>";
+      "</div>" +
+      (hero ? '<div class="ch-paper"><img src="./' + esc(hero.thumb) + BUILDQ + '" alt="" decoding="async"></div>' : "") +
+      "</section>";
     html += '<p class="course-band-link"><a href="#/finals/papers">Papers and answers \u203a</a></p>';
     html += searchBox("q-sub", "Search in " + s.name, active.q);
     html += '<div id="subject-search-res"></div><div id="subject-rest">';

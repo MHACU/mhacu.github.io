@@ -911,3 +911,16 @@ body>.tabbar{position:fixed;z-index:21}
 .course-band-link{margin:0 0 16px;font-size:14px}
 .course-band-link a{color:var(--accent);text-decoration:none;font-weight:500}
 @media(min-width:1000px){.course-band{min-height:190px}.course-band-body{padding:24px 28px}.course-band-h{font-size:34px}}
+
+/* the course hero: text on clean ground, the real page laid beside it */
+.course-hero{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-block:10px 14px;padding:18px 18px 16px;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card)}
+.ch-text{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.ch-paper{width:100%}
+.ch-paper img{display:block;width:100%;height:104px;object-fit:cover;object-position:top center;background:#fff;border-radius:4px;
+  border:1px solid rgba(255,255,255,.12);box-shadow:0 1px 0 rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.35)}
+:root[data-theme="light"] .ch-paper img{border-color:rgba(17,24,39,.12);box-shadow:0 1px 2px rgba(17,24,39,.14)}
+@media(min-width:1000px){
+  .course-hero{grid-template-columns:minmax(0,1fr) 240px;align-items:start;gap:28px;padding:22px 24px}
+  .ch-paper img{width:240px;height:240px}
+}
