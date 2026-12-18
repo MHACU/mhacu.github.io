@@ -560,7 +560,7 @@
       fsSquareLink("#/finals/solutions", totals.solutions, "Answers", "check") +
       fsSquareLink("#/finals/videos", totals.videos, "Videos", "play") +
       "</div>";
-    html += '<p class="fs-note">Every paper, every solution and every video, subject by subject inside each square.</p>';
+    html += '<p class="fs-note">Every paper, every solution and every video, subject by subject inside each one.</p>';
     return html;
   }
   function fsSquareLink(href, n, label, icon) {
