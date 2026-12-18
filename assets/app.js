@@ -2770,7 +2770,10 @@
     var rows = items.map(function (it) {
       var f = it.f, s = it.s;
       var href = "#/f/" + encodeURIComponent(f.id) + "?from=" + encodeURIComponent(active.key);
-      return '<a class="frow k-' + esc(f.kind || "video") + '" href="' + esc(href) + '">' +
+      var shot = f.thumb
+        ? '<img class="fshot" src="./' + esc(f.thumb) + BUILDQ + '" alt="" loading="lazy" decoding="async">'
+        : "";
+      return '<a class="frow k-' + esc(f.kind || "video") + '" href="' + esc(href) + '">' + shot +
         '<span class="fmain"><span class="fname">' + esc(videoTitle(f, s)) + '</span>' +
         '<span class="fpath">' + esc(s.name + " \u203a " + it.sec.title) + '</span>' +
         '<span class="fsub">' + esc(f.date ? prettyDate(f.date) : "Date not listed") + '</span></span>' +

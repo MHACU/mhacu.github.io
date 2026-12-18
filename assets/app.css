@@ -1100,3 +1100,9 @@ body>.tabbar{position:fixed;z-index:21}
 .fx-facts{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin-bottom:8px}
 .fx-open{font-size:12.5px;font-weight:600;color:var(--accent);text-decoration:none}
 .fx-open:hover{text-decoration:underline}
+
+/* the all-videos list carries the frame it plays */
+.frow{display:flex;align-items:center;gap:12px}
+.fshot{flex:0 0 auto;width:96px;height:54px;border-radius:5px;object-fit:cover;background:var(--raised);box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+:root[data-theme="light"] .fshot{box-shadow:0 0 0 1px rgba(17,24,39,.10)}
+.fmain{min-width:0;flex:1}
