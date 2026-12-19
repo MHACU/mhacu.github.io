@@ -1132,11 +1132,10 @@
       .then(function (r) { if (!r.ok) throw new Error("no bank"); return r.json(); })
       .then(function (j) { QUIZ.bank = shuffleBank(j); return QUIZ.bank; });
   }
-  /* The question block plays in English wherever a course has English
-     questions. 117 of his 475 questions carry an Arabic stem (all 72 of
-     Drawing's) or Arabic options; Drawing is taught in Arabic, so a course
-     with nothing left after that filter plays from its full bank instead of
-     opening on an empty screen. Those questions render right to left. */
+  /* The question block plays in English. 117 of his 475 questions carry an
+     Arabic stem (all 72 of Drawing's) or Arabic options and stay out of the
+     play pool. An Arabic question that does reach the stage renders right to
+     left, so turning a course on later needs no new rendering work. */
   function quizArabic(q) {
     var AR = /[\u0600-\u06ff]/;
     if (AR.test(q.q || "")) return true;
@@ -1144,9 +1143,7 @@
     return false;
   }
   function quizOf(j, sub) {
-    var all = (j.questions || []).filter(function (q) { return q.s === sub; });
-    var english = all.filter(function (q) { return !quizArabic(q); });
-    return english.length ? english : all;
+    return (j.questions || []).filter(function (q) { return q.s === sub && !quizArabic(q); });
   }
   function quizShuffle(a) {
     for (var i = a.length - 1; i > 0; i--) { var k = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[k]; a[k] = t; }
