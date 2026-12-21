@@ -331,7 +331,9 @@ footer.foot{margin:28px 0 0;padding:12px 0 0;border-top:1px solid var(--line);co
 .eng-list{margin-top:6px}
 .eng-word{padding:11px 0;border-top:1px solid var(--line)}
 .eng-word:first-child{border-top:0}
-.ew-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ew-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.ew-play{width:44px;height:44px;min-height:44px;flex:0 0 auto;padding:0;border-radius:50%;border:1px solid var(--accent);background:var(--accent);color:#fff;font-size:12px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.ew-play:active{opacity:.82}
 .ew-top b{font-size:16px}
 .ew-pos{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
 .ew-say{margin-inline-start:auto;border:1px solid var(--line);border-radius:999px;background:var(--raised);color:var(--accent);font-size:11.5px;padding:5px 10px;font-weight:600}
@@ -483,6 +485,9 @@ a.plan-strip:hover{border-color:var(--accent)}
 .ew-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .ew-btn{border:1px solid var(--line);border-radius:999px;background:var(--raised);color:var(--accent);font-size:11.5px;padding:5px 10px;font-weight:600;min-height:32px}
 .ew-btn:active{background:var(--accent);color:#fff}
+.ew-btn.on,.ew-play.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.eng-word{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.eng-word.is-playing{box-shadow:inset 3px 0 0 var(--accent);background:rgba(47,158,99,.07)}
 .ew-all{border-color:var(--accent)}
 
 /* section-level "solutions" link: the answers behind the papers */

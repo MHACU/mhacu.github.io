@@ -163,7 +163,7 @@
   }
 
   function examList() {
-    var list = (TT.exams || []).slice();
+    var list = ((TT && TT.exams) || []).slice();
     list.sort(function (a, b) {
       if (!a.date && !b.date) return a.order - b.order;
       if (!a.date) return 1;
@@ -1834,7 +1834,7 @@
   /* ---------- English ---------- */
   function loadEnglish() {
     if (ENG) return Promise.resolve(ENG);
-    return fetch("./english/words." + BUILD + ".json", { cache: "force-cache" })
+    return fetch("./english/words.json" + BUILDQ, { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { ENG = d; return d; })
       .catch(function () { return null; });
@@ -1859,41 +1859,66 @@
   function sayStep(text, lang, done) {
     if (!text) { done(); return; }
     if (!window.speechSynthesis) { done(); return; }
+    var finished = false, timer = null;
+    function fin() { if (finished) return; finished = true; if (timer) clearTimeout(timer); done(); }
+    var n = String(text).split(/\s+/).length;
+    timer = setTimeout(fin, Math.max(2400, n * 430 + 1200));
     try {
       var u = new SpeechSynthesisUtterance(text);
       u.lang = lang; u.rate = 0.92;
-      u.onend = function () { done(); };
-      u.onerror = function () { done(); };
+      u.onend = fin; u.onerror = fin;
       speechSynthesis.speak(u);
-    } catch (e) { done(); }
+    } catch (e) { fin(); }
   }
+  var engToken = 0;
   function stopEngAudio() {
+    engToken++;
     try { speechSynthesis.cancel(); } catch (e) {}
     if (engAudio) { try { engAudio.pause(); } catch (e) {} engAudio = null; }
+    var on = document.querySelectorAll(".eng-word.is-playing, .ew-btn.on, .ew-play.on");
+    for (var i = 0; i < on.length; i++) on[i].classList.remove("is-playing"), on[i].classList.remove("on");
   }
-  function playWord(w, act) {
+  var engUnlocked = false;
+  function unlockEngSpeech() {
+    if (engUnlocked || !window.speechSynthesis) return;
+    engUnlocked = true;
+    try { var u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); } catch (e) {}
+  }
+  function playWord(w, act, card) {
     act = act || "all";
     var steps = [];
     if (act === "word" || act === "all") steps.push("word");
     if (act === "meaning" || act === "all") steps.push("meaning");
     if (act === "sentence" || act === "all") steps.push("sentence");
     stopEngAudio();
-    var i = 0;
+    unlockEngSpeech();
+    var token = engToken, i = 0;
+    if (card) {
+      card.classList.add("is-playing");
+      var b = card.querySelector('.ew-btn[data-act="' + act + '"], .ew-play[data-act="' + act + '"]');
+      if (b) b.classList.add("on");
+    }
     function next() {
-      if (i >= steps.length) return;
+      if (token !== engToken) return;
+      if (i >= steps.length) { if (card) card.classList.remove("is-playing"); return; }
       var step = steps[i++];
       if (step === "word" && w.audio) {
-        engAudio = new Audio("./english/audio/" + w.audio);
-        engAudio.onended = next;
-        engAudio.onerror = function () { sayStep(w.word, "en-GB", next); };
-        var pr = engAudio.play();
-        if (pr && pr.catch) pr.catch(function () { sayStep(w.word, "en-GB", next); });
+        var a = new Audio("./english/audio/" + w.audio);
+        engAudio = a;
+        var moved = false;
+        var guard = setTimeout(function () { if (moved) return; moved = true; sayStep(w.word, "en-GB", next); }, 6000);
+        function go() { if (moved) return; moved = true; clearTimeout(guard); next(); }
+        function fallback() { if (moved) return; moved = true; clearTimeout(guard); sayStep(w.word, "en-GB", next); }
+        a.onended = go;
+        a.onerror = fallback;
+        var pr = a.play();
+        if (pr && pr.catch) pr.catch(fallback);
         return;
       }
       if (step === "word") return sayStep(w.word, "en-GB", next);
       if (step === "meaning") {
         var av = arVoice();
-        if (av) return sayStep(w.ar, av, function () { sayStep(w.def, "en-GB", next); });
+        if (av) return sayStep(w.ar, av, function () { if (token === engToken) sayStep(w.def, "en-GB", next); });
         return sayStep(w.def || w.ar, "en-GB", next);
       }
       return sayStep(w.ex, "en-GB", next);
@@ -1962,14 +1987,15 @@
       });
       countEl.textContent = rows.length + " of " + ENG.words.length + " words";
       list.innerHTML = rows.map(function (w) {
-        return '<article class="eng-word" data-word="' + esc(w.word) + '">' +
-          '<div class="ew-top"><b>' + esc(w.word) + '</b>' +
+        return '<article class="eng-word" data-word="' + esc(w.word) + '" tabindex="0" role="group" aria-label="' + esc(w.word) + ', tap to hear it">' +
+          '<div class="ew-top">' +
+          '<button type="button" class="ew-play" data-act="all" aria-label="Play ' + esc(w.word) + ', then the meaning and the sentence">\u25B6</button>' +
+          '<b>' + esc(w.word) + '</b>' +
           (w.pos ? '<span class="ew-pos">' + esc(w.pos) + '</span>' : '') + '</div>' +
           '<div class="ew-acts">' +
-          '<button type="button" class="ew-btn" data-act="word" aria-label="Play the word ' + esc(w.word) + '">\u25B6 word</button>' +
-          '<button type="button" class="ew-btn" data-act="meaning" aria-label="Play the meaning of ' + esc(w.word) + '">\u25B6 meaning</button>' +
-          '<button type="button" class="ew-btn" data-act="sentence" aria-label="Play the sentence for ' + esc(w.word) + '">\u25B6 sentence</button>' +
-          '<button type="button" class="ew-btn ew-all" data-act="all" aria-label="Play the word, the meaning and the sentence">\u25B6 all three</button>' +
+          '<button type="button" class="ew-btn" data-act="word" aria-label="Play just the word ' + esc(w.word) + '">word</button>' +
+          '<button type="button" class="ew-btn" data-act="meaning" aria-label="Play just the meaning of ' + esc(w.word) + '">meaning</button>' +
+          '<button type="button" class="ew-btn" data-act="sentence" aria-label="Play just the sentence for ' + esc(w.word) + '">sentence</button>' +
           '</div>' +
           '<span class="ew-ar" dir="rtl" lang="ar">' + esc(w.ar) + '</span>' +
           '<p class="ew-def">' + esc(w.def) + '</p>' +
@@ -1978,8 +2004,18 @@
       Array.prototype.forEach.call(list.querySelectorAll(".eng-word"), function (el) {
         var w = null, name = el.getAttribute("data-word");
         for (var i = 0; i < ENG.words.length; i++) if (ENG.words[i].word === name) { w = ENG.words[i]; break; }
-        Array.prototype.forEach.call(el.querySelectorAll(".ew-btn"), function (b) {
-          b.addEventListener("click", function () { if (w) playWord(w, b.getAttribute("data-act")); });
+        Array.prototype.forEach.call(el.querySelectorAll(".ew-btn, .ew-play"), function (b) {
+          b.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            if (w) playWord(w, b.getAttribute("data-act"), el);
+          });
+        });
+        el.addEventListener("click", function () { if (w) playWord(w, "all", el); });
+        el.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " " || ev.key === "Spacebar") {
+            ev.preventDefault();
+            if (w) playWord(w, "all", el);
+          }
         });
       });
     }
@@ -2024,13 +2060,13 @@
       var re = new RegExp("\\b" + word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/-/g, "[\\s-]?") + "\\w*", "gi");
       return sentence.replace(re, " \u2026 ");
     }
-    function nextWord() {
+    function nextWord(focus) {
       if (!ENG) return;
       drill.cur = pick();
       var out = byId("drill-out");
       out.className = "drill-out"; out.innerHTML = "";
       byId("drill-input").value = "";
-      byId("drill-input").focus();
+      if (focus) byId("drill-input").focus();
       speak(blank(drill.cur.ex, drill.cur.word));
     }
     function norm(t) {
@@ -2056,7 +2092,7 @@
     }
     var playBtn = byId("drill-play"), nextBtn = byId("drill-next"), chk = byId("drill-check"), rev = byId("drill-reveal");
     if (playBtn) playBtn.addEventListener("click", function () { if (drill.cur) speak(blank(drill.cur.ex, drill.cur.word)); });
-    if (nextBtn) nextBtn.addEventListener("click", nextWord);
+    if (nextBtn) nextBtn.addEventListener("click", function () { nextWord(true); });
     if (chk) chk.addEventListener("click", check);
     if (rev) rev.addEventListener("click", function () {
       if (!drill.cur) return;
