@@ -701,30 +701,9 @@
                 : '<a class="btn" href="#/exams">Open revision</a>') +
       "</div></div></section>";
   }
-  function dashToday() {
-    var today = todayISO(), rows = [];
-    if (PLAN && PLAN.sittings) {
-      PLAN.sittings.forEach(function (r) { if (r.d === today) rows.push(r); });
-    }
-    var body = rows.length
-      ? rows.slice(0, 4).map(function (r) {
-          var inner = '<span class="row-time">' + esc(r.t || "") + "</span>" +
-            '<span class="row-main"><b>' + esc(r.k || "Study") + '</b><span>' + esc(r.s || "") + "</span></span>";
-          return r.id && fileById(r.id)
-            ? '<a class="dash-row" href="#/f/' + esc(r.id) + '">' + inner + "</a>"
-            : '<div class="dash-row">' + inner + "</div>";
-        }).join("")
-      : '<p class="dash-empty">Nothing on the timetable for today.</p>';
-    return '<section class="dash-sec"><h2 class="dash-h">Today</h2>' + body + "</section>";
-  }
   function dashContinue() {
     var hit = lastOpened();
     var why = "Continue studying";
-    if (!hit) {
-      var next = planSitting();
-      if (next && next.row && next.row.id) hit = fileById(next.row.id);
-      if (hit) why = "Next on your timetable";
-    }
     if (!hit) return "";
     var thumb = hit.f.thumb
       ? '<img class="cont-thumb" src="./' + esc(hit.f.thumb) + BUILDQ + '" alt="" loading="lazy" decoding="async">'
@@ -764,7 +743,6 @@
     var total = CAT.subjects.reduce(function (n, s) { return n + courseTotal(s); }, 0);
     var html = '<div class="dash">';
     html += dashExamCard();
-    html += dashToday();
     html += dashContinue();
     html += dashCourses();
     html += searchBox("q-home", "Search every course and file", active.q);
