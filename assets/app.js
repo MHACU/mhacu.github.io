@@ -701,9 +701,30 @@
                 : '<a class="btn" href="#/exams">Open revision</a>') +
       "</div></div></section>";
   }
+  function dashToday() {
+    var today = todayISO(), rows = [];
+    if (PLAN && PLAN.sittings) {
+      PLAN.sittings.forEach(function (r) { if (r.d === today) rows.push(r); });
+    }
+    var body = rows.length
+      ? rows.slice(0, 4).map(function (r) {
+          var inner = '<span class="row-time">' + esc(r.t || "") + "</span>" +
+            '<span class="row-main"><b>' + esc(r.k || "Study") + '</b><span>' + esc(r.s || "") + "</span></span>";
+          return r.id && fileById(r.id)
+            ? '<a class="dash-row" href="#/f/' + esc(r.id) + '">' + inner + "</a>"
+            : '<div class="dash-row">' + inner + "</div>";
+        }).join("")
+      : '<p class="dash-empty">Nothing on the timetable for today.</p>';
+    return '<section class="dash-sec"><h2 class="dash-h">Today</h2>' + body + "</section>";
+  }
   function dashContinue() {
     var hit = lastOpened();
     var why = "Continue studying";
+    if (!hit) {
+      var next = planSitting();
+      if (next && next.row && next.row.id) hit = fileById(next.row.id);
+      if (hit) why = "Next on your timetable";
+    }
     if (!hit) return "";
     var thumb = hit.f.thumb
       ? '<img class="cont-thumb" src="./' + esc(hit.f.thumb) + BUILDQ + '" alt="" loading="lazy" decoding="async">'
@@ -743,6 +764,7 @@
     var total = CAT.subjects.reduce(function (n, s) { return n + courseTotal(s); }, 0);
     var html = '<div class="dash">';
     html += dashExamCard();
+    html += dashToday();
     html += dashContinue();
     html += dashCourses();
     html += searchBox("q-home", "Search every course and file", active.q);
@@ -1849,59 +1871,87 @@
     } catch (e) { fin(); }
   }
   var engToken = 0;
+  var ENG_SPRITES = null, engSpriteAudio = {}, engSpriteLoading = {}, engTimers = [];
+  function loadSprites() {
+    if (ENG_SPRITES) return Promise.resolve(ENG_SPRITES);
+    return fetch("./english/audio/sprites.json" + BUILDQ, { cache: "force-cache" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { ENG_SPRITES = d; return d; })
+      .catch(function () { return null; });
+  }
+  function spriteFor(unit) {
+    if (engSpriteAudio[unit]) return Promise.resolve(engSpriteAudio[unit]);
+    if (engSpriteLoading[unit]) return engSpriteLoading[unit];
+    engSpriteLoading[unit] = new Promise(function (res, rej) {
+      var a = new Audio("./english/audio/u" + unit + ".mp3");
+      a.preload = "auto";
+      a.addEventListener("canplaythrough", function () { engSpriteAudio[unit] = a; res(a); }, { once: true });
+      a.addEventListener("error", function () { delete engSpriteLoading[unit]; rej(new Error("audio")); }, { once: true });
+      a.load();
+    });
+    return engSpriteLoading[unit];
+  }
   function stopEngAudio() {
     engToken++;
-    try { speechSynthesis.cancel(); } catch (e) {}
+    for (var i = 0; i < engTimers.length; i++) clearTimeout(engTimers[i]);
+    engTimers = [];
     if (engAudio) { try { engAudio.pause(); } catch (e) {} engAudio = null; }
-    var on = document.querySelectorAll(".eng-word.is-playing, .ew-btn.on, .ew-play.on");
-    for (var i = 0; i < on.length; i++) on[i].classList.remove("is-playing"), on[i].classList.remove("on");
+    var on = document.querySelectorAll(".eng-word.is-playing, .ew-btn.on, .ew-play.on, .eng-word.is-waiting");
+    for (var j = 0; j < on.length; j++) {
+      on[j].classList.remove("is-playing"); on[j].classList.remove("on"); on[j].classList.remove("is-waiting");
+    }
   }
-  var engUnlocked = false;
-  function unlockEngSpeech() {
-    if (engUnlocked || !window.speechSynthesis) return;
-    engUnlocked = true;
-    try { var u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); } catch (e) {}
+  function engRow(unit, word) {
+    if (!ENG_SPRITES || !ENG_SPRITES.units || !ENG_SPRITES.units[unit]) return null;
+    var rows = ENG_SPRITES.units[unit];
+    for (var i = 0; i < rows.length; i++) if (rows[i].word === word) return rows[i];
+    return null;
+  }
+  function playSeg(a, seg, done) {
+    var start = Math.max(0, seg[0] - 0.06), ms = Math.round((seg[1] + 0.14) * 1000);
+    try { a.pause(); } catch (e) {}
+    try { a.currentTime = start; } catch (e) {}
+    var fired = false;
+    function fin() { if (fired) return; fired = true; done(); }
+    engTimers.push(setTimeout(fin, ms));
+    var p = a.play();
+    if (p && p.catch) p.catch(fin);
   }
   function playWord(w, act, card) {
     act = act || "all";
     var steps = [];
-    if (act === "word" || act === "all") steps.push("word");
-    if (act === "meaning" || act === "all") steps.push("meaning");
-    if (act === "sentence" || act === "all") steps.push("sentence");
+    if (act === "word" || act === "all") steps.push("w");
+    if (act === "meaning" || act === "all") steps.push("m");
+    if (act === "sentence" || act === "all") steps.push("s");
     stopEngAudio();
-    unlockEngSpeech();
-    var token = engToken, i = 0;
+    var token = engToken;
     if (card) {
-      card.classList.add("is-playing");
+      card.classList.add("is-waiting");
       var b = card.querySelector('.ew-btn[data-act="' + act + '"], .ew-play[data-act="' + act + '"]');
       if (b) b.classList.add("on");
     }
-    function next() {
-      if (token !== engToken) return;
-      if (i >= steps.length) { if (card) card.classList.remove("is-playing"); return; }
-      var step = steps[i++];
-      if (step === "word" && w.audio) {
-        var a = new Audio("./english/audio/" + w.audio);
+    loadSprites().then(function () {
+      var row = engRow(w.unit, w.word);
+      if (!row) throw new Error("no audio");
+      return spriteFor(w.unit).then(function (a) {
+        if (token !== engToken) return;
         engAudio = a;
-        var moved = false;
-        var guard = setTimeout(function () { if (moved) return; moved = true; sayStep(w.word, "en-GB", next); }, 6000);
-        function go() { if (moved) return; moved = true; clearTimeout(guard); next(); }
-        function fallback() { if (moved) return; moved = true; clearTimeout(guard); sayStep(w.word, "en-GB", next); }
-        a.onended = go;
-        a.onerror = fallback;
-        var pr = a.play();
-        if (pr && pr.catch) pr.catch(fallback);
-        return;
-      }
-      if (step === "word") return sayStep(w.word, "en-GB", next);
-      if (step === "meaning") {
-        var av = arVoice();
-        if (av) return sayStep(w.ar, av, function () { if (token === engToken) sayStep(w.def, "en-GB", next); });
-        return sayStep(w.def || w.ar, "en-GB", next);
-      }
-      return sayStep(w.ex, "en-GB", next);
-    }
-    next();
+        if (card) { card.classList.remove("is-waiting"); card.classList.add("is-playing"); }
+        var i = 0;
+        function next() {
+          if (token !== engToken) return;
+          if (i >= steps.length) { if (card) card.classList.remove("is-playing"); return; }
+          var seg = row.seg[steps[i++]];
+          if (!seg) return next();
+          playSeg(a, seg, next);
+        }
+        next();
+      });
+    }).catch(function () {
+      if (token !== engToken) return;
+      if (card) { card.classList.remove("is-waiting"); card.classList.add("is-playing"); }
+      sayStep(w.word, "en-GB", function () { if (token === engToken) sayStep(w.ex, "en-GB", function () {}); });
+    });
   }
   function engDrillState() {
     var st = { asked: 0, right: 0, streak: 0 };
@@ -1916,7 +1966,7 @@
     html += '<p class="lede">American Language Hub 3, units 1 to 10. Learn the words unit by unit, then test your ear with the drill.</p>';
     html += '<section class="eng-how"><h2>How to study</h2><ol>' +
       "<li>Take one unit at a time. Read the unit notes once, then the words below for that unit.</li>" +
-      "<li>Say each word out loud. Play the recording where there is one; the rest use the browser voice.</li>" +
+      "<li>Tap a word and listen: the word, then the meaning, then the sentence. Say it after the voice.</li>" +
       "<li>Read the example sentence twice, then cover the Arabic and say what the word means.</li>" +
       "<li>Finish with the drill on that unit. Type what you hear, and let the page tell you what you missed.</li>" +
       "</ol></section>";
@@ -2021,6 +2071,11 @@
       });
     }
     [unitSel, lvlSel].forEach(function (el) { el.addEventListener("change", render); });
+    unitSel.addEventListener("change", function () {
+      var u = unitSel.value;
+      if (!u) return;
+      loadSprites().then(function () { spriteFor(u).catch(function () {}); });
+    });
     qIn.addEventListener("input", render);
 
     function pick() {
@@ -2044,8 +2099,10 @@
       var out = byId("drill-out");
       out.className = "drill-out"; out.innerHTML = "";
       byId("drill-input").value = "";
-      if (focus) byId("drill-input").focus();
-      speak(blank(drill.cur.ex, drill.cur.word));
+      if (focus) {
+        byId("drill-input").focus();
+        speak(blank(drill.cur.ex, drill.cur.word));
+      }
     }
     function norm(t) {
       return (t || "").toLowerCase().replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim();
@@ -2078,7 +2135,7 @@
       speak(drill.cur.ex);
     });
     score();
-    if (ENG) nextWord();
+    if (ENG) nextWord(false);
   }
 
   /* ---------- finals material ---------- */
