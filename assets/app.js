@@ -1883,11 +1883,19 @@
     if (engSpriteAudio[unit]) return Promise.resolve(engSpriteAudio[unit]);
     if (engSpriteLoading[unit]) return engSpriteLoading[unit];
     engSpriteLoading[unit] = new Promise(function (res, rej) {
-      var a = new Audio("./english/audio/u" + unit + ".mp3");
-      a.preload = "auto";
-      a.addEventListener("canplaythrough", function () { engSpriteAudio[unit] = a; res(a); }, { once: true });
-      a.addEventListener("error", function () { delete engSpriteLoading[unit]; rej(new Error("audio")); }, { once: true });
-      a.load();
+      // The whole file is pulled into memory first: the site is served without
+      // byte ranges, so a plain <audio src> cannot seek inside it, and every
+      // word would play from the top of the unit.
+      fetch("./english/audio/u" + unit + ".mp3" + BUILDQ, { cache: "force-cache" })
+        .then(function (r) { if (!r.ok) throw new Error("audio"); return r.blob(); })
+        .then(function (b) {
+          var a = new Audio(URL.createObjectURL(b));
+          a.preload = "auto";
+          a.addEventListener("canplaythrough", function () { engSpriteAudio[unit] = a; res(a); }, { once: true });
+          a.addEventListener("error", function () { delete engSpriteLoading[unit]; rej(new Error("audio")); }, { once: true });
+          a.load();
+        })
+        .catch(function () { delete engSpriteLoading[unit]; rej(new Error("audio")); });
     });
     return engSpriteLoading[unit];
   }
