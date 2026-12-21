@@ -83,13 +83,13 @@ function saySeq(list,b){
   var txt=list[i++];
   try{
    var u=new SpeechSynthesisUtterance(txt); u.lang="en-US"; u.rate=.9;
-   u.onend=next; u.onerror=function(){done(b)};
+   u.onend=next; u.onerror=next;
    window.speechSynthesis.speak(u);
   }catch(err){done(b)}
  }
  next();
 }
-function rowSeq(row){return [].slice.call(row.querySelectorAll('.say')).map(function(s){return s.getAttribute('data-say')}).filter(Boolean)}
+function rowSeq(row){return [].slice.call(row.querySelectorAll('p.def .say, p.ex .say')).map(function(s){return s.getAttribute('data-say')}).filter(Boolean)}
 document.addEventListener('click',function(e){
  var b=e.target.closest('.play, .say'); if(!b) return;
  var a=b.getAttribute('data-audio');
